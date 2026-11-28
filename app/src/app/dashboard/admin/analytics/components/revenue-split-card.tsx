@@ -3,6 +3,7 @@
 import { type FC } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { Currency } from "@/features/stores/interfaces/stores.interfaces";
+import { LabelWithTooltip } from "@/app/dashboard/admin/analytics/components/label-with-tooltip";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -66,7 +67,10 @@ export const RevenueSplitCard: FC<RevenueSplitCardProps> = ({
                     style={{ backgroundColor: segment.color }}
                   />
                   <span className="text-xs font-medium text-zinc-600">
-                    {t(`segments.${segment.key}`)}
+                    <LabelWithTooltip
+                      label={t(`segments.${segment.key}`)}
+                      explanation={t(`explanations.${segment.key}`)}
+                    />
                   </span>
                   <span className="text-xs font-bold text-ink-charcoal">
                     {formatMoney(value, currency, locale)}

@@ -81,6 +81,7 @@ export const AdminAnalyticsPageContent: FC = () => {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatTile
                 label={t("tiles.totalUsers")}
+                explanation={t("explanations.totalUsers")}
                 value={compact(overview.total_users)}
                 icon={<Users />}
                 tone="brand"
@@ -90,16 +91,19 @@ export const AdminAnalyticsPageContent: FC = () => {
               />
               <StatTile
                 label={t("tiles.newUsers")}
+                explanation={t("explanations.newUsers")}
                 value={compact(overview.new_users_in_period)}
                 icon={<UserPlus />}
               />
               <StatTile
                 label={t("tiles.totalStores")}
+                explanation={t("explanations.totalStores")}
                 value={compact(overview.total_stores)}
                 icon={<Store />}
               />
               <StatTile
                 label={t("tiles.totalOrganizations")}
+                explanation={t("explanations.totalOrganizations")}
                 value={compact(overview.total_organizations)}
                 icon={<Building2 />}
               />
@@ -113,6 +117,7 @@ export const AdminAnalyticsPageContent: FC = () => {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <StatTile
                 label={t("tiles.grossTipsRevenue")}
+                explanation={t("explanations.grossTipsRevenue")}
                 value={money(totals.tips_gross_revenue, currency)}
                 icon={<Wallet />}
                 tone="brand"
@@ -122,26 +127,31 @@ export const AdminAnalyticsPageContent: FC = () => {
               />
               <StatTile
                 label={t("tiles.averageTipAmount")}
+                explanation={t("explanations.averageTipAmount")}
                 value={money(totals.average_tip_amount, currency)}
                 icon={<Percent />}
               />
               <StatTile
                 label={t("tiles.platformNetRevenue")}
+                explanation={t("explanations.platformNetRevenue")}
                 value={money(totals.platform_net_revenue, currency)}
                 icon={<Landmark />}
               />
               <StatTile
                 label={t("tiles.processingFees")}
+                explanation={t("explanations.processingFees")}
                 value={money(totals.processing_fees_total, currency)}
                 icon={<CreditCard />}
               />
               <StatTile
                 label={t("tiles.payoutFees")}
+                explanation={t("explanations.payoutFees")}
                 value={money(totals.payout_fees_total, currency)}
                 icon={<Receipt />}
               />
               <StatTile
                 label={t("tiles.platformNetProfit")}
+                explanation={t("explanations.platformNetProfit")}
                 value={money(totals.platform_net_profit, currency)}
                 icon={<TrendingUp />}
                 tone="brand"
@@ -157,21 +167,25 @@ export const AdminAnalyticsPageContent: FC = () => {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatTile
                 label={t("tiles.employeeNetRevenue")}
+                explanation={t("explanations.employeeNetRevenue")}
                 value={money(totals.employee_net_revenue, currency)}
                 icon={<HandCoins />}
               />
               <StatTile
                 label={t("tiles.storeNetRevenue")}
+                explanation={t("explanations.storeNetRevenue")}
                 value={money(totals.store_net_revenue, currency)}
                 icon={<Store />}
               />
               <StatTile
                 label={t("tiles.payoutsCompleted")}
+                explanation={t("explanations.payoutsCompleted")}
                 value={money(totals.payouts_completed_total, currency)}
                 icon={<Banknote />}
               />
               <StatTile
                 label={t("tiles.pendingPayoutAccounts")}
+                explanation={t("explanations.pendingPayoutAccounts")}
                 value={compact(overview.pending_payout_accounts)}
                 icon={<AlertTriangle />}
                 tone={overview.pending_payout_accounts > 0 ? "attention" : "neutral"}

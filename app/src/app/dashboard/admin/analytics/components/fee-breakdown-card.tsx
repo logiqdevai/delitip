@@ -1,13 +1,8 @@
 "use client";
 
 import { type FC } from "react";
-import { Info } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { LabelWithTooltip } from "@/app/dashboard/admin/analytics/components/label-with-tooltip";
 import type { Currency } from "@/features/stores/interfaces/stores.interfaces";
 import { formatMoney, formatPercent } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -30,21 +25,6 @@ interface FeeBreakdownCardProps {
   totalFeePercentage: number;
   netDistributable: number;
 }
-
-const LabelWithTooltip: FC<{ label: string; explanation: string }> = ({
-  label,
-  explanation,
-}) => (
-  <span className="inline-flex items-center gap-1">
-    {label}
-    <Tooltip>
-      <TooltipTrigger className="text-zinc-300 hover:text-zinc-500">
-        <Info className="size-3" />
-      </TooltipTrigger>
-      <TooltipContent>{explanation}</TooltipContent>
-    </Tooltip>
-  </span>
-);
 
 const Row: FC<FeeRow> = ({ label, explanation, value, emphasis }) => (
   <div className="flex items-center justify-between gap-3 py-2">

@@ -55,6 +55,22 @@
       "netProfit": "Net revenue minus payout fees",
       "awaitingVerification": "Awaiting verification"
     },
+    "explanations": {
+      "totalUsers": "Every registered user account, all time - not limited to the selected range.",
+      "newUsers": "User accounts created within the selected range.",
+      "totalStores": "Every store on the platform, all time.",
+      "totalOrganizations": "Every organization on the platform, all time.",
+      "grossTipsRevenue": "The sum of all completed tips in this range, as customers paid them, before any fees.",
+      "averageTipAmount": "Gross tips revenue divided by the number of completed tips in this range.",
+      "platformNetRevenue": "The sum of our commission on every completed tip in this range.",
+      "processingFees": "Viva's card fee on every tip payment in this range: the real fee once Viva confirms it, otherwise our estimate. It is taken out of the tip, so stores and employees bear it, not the platform.",
+      "payoutFees": "What Viva charged our wallet to send the payouts created in this range. It is paid on top of the payout amount, and Viva keeps it even if the transfer bounces.",
+      "platformNetProfit": "Platform net revenue minus payout fees. Card fees are not deducted again, because they already come out of the tips.",
+      "employeeNetRevenue": "The sum of employees' shares of completed tips in this range, after the platform and card fees.",
+      "storeNetRevenue": "The sum of stores' own shares of completed tips in this range, after the platform and card fees.",
+      "payoutsCompleted": "The total amount of the payouts created in this range that Viva confirmed as sent.",
+      "pendingPayoutAccounts": "Payout accounts waiting for verification right now, whatever the selected range."
+    },
     "otherCurrencies": "Also active in {currencies} - figures above show {currency} only, the platform's largest currency by tip volume in this range.",
     "usersTrend": {
       "title": "Users created",
@@ -120,6 +136,11 @@
         "platform": "Platform",
         "employee": "Employees",
         "store": "Stores"
+      },
+      "explanations": {
+        "platform": "Our commission on completed tips in this range.",
+        "employee": "Employees' shares of completed tips in this range, after fees.",
+        "store": "Stores' own shares of completed tips in this range, after fees."
       }
     }
   },
