@@ -737,12 +737,12 @@
     "commit": "d580d84",
     "date": "2026-11-28",
     "type": "FIX",
-    "title": "Fix Viva payout webhooks and record provider fees",
-    "description": "Bank-transfer payouts now complete when Viva confirms them, and transfers Viva reverses are marked failed so their tips can be paid out again. Viva transfers now show the payout, store name and store id in their description, and every Viva fee (transfer, card commission, plan billing) is recorded for accounting, including past ones.",
+    "title": "Fix Viva payout webhooks, record provider fees and explain admin analytics",
+    "description": "Bank-transfer payouts now complete when Viva confirms them, and transfers Viva reverses are marked failed so their tips can be paid out again. Viva transfers show the payout, store name and store id in their description, every Viva fee is recorded for accounting, and admin analytics now shows payout fees and platform net profit, with a tooltip on every figure explaining how it is calculated.",
     "author": "Petros Rodinos",
     "agent": "Claude Opus 5.5",
     "sessionMood": "EXPLORATORY",
-    "sessionNote": "Started as a check on one stuck payout and grew step by step into webhook fixes, transfer descriptions and fee tracking."
+    "sessionNote": "Started as a check on one stuck payout and grew step by step into webhook fixes, fee tracking and clearer admin analytics, with short follow-up asks along the way."
   },
   {
     "commit": "8aaec7e",
