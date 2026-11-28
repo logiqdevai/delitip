@@ -45,6 +45,7 @@ describe('PaymentWebhooksService', () => {
         platformFinanceConfig = {
             getProcessorFeeEstimatePercentage: jest.fn().mockResolvedValue(1.5),
             getProcessorFeeEstimateFixedAmount: jest.fn().mockResolvedValue(24),
+            isTipPayoutsStoreOnly: jest.fn().mockResolvedValue(false),
         };
         tipsService = { triggerPerformanceChangeAlert: jest.fn().mockResolvedValue(undefined) };
         payoutAccountsService = { promoteIfVerified: jest.fn().mockResolvedValue(undefined) };
@@ -240,6 +241,34 @@ describe('PaymentWebhooksService', () => {
                     expect.objectContaining({
                         payout_mode: DistributionPayoutMode.DIRECT,
                         settlement_status: SettlementStatus.NOT_REQUIRED,
+                    }),
+                ],
+            });
+        });
+
+        it('pools every share to the Store under a DIRECT rule while tips are store-only', async () => {
+            platformFinanceConfig.isTipPayoutsStoreOnly.mockResolvedValue(true);
+            prisma.tip.findUnique.mockResolvedValue({
+                id: 'tip1',
+                status: TipStatus.CREATED,
+                distribution_rule_id: 'rule1',
+                selected_employee_ids: ['emp1'],
+                employee_id: 'emp1',
+                payment_transaction: { id: 'pt1', tip_amount: 1000, gross_amount: 1000, commission_amount: 50 },
+            });
+            prisma.distributionRule.findUnique.mockResolvedValue({
+                id: 'rule1',
+                payout_mode: DistributionPayoutMode.DIRECT,
+                recipients: [{ recipient_type: 'EMPLOYEE', employee_id: 'emp1', percentage: 100, sort_order: 0 }],
+            });
+
+            await service.applyVerifiedTransaction(transaction as any);
+
+            expect(prisma.tipDistribution.createMany).toHaveBeenCalledWith({
+                data: [
+                    expect.objectContaining({
+                        payout_mode: DistributionPayoutMode.VIA_STORE,
+                        settlement_status: SettlementStatus.OWED,
                     }),
                 ],
             });

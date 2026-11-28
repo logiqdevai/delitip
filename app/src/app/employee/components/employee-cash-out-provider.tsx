@@ -14,6 +14,7 @@ import {
   useConfirmationDialog,
 } from "@/components/ui/confirmation-dialog";
 import { IbanPayoutAccountDialog } from "@/components/payments/iban-payout-account-dialog";
+import { usePayoutPolicy } from "@/features/app-config/hooks/use-app-config";
 import { useCurrentEmployee } from "@/features/employees/hooks/use-employees";
 import { useEmployeeTips } from "@/features/tips/hooks/use-tips";
 import {
@@ -59,7 +60,10 @@ export const EmployeeCashOutProvider: FC<EmployeeCashOutProviderProps> = ({
   const dropdownLabel = useDropdownLabel();
   const { employeeId, store } = useCurrentEmployee();
   const tipsQuery = useEmployeeTips(employeeId ?? "", BALANCE_QUERY);
-  const payoutAccountQuery = useMyPayoutAccount(!!employeeId);
+  // Tips are paid to the Store, which hands staff their share itself, so
+  // employees never link a bank account while this is on.
+  const storeOnly = usePayoutPolicy().data?.tip_payouts_store_only ?? true;
+  const payoutAccountQuery = useMyPayoutAccount(!!employeeId && !storeOnly);
   const createPayoutAccount = useCreateMyPayoutAccount();
   const refreshStatus = useRefreshMyPayoutAccountStatus();
   const infoDialog = useConfirmationDialog();
@@ -81,6 +85,7 @@ export const EmployeeCashOutProvider: FC<EmployeeCashOutProviderProps> = ({
       formattedBalance,
       isBalancePending: tipsQuery.isPending,
       openCashOut: () => {
+        if (storeOnly) return;
         if (!account) {
           setFormOpen(true);
         } else {
@@ -88,7 +93,14 @@ export const EmployeeCashOutProvider: FC<EmployeeCashOutProviderProps> = ({
         }
       },
     }),
-    [balanceMinor, formattedBalance, tipsQuery.isPending, account, infoDialog],
+    [
+      balanceMinor,
+      formattedBalance,
+      tipsQuery.isPending,
+      account,
+      infoDialog,
+      storeOnly,
+    ],
   );
 
   return (

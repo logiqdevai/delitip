@@ -241,7 +241,13 @@ export class PaymentWebhooksService {
     // Frozen onto every distribution below, for the same reason the percentage
     // is: the rule can be edited later, and only rows still pending are ever
     // re-routed. No rule at all means nothing was configured to pool, so DIRECT.
-    const payoutMode = rule?.payout_mode ?? DistributionPayoutMode.DIRECT;
+    // While tips are store-only, every share is pooled to the Store whatever the
+    // rule says; the rule itself is left untouched, so turning the setting off
+    // restores each rule's configured behaviour for future tips.
+    const storeOnly = await this.platformFinanceConfig.isTipPayoutsStoreOnly();
+    const payoutMode = storeOnly
+      ? DistributionPayoutMode.VIA_STORE
+      : (rule?.payout_mode ?? DistributionPayoutMode.DIRECT);
 
     const grossAmount = tip.payment_transaction.gross_amount;
     const tipAmount = tip.payment_transaction.tip_amount;

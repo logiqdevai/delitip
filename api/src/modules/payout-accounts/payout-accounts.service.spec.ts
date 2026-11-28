@@ -33,7 +33,10 @@ describe('PayoutAccountsService', () => {
             updateBankAccount: jest.fn().mockResolvedValue({}),
             getBankAccount: jest.fn(),
         };
-        platformFinanceConfig = { isConnectedAccountPayoutsEnabled: jest.fn().mockResolvedValue(false) };
+        platformFinanceConfig = {
+            isConnectedAccountPayoutsEnabled: jest.fn().mockResolvedValue(false),
+            isTipPayoutsStoreOnly: jest.fn().mockResolvedValue(false),
+        };
         connectedAccountsProvider = {
             createConnectedAccount: jest.fn(),
             getConnectedAccountStatus: jest.fn(),
@@ -191,6 +194,16 @@ describe('PayoutAccountsService', () => {
             prisma.payoutAccount.findUnique.mockResolvedValue(account);
 
             await expect(service.findForStore(user, 'store1')).resolves.toBe(account);
+        });
+    });
+
+    describe('staff payout accounts while tips are store-only', () => {
+        it('rejects linking an IBAN for a user and never calls Viva', async () => {
+            platformFinanceConfig.isTipPayoutsStoreOnly.mockResolvedValue(true);
+
+            await expect(service.createForUser(user, createDto())).rejects.toThrow(BadRequestException);
+            expect(vivaBankTransfers.linkBankAccount).not.toHaveBeenCalled();
+            expect(prisma.payoutAccount.create).not.toHaveBeenCalled();
         });
     });
 

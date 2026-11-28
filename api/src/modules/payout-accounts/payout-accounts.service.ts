@@ -166,6 +166,12 @@ export class PayoutAccountsService {
             throw new BadRequestException('Connected-account payouts are only available for Stores');
         }
 
+        // Tips are paid to the Store, which hands staff their share itself, so
+        // staff have no use for (and must not enter) a bank account.
+        if (await this.platformFinanceConfig.isTipPayoutsStoreOnly()) {
+            throw new BadRequestException('Tips are paid to the Store only — staff cannot link a payout account');
+        }
+
         const existing = await this.prisma.payoutAccount.findUnique({ where: { user_id: userId } });
         if (existing) throw new ConflictException('A payout account is already linked for this person');
 
