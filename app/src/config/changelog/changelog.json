@@ -721,5 +721,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "FOCUSED",
     "sessionNote": "A short, direct ask with a clear target."
+  },
+  {
+    "commit": "8c41ac7",
+    "date": "2026-11-28",
+    "type": "IMPROVEMENT",
+    "title": "analytics: add all-time period option",
+    "description": "The period dropdown on the analytics overview now includes an All time option, translated in English and Greek. It was already supported by the API.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "FOCUSED",
+    "sessionNote": "A short, direct ask with a clear target."
   }
 ]
