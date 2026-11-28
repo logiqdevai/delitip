@@ -743,5 +743,16 @@
     "agent": "Claude Opus 5.5",
     "sessionMood": "EXPLORATORY",
     "sessionNote": "Started as a check on one stuck payout and grew step by step into webhook fixes, transfer descriptions and fee tracking."
+  },
+  {
+    "commit": "8aaec7e",
+    "date": "2026-11-28",
+    "type": "FIX",
+    "title": "tips: pool all tips to the store when store-only is on",
+    "description": "When \"Transfer tips to stores only\" is on, every new tip now goes to the store and staff shares are recorded as owed by it, whatever the distribution rule says. Employees can no longer link a bank account, and the IBAN form is hidden in the employee app.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "EXPLORATORY",
+    "sessionNote": "Started with a question about what the setting does, then moved to fixing it after reading the code together."
   }
 ]
