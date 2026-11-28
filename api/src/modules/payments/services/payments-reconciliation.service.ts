@@ -47,6 +47,17 @@ export class PaymentsReconciliationService {
     if (corrected > 0) {
       this.logger.log(`Reconciliation sweep corrected ${corrected} stuck tip(s)`);
     }
+
+    try {
+      const { recovered } = await this.paymentWebhooksService.retryFailedBankTransferEvents();
+      if (recovered > 0) {
+        this.logger.log(`Reconciliation sweep applied ${recovered} previously unmatched bank-transfer webhook(s)`);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(`Bank-transfer webhook retry failed: ${message}`);
+    }
+
     return { corrected };
   }
 

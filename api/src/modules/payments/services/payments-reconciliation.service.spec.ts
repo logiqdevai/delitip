@@ -22,12 +22,30 @@ describe('PaymentsReconciliationService', () => {
             $transaction: jest.fn((arg) => (Array.isArray(arg) ? Promise.all(arg) : arg(prisma))),
         };
         vivaCheckout = { getOrder: jest.fn() };
-        paymentWebhooksService = { applyVerifiedTransaction: jest.fn().mockResolvedValue(undefined) };
+        paymentWebhooksService = {
+            applyVerifiedTransaction: jest.fn().mockResolvedValue(undefined),
+            retryFailedBankTransferEvents: jest.fn().mockResolvedValue({ recovered: 0 }),
+        };
 
         service = new PaymentsReconciliationService(prisma, vivaCheckout, paymentWebhooksService);
     });
 
     describe('sweep', () => {
+        it('also retries bank-transfer webhooks that could not be matched to a payout', async () => {
+            prisma.tip.findMany.mockResolvedValue([]);
+
+            await service.sweep();
+
+            expect(paymentWebhooksService.retryFailedBankTransferEvents).toHaveBeenCalled();
+        });
+
+        it('still completes the tip sweep when the bank-transfer retry throws', async () => {
+            prisma.tip.findMany.mockResolvedValue([]);
+            paymentWebhooksService.retryFailedBankTransferEvents.mockRejectedValue(new Error('db down'));
+
+            await expect(service.sweep()).resolves.toEqual({ corrected: 0 });
+        });
+
         it('only looks at CREATED/PROCESSING tips older than the grace period', async () => {
             prisma.tip.findMany.mockResolvedValue([]);
 

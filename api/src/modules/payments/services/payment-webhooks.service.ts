@@ -22,9 +22,20 @@ import {
 } from '@/shared/utils/distribution/distribution-calculator.util';
 import { VivaWebhookPayloadDto } from '../dto/viva-webhook-payload.dto';
 import {
+  VIVA_ACCOUNT_TRANSACTION_SUBTYPE_TRANSFER_REVERSAL,
   VIVA_TRANSACTION_STATUS_SUCCESS,
   VivaWebhookEventTypeId,
 } from '../interfaces/viva-webhook-event-types.interface';
+import {
+  currencyFromIsoNumeric,
+  isVivaFeeDebit,
+  parseVivaBillingPeriod,
+  vivaFeeCategory,
+} from '../utils/viva-provider-fees.utils';
+
+// How long an errored bank-transfer webhook keeps being retried by the
+// reconciliation sweep before it's left for an admin to look at.
+const BANK_TRANSFER_EVENT_RETRY_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 @Injectable()
 export class PaymentWebhooksService {
@@ -74,6 +85,44 @@ export class PaymentWebhooksService {
     }
   }
 
+  // Re-runs bank-transfer webhooks (769, 2054) that errored, e.g. a 769 that
+  // landed before payouts.service saved provider_transfer_id, or a reversal
+  // whose 769 hadn't been recorded yet. Viva won't redeliver them (we
+  // answered 200), so the reconciliation sweep calls this. Oldest first, so a
+  // 769 is applied before the reversal that depends on it.
+  async retryFailedBankTransferEvents(): Promise<{ recovered: number }> {
+    const events = await this.prisma.webhookEvent.findMany({
+      where: {
+        processed_at: null,
+        processing_error: { not: null },
+        event_type_id: {
+          in: [
+            VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+            VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+          ],
+        },
+        created_at: { gt: new Date(Date.now() - BANK_TRANSFER_EVENT_RETRY_WINDOW_MS) },
+      },
+      orderBy: { created_at: 'asc' },
+    });
+
+    let recovered = 0;
+    for (const event of events) {
+      try {
+        await this.dispatch(event.payload as unknown as VivaWebhookPayloadDto);
+        await this.prisma.webhookEvent.update({
+          where: { id: event.id },
+          data: { processed_at: new Date(), processing_error: null },
+        });
+        recovered += 1;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        await this.prisma.webhookEvent.update({ where: { id: event.id }, data: { processing_error: message } });
+      }
+    }
+    return { recovered };
+  }
+
   private async dispatch(payload: VivaWebhookPayloadDto): Promise<void> {
     switch (payload.EventTypeId) {
       case VivaWebhookEventTypeId.TRANSACTION_PAYMENT_CREATED:
@@ -87,10 +136,9 @@ export class PaymentWebhooksService {
       case VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED:
         return this.handleBankTransferExecuted(payload.EventData);
       case VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_CREATED:
-        // Already recorded synchronously when the transfer was initiated
-        // (payouts.service sets provider_transfer_id from the :send
-        // response) — nothing further to do here.
-        return;
+        return this.handleBankTransferCreated(payload.EventData);
+      case VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED:
+        return this.handleAccountTransactionCreated(payload.EventData);
       case VivaWebhookEventTypeId.ORDER_UPDATED:
         return this.handleOrderUpdated(payload.EventData);
       case VivaWebhookEventTypeId.ACCOUNT_CONNECTED:
@@ -529,54 +577,165 @@ export class PaymentWebhooksService {
     });
   }
 
+  // Ids a bank-transfer webhook (768/769) carries that can match
+  // Payout.provider_transfer_id. payouts.service stores the :send response's
+  // `commandId` — the 769's `CommandId` — and only falls back to the fee
+  // command's `bankCommandId` (the 769's `BankCommandId`) when Viva returned
+  // no commandId. Every real 769 carries both, so CommandId must win.
+  private bankTransferIds(eventData?: Record<string, unknown>): string[] {
+    return [eventData?.CommandId, eventData?.BankCommandId].filter(
+      (id): id is string => typeof id === 'string' && id.length > 0,
+    );
+  }
+
+  // Viva sends a 769 whether or not the transfer went through — it carries no
+  // success/failure field. A failure is signalled separately by a 2054
+  // reversal (see handleAccountTransactionCreated), which can land after the
+  // payout was already marked COMPLETED here and will then fail it.
   private async handleBankTransferExecuted(eventData?: Record<string, unknown>): Promise<void> {
-    const commandId = eventData?.BankCommandId ?? eventData?.bankCommandId ?? eventData?.CommandId;
-    if (typeof commandId !== 'string') {
-      this.logger.warn('Bank-transfer-executed webhook missing a command id to match a Payout');
-      return;
+    const ids = this.bankTransferIds(eventData);
+    if (ids.length === 0) {
+      throw new Error('Bank-transfer-executed webhook missing CommandId/BankCommandId to match a Payout');
     }
 
-    const payout = await this.prisma.payout.findFirst({ where: { provider_transfer_id: commandId } });
+    const payout = await this.prisma.payout.findFirst({ where: { provider_transfer_id: { in: ids } } });
     if (!payout) {
-      this.logger.warn(`No Payout found for provider_transfer_id=${commandId}`);
-      return;
+      // Thrown, not logged, so an unmatched transfer is visible in
+      // webhook_events.processing_error instead of silently "processed".
+      throw new Error(`No Payout found for bank transfer CommandId/BankCommandId ${ids.join(', ')}`);
     }
     if (payout.status !== PayoutExecutionStatus.PROCESSING) return;
 
-    const succeeded = eventData?.Success !== false && eventData?.StatusId !== 'FAILED';
-
+    const now = new Date();
     await this.prisma.$transaction(async (tx) => {
-      if (succeeded) {
-        await tx.payout.update({
-          where: { id: payout.id },
-          data: { status: PayoutExecutionStatus.COMPLETED, executed_at: new Date() },
-        });
-        await tx.tipDistribution.updateMany({
-          where: { payout_id: payout.id },
-          data: { payout_status: PayoutStatus.PAID, paid_out_at: new Date() },
-        });
-      } else {
-        await tx.payout.update({
-          where: { id: payout.id },
-          data: { status: PayoutExecutionStatus.FAILED, failure_reason: 'Viva reported bank transfer failure' },
-        });
-        await tx.tipDistribution.updateMany({
-          where: { payout_id: payout.id },
-          data: { payout_status: PayoutStatus.PENDING, payout_id: null },
-        });
-        // If this payout was executed by approving an invoice-backed
-        // PayoutRequest, put the request back in the admin queue. Its
-        // distributions are still locked to it (payout_request_id untouched
-        // above), so the admin can simply approve again.
-        await tx.payoutRequest.updateMany({
-          where: { payout_id: payout.id, status: PayoutRequestStatus.APPROVED },
-          data: {
-            status: PayoutRequestStatus.PENDING_REVIEW,
-            payout_id: null,
-            failure_reason: 'Viva reported bank transfer failure',
-          },
-        });
-      }
+      await tx.payout.update({
+        where: { id: payout.id },
+        data: { status: PayoutExecutionStatus.COMPLETED, executed_at: now },
+      });
+      await tx.tipDistribution.updateMany({
+        where: { payout_id: payout.id },
+        data: { payout_status: PayoutStatus.PAID, paid_out_at: now },
+      });
+    });
+  }
+
+  // Only the outgoing-bank-transfer reversal (SubTypeId 30) matters here;
+  // every other wallet movement (top-ups, fees, billing) is ignored. Its
+  // ParentId is the WalletTransactionId of the 769 for the failed transfer,
+  // which is only in that stored 769's payload — so the payout is reached
+  // through it.
+  private async handleAccountTransactionCreated(eventData?: Record<string, unknown>): Promise<void> {
+    if (eventData?.SubTypeId === VIVA_ACCOUNT_TRANSACTION_SUBTYPE_TRANSFER_REVERSAL) {
+      return this.handleBankTransferReversal(eventData);
+    }
+    if (isVivaFeeDebit(eventData)) {
+      return this.recordProviderFee(eventData!);
+    }
+  }
+
+  // One ProviderFee row per Viva fee debit — the ledger behind Viva's
+  // monthly invoices. Upserted on the wallet transaction id, so redelivery
+  // and the reconciliation retry are both harmless.
+  private async recordProviderFee(eventData: Record<string, unknown>): Promise<void> {
+    const walletTransactionId = eventData.WalletTransactionId;
+    if (typeof walletTransactionId !== 'string') {
+      throw new Error('Fee debit (2054) missing WalletTransactionId');
+    }
+    const description = typeof eventData.Description === 'string' ? eventData.Description : '';
+    const period = parseVivaBillingPeriod(description);
+
+    await this.prisma.providerFee.upsert({
+      where: { provider_transaction_id: walletTransactionId },
+      update: {},
+      create: {
+        provider_transaction_id: walletTransactionId,
+        parent_transaction_id: typeof eventData.ParentId === 'string' ? eventData.ParentId : null,
+        category: vivaFeeCategory(eventData.SubTypeId as number),
+        amount: Math.round(Math.abs(eventData.Amount as number) * 100),
+        currency: currencyFromIsoNumeric(eventData.CurrencyCode),
+        description,
+        tag: typeof eventData.Tag === 'string' ? eventData.Tag : null,
+        sub_type_id: eventData.SubTypeId as number,
+        period_from: period?.from ?? null,
+        period_to: period?.to ?? null,
+        charged_at: new Date(),
+      },
+    });
+  }
+
+  // Fills in a payout's transfer fee when the :send response didn't carry
+  // one. Viva's `Fee` here is in major units.
+  private async handleBankTransferCreated(eventData?: Record<string, unknown>): Promise<void> {
+    const fee = eventData?.Fee;
+    const ids = this.bankTransferIds(eventData);
+    if (typeof fee !== 'number' || ids.length === 0) return;
+
+    await this.prisma.payout.updateMany({
+      where: { provider_transfer_id: { in: ids }, provider_fee: null },
+      data: { provider_fee: Math.round(fee * 100) },
+    });
+  }
+
+  private async handleBankTransferReversal(eventData: Record<string, unknown>): Promise<void> {
+
+    const parentId = eventData?.ParentId;
+    if (typeof parentId !== 'string') {
+      throw new Error('Bank-transfer reversal (2054/30) missing ParentId');
+    }
+
+    const executedEvent = await this.prisma.webhookEvent.findFirst({
+      where: {
+        event_type_id: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+        payload: { path: ['EventData', 'WalletTransactionId'], equals: parentId },
+      },
+    });
+    if (!executedEvent) {
+      throw new Error(`Bank-transfer reversal: no 769 webhook with WalletTransactionId=${parentId}`);
+    }
+
+    const executedData = (executedEvent.payload as { EventData?: Record<string, unknown> } | null)?.EventData;
+    const ids = this.bankTransferIds(executedData);
+    const payout = ids.length
+      ? await this.prisma.payout.findFirst({ where: { provider_transfer_id: { in: ids } } })
+      : null;
+    if (!payout) {
+      throw new Error(`Bank-transfer reversal: no Payout found for CommandId/BankCommandId ${ids.join(', ')}`);
+    }
+
+    await this.failPayout(payout.id, 'Viva reversed the bank transfer (it did not reach the bank account)');
+  }
+
+  // Marks a payout FAILED and releases its shares so the next payout run (or
+  // the payout request's re-approval) can pick them up again. Valid from
+  // PROCESSING and from COMPLETED: a reversal can arrive after the 769
+  // already completed the payout.
+  private async failPayout(payoutId: string, reason: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.payout.updateMany({
+        where: {
+          id: payoutId,
+          status: { in: [PayoutExecutionStatus.PROCESSING, PayoutExecutionStatus.COMPLETED] },
+        },
+        data: { status: PayoutExecutionStatus.FAILED, failure_reason: reason, executed_at: null },
+      });
+      if (count === 0) return; // already FAILED/CANCELLED — duplicate reversal
+
+      await tx.tipDistribution.updateMany({
+        where: { payout_id: payoutId },
+        data: { payout_status: PayoutStatus.PENDING, payout_id: null, paid_out_at: null },
+      });
+      // If this payout was executed by approving an invoice-backed
+      // PayoutRequest, put the request back in the admin queue. Its
+      // distributions are still locked to it (payout_request_id untouched
+      // above), so the admin can simply approve again.
+      await tx.payoutRequest.updateMany({
+        where: { payout_id: payoutId, status: PayoutRequestStatus.APPROVED },
+        data: {
+          status: PayoutRequestStatus.PENDING_REVIEW,
+          payout_id: null,
+          failure_reason: reason,
+        },
+      });
     });
   }
 

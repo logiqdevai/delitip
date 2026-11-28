@@ -109,6 +109,11 @@ export type PaymentTransaction = $Result.DefaultSelection<Prisma.$PaymentTransac
  */
 export type WebhookEvent = $Result.DefaultSelection<Prisma.$WebhookEventPayload>
 /**
+ * Model ProviderFee
+ * 
+ */
+export type ProviderFee = $Result.DefaultSelection<Prisma.$ProviderFeePayload>
+/**
  * Model TipDistribution
  * 
  */
@@ -378,6 +383,16 @@ export const PaymentProvider: {
 export type PaymentProvider = (typeof PaymentProvider)[keyof typeof PaymentProvider]
 
 
+export const ProviderFeeCategory: {
+  CARD_COMMISSION: 'CARD_COMMISSION',
+  BILLING_FEE: 'BILLING_FEE',
+  TOP_UP_FEE: 'TOP_UP_FEE',
+  OTHER: 'OTHER'
+};
+
+export type ProviderFeeCategory = (typeof ProviderFeeCategory)[keyof typeof ProviderFeeCategory]
+
+
 export const DistributionPayoutMode: {
   DIRECT: 'DIRECT',
   VIA_STORE: 'VIA_STORE'
@@ -556,6 +571,10 @@ export const PayoutMethod: typeof $Enums.PayoutMethod
 export type PaymentProvider = $Enums.PaymentProvider
 
 export const PaymentProvider: typeof $Enums.PaymentProvider
+
+export type ProviderFeeCategory = $Enums.ProviderFeeCategory
+
+export const ProviderFeeCategory: typeof $Enums.ProviderFeeCategory
 
 export type DistributionPayoutMode = $Enums.DistributionPayoutMode
 
@@ -911,6 +930,16 @@ export class PrismaClient<
     * ```
     */
   get webhookEvent(): Prisma.WebhookEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.providerFee`: Exposes CRUD operations for the **ProviderFee** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProviderFees
+    * const providerFees = await prisma.providerFee.findMany()
+    * ```
+    */
+  get providerFee(): Prisma.ProviderFeeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tipDistribution`: Exposes CRUD operations for the **TipDistribution** model.
@@ -1534,6 +1563,7 @@ export namespace Prisma {
     Tip: 'Tip',
     PaymentTransaction: 'PaymentTransaction',
     WebhookEvent: 'WebhookEvent',
+    ProviderFee: 'ProviderFee',
     TipDistribution: 'TipDistribution',
     Payout: 'Payout',
     PayoutRequest: 'PayoutRequest',
@@ -1566,7 +1596,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "passwordResetToken" | "document" | "organization" | "organizationMember" | "subscription" | "store" | "employee" | "spot" | "qrCode" | "qrCodeSpot" | "qrCodeEmployee" | "qrTemplateCustomization" | "distributionRule" | "distributionRuleRecipient" | "payoutAccount" | "tip" | "paymentTransaction" | "webhookEvent" | "tipDistribution" | "payout" | "payoutRequest" | "settlement" | "settlementAdjustment" | "refund" | "review" | "reviewCategory" | "reviewCategoryRating" | "reviewTag" | "reviewTagAssignment" | "feedbackQuestion" | "feedbackResponse" | "alertPreference" | "alert" | "insightSummary" | "appConfig"
+      modelProps: "user" | "passwordResetToken" | "document" | "organization" | "organizationMember" | "subscription" | "store" | "employee" | "spot" | "qrCode" | "qrCodeSpot" | "qrCodeEmployee" | "qrTemplateCustomization" | "distributionRule" | "distributionRuleRecipient" | "payoutAccount" | "tip" | "paymentTransaction" | "webhookEvent" | "providerFee" | "tipDistribution" | "payout" | "payoutRequest" | "settlement" | "settlementAdjustment" | "refund" | "review" | "reviewCategory" | "reviewCategoryRating" | "reviewTag" | "reviewTagAssignment" | "feedbackQuestion" | "feedbackResponse" | "alertPreference" | "alert" | "insightSummary" | "appConfig"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2976,6 +3006,80 @@ export namespace Prisma {
           }
         }
       }
+      ProviderFee: {
+        payload: Prisma.$ProviderFeePayload<ExtArgs>
+        fields: Prisma.ProviderFeeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProviderFeeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProviderFeeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          findFirst: {
+            args: Prisma.ProviderFeeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProviderFeeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          findMany: {
+            args: Prisma.ProviderFeeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>[]
+          }
+          create: {
+            args: Prisma.ProviderFeeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          createMany: {
+            args: Prisma.ProviderFeeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProviderFeeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>[]
+          }
+          delete: {
+            args: Prisma.ProviderFeeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          update: {
+            args: Prisma.ProviderFeeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProviderFeeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProviderFeeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProviderFeeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>[]
+          }
+          upsert: {
+            args: Prisma.ProviderFeeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFeePayload>
+          }
+          aggregate: {
+            args: Prisma.ProviderFeeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProviderFee>
+          }
+          groupBy: {
+            args: Prisma.ProviderFeeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProviderFeeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProviderFeeCountArgs<ExtArgs>
+            result: $Utils.Optional<ProviderFeeCountAggregateOutputType> | number
+          }
+        }
+      }
       TipDistribution: {
         payload: Prisma.$TipDistributionPayload<ExtArgs>
         fields: Prisma.TipDistributionFieldRefs
@@ -4361,6 +4465,7 @@ export namespace Prisma {
     tip?: TipOmit
     paymentTransaction?: PaymentTransactionOmit
     webhookEvent?: WebhookEventOmit
+    providerFee?: ProviderFeeOmit
     tipDistribution?: TipDistributionOmit
     payout?: PayoutOmit
     payoutRequest?: PayoutRequestOmit
@@ -29413,6 +29518,1169 @@ export namespace Prisma {
 
 
   /**
+   * Model ProviderFee
+   */
+
+  export type AggregateProviderFee = {
+    _count: ProviderFeeCountAggregateOutputType | null
+    _avg: ProviderFeeAvgAggregateOutputType | null
+    _sum: ProviderFeeSumAggregateOutputType | null
+    _min: ProviderFeeMinAggregateOutputType | null
+    _max: ProviderFeeMaxAggregateOutputType | null
+  }
+
+  export type ProviderFeeAvgAggregateOutputType = {
+    amount: number | null
+    sub_type_id: number | null
+  }
+
+  export type ProviderFeeSumAggregateOutputType = {
+    amount: number | null
+    sub_type_id: number | null
+  }
+
+  export type ProviderFeeMinAggregateOutputType = {
+    id: string | null
+    provider: $Enums.PaymentProvider | null
+    provider_transaction_id: string | null
+    parent_transaction_id: string | null
+    category: $Enums.ProviderFeeCategory | null
+    amount: number | null
+    currency: $Enums.Currency | null
+    description: string | null
+    tag: string | null
+    sub_type_id: number | null
+    period_from: Date | null
+    period_to: Date | null
+    charged_at: Date | null
+    webhook_event_id: string | null
+    created_at: Date | null
+  }
+
+  export type ProviderFeeMaxAggregateOutputType = {
+    id: string | null
+    provider: $Enums.PaymentProvider | null
+    provider_transaction_id: string | null
+    parent_transaction_id: string | null
+    category: $Enums.ProviderFeeCategory | null
+    amount: number | null
+    currency: $Enums.Currency | null
+    description: string | null
+    tag: string | null
+    sub_type_id: number | null
+    period_from: Date | null
+    period_to: Date | null
+    charged_at: Date | null
+    webhook_event_id: string | null
+    created_at: Date | null
+  }
+
+  export type ProviderFeeCountAggregateOutputType = {
+    id: number
+    provider: number
+    provider_transaction_id: number
+    parent_transaction_id: number
+    category: number
+    amount: number
+    currency: number
+    description: number
+    tag: number
+    sub_type_id: number
+    period_from: number
+    period_to: number
+    charged_at: number
+    webhook_event_id: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type ProviderFeeAvgAggregateInputType = {
+    amount?: true
+    sub_type_id?: true
+  }
+
+  export type ProviderFeeSumAggregateInputType = {
+    amount?: true
+    sub_type_id?: true
+  }
+
+  export type ProviderFeeMinAggregateInputType = {
+    id?: true
+    provider?: true
+    provider_transaction_id?: true
+    parent_transaction_id?: true
+    category?: true
+    amount?: true
+    currency?: true
+    description?: true
+    tag?: true
+    sub_type_id?: true
+    period_from?: true
+    period_to?: true
+    charged_at?: true
+    webhook_event_id?: true
+    created_at?: true
+  }
+
+  export type ProviderFeeMaxAggregateInputType = {
+    id?: true
+    provider?: true
+    provider_transaction_id?: true
+    parent_transaction_id?: true
+    category?: true
+    amount?: true
+    currency?: true
+    description?: true
+    tag?: true
+    sub_type_id?: true
+    period_from?: true
+    period_to?: true
+    charged_at?: true
+    webhook_event_id?: true
+    created_at?: true
+  }
+
+  export type ProviderFeeCountAggregateInputType = {
+    id?: true
+    provider?: true
+    provider_transaction_id?: true
+    parent_transaction_id?: true
+    category?: true
+    amount?: true
+    currency?: true
+    description?: true
+    tag?: true
+    sub_type_id?: true
+    period_from?: true
+    period_to?: true
+    charged_at?: true
+    webhook_event_id?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type ProviderFeeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProviderFee to aggregate.
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFees to fetch.
+     */
+    orderBy?: ProviderFeeOrderByWithRelationInput | ProviderFeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProviderFeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProviderFees
+    **/
+    _count?: true | ProviderFeeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProviderFeeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProviderFeeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProviderFeeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProviderFeeMaxAggregateInputType
+  }
+
+  export type GetProviderFeeAggregateType<T extends ProviderFeeAggregateArgs> = {
+        [P in keyof T & keyof AggregateProviderFee]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProviderFee[P]>
+      : GetScalarType<T[P], AggregateProviderFee[P]>
+  }
+
+
+
+
+  export type ProviderFeeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProviderFeeWhereInput
+    orderBy?: ProviderFeeOrderByWithAggregationInput | ProviderFeeOrderByWithAggregationInput[]
+    by: ProviderFeeScalarFieldEnum[] | ProviderFeeScalarFieldEnum
+    having?: ProviderFeeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProviderFeeCountAggregateInputType | true
+    _avg?: ProviderFeeAvgAggregateInputType
+    _sum?: ProviderFeeSumAggregateInputType
+    _min?: ProviderFeeMinAggregateInputType
+    _max?: ProviderFeeMaxAggregateInputType
+  }
+
+  export type ProviderFeeGroupByOutputType = {
+    id: string
+    provider: $Enums.PaymentProvider
+    provider_transaction_id: string
+    parent_transaction_id: string | null
+    category: $Enums.ProviderFeeCategory
+    amount: number
+    currency: $Enums.Currency | null
+    description: string
+    tag: string | null
+    sub_type_id: number
+    period_from: Date | null
+    period_to: Date | null
+    charged_at: Date
+    webhook_event_id: string | null
+    created_at: Date
+    _count: ProviderFeeCountAggregateOutputType | null
+    _avg: ProviderFeeAvgAggregateOutputType | null
+    _sum: ProviderFeeSumAggregateOutputType | null
+    _min: ProviderFeeMinAggregateOutputType | null
+    _max: ProviderFeeMaxAggregateOutputType | null
+  }
+
+  type GetProviderFeeGroupByPayload<T extends ProviderFeeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProviderFeeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProviderFeeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProviderFeeGroupByOutputType[P]>
+            : GetScalarType<T[P], ProviderFeeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProviderFeeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    provider?: boolean
+    provider_transaction_id?: boolean
+    parent_transaction_id?: boolean
+    category?: boolean
+    amount?: boolean
+    currency?: boolean
+    description?: boolean
+    tag?: boolean
+    sub_type_id?: boolean
+    period_from?: boolean
+    period_to?: boolean
+    charged_at?: boolean
+    webhook_event_id?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["providerFee"]>
+
+  export type ProviderFeeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    provider?: boolean
+    provider_transaction_id?: boolean
+    parent_transaction_id?: boolean
+    category?: boolean
+    amount?: boolean
+    currency?: boolean
+    description?: boolean
+    tag?: boolean
+    sub_type_id?: boolean
+    period_from?: boolean
+    period_to?: boolean
+    charged_at?: boolean
+    webhook_event_id?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["providerFee"]>
+
+  export type ProviderFeeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    provider?: boolean
+    provider_transaction_id?: boolean
+    parent_transaction_id?: boolean
+    category?: boolean
+    amount?: boolean
+    currency?: boolean
+    description?: boolean
+    tag?: boolean
+    sub_type_id?: boolean
+    period_from?: boolean
+    period_to?: boolean
+    charged_at?: boolean
+    webhook_event_id?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["providerFee"]>
+
+  export type ProviderFeeSelectScalar = {
+    id?: boolean
+    provider?: boolean
+    provider_transaction_id?: boolean
+    parent_transaction_id?: boolean
+    category?: boolean
+    amount?: boolean
+    currency?: boolean
+    description?: boolean
+    tag?: boolean
+    sub_type_id?: boolean
+    period_from?: boolean
+    period_to?: boolean
+    charged_at?: boolean
+    webhook_event_id?: boolean
+    created_at?: boolean
+  }
+
+  export type ProviderFeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "provider" | "provider_transaction_id" | "parent_transaction_id" | "category" | "amount" | "currency" | "description" | "tag" | "sub_type_id" | "period_from" | "period_to" | "charged_at" | "webhook_event_id" | "created_at", ExtArgs["result"]["providerFee"]>
+
+  export type $ProviderFeePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProviderFee"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      provider: $Enums.PaymentProvider
+      provider_transaction_id: string
+      parent_transaction_id: string | null
+      category: $Enums.ProviderFeeCategory
+      amount: number
+      currency: $Enums.Currency | null
+      description: string
+      tag: string | null
+      sub_type_id: number
+      period_from: Date | null
+      period_to: Date | null
+      charged_at: Date
+      webhook_event_id: string | null
+      created_at: Date
+    }, ExtArgs["result"]["providerFee"]>
+    composites: {}
+  }
+
+  type ProviderFeeGetPayload<S extends boolean | null | undefined | ProviderFeeDefaultArgs> = $Result.GetResult<Prisma.$ProviderFeePayload, S>
+
+  type ProviderFeeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProviderFeeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProviderFeeCountAggregateInputType | true
+    }
+
+  export interface ProviderFeeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProviderFee'], meta: { name: 'ProviderFee' } }
+    /**
+     * Find zero or one ProviderFee that matches the filter.
+     * @param {ProviderFeeFindUniqueArgs} args - Arguments to find a ProviderFee
+     * @example
+     * // Get one ProviderFee
+     * const providerFee = await prisma.providerFee.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProviderFeeFindUniqueArgs>(args: SelectSubset<T, ProviderFeeFindUniqueArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProviderFee that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProviderFeeFindUniqueOrThrowArgs} args - Arguments to find a ProviderFee
+     * @example
+     * // Get one ProviderFee
+     * const providerFee = await prisma.providerFee.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProviderFeeFindUniqueOrThrowArgs>(args: SelectSubset<T, ProviderFeeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProviderFee that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeFindFirstArgs} args - Arguments to find a ProviderFee
+     * @example
+     * // Get one ProviderFee
+     * const providerFee = await prisma.providerFee.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProviderFeeFindFirstArgs>(args?: SelectSubset<T, ProviderFeeFindFirstArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProviderFee that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeFindFirstOrThrowArgs} args - Arguments to find a ProviderFee
+     * @example
+     * // Get one ProviderFee
+     * const providerFee = await prisma.providerFee.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProviderFeeFindFirstOrThrowArgs>(args?: SelectSubset<T, ProviderFeeFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProviderFees that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProviderFees
+     * const providerFees = await prisma.providerFee.findMany()
+     * 
+     * // Get first 10 ProviderFees
+     * const providerFees = await prisma.providerFee.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const providerFeeWithIdOnly = await prisma.providerFee.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProviderFeeFindManyArgs>(args?: SelectSubset<T, ProviderFeeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProviderFee.
+     * @param {ProviderFeeCreateArgs} args - Arguments to create a ProviderFee.
+     * @example
+     * // Create one ProviderFee
+     * const ProviderFee = await prisma.providerFee.create({
+     *   data: {
+     *     // ... data to create a ProviderFee
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProviderFeeCreateArgs>(args: SelectSubset<T, ProviderFeeCreateArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProviderFees.
+     * @param {ProviderFeeCreateManyArgs} args - Arguments to create many ProviderFees.
+     * @example
+     * // Create many ProviderFees
+     * const providerFee = await prisma.providerFee.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProviderFeeCreateManyArgs>(args?: SelectSubset<T, ProviderFeeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProviderFees and returns the data saved in the database.
+     * @param {ProviderFeeCreateManyAndReturnArgs} args - Arguments to create many ProviderFees.
+     * @example
+     * // Create many ProviderFees
+     * const providerFee = await prisma.providerFee.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProviderFees and only return the `id`
+     * const providerFeeWithIdOnly = await prisma.providerFee.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProviderFeeCreateManyAndReturnArgs>(args?: SelectSubset<T, ProviderFeeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProviderFee.
+     * @param {ProviderFeeDeleteArgs} args - Arguments to delete one ProviderFee.
+     * @example
+     * // Delete one ProviderFee
+     * const ProviderFee = await prisma.providerFee.delete({
+     *   where: {
+     *     // ... filter to delete one ProviderFee
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProviderFeeDeleteArgs>(args: SelectSubset<T, ProviderFeeDeleteArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProviderFee.
+     * @param {ProviderFeeUpdateArgs} args - Arguments to update one ProviderFee.
+     * @example
+     * // Update one ProviderFee
+     * const providerFee = await prisma.providerFee.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProviderFeeUpdateArgs>(args: SelectSubset<T, ProviderFeeUpdateArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProviderFees.
+     * @param {ProviderFeeDeleteManyArgs} args - Arguments to filter ProviderFees to delete.
+     * @example
+     * // Delete a few ProviderFees
+     * const { count } = await prisma.providerFee.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProviderFeeDeleteManyArgs>(args?: SelectSubset<T, ProviderFeeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProviderFees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProviderFees
+     * const providerFee = await prisma.providerFee.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProviderFeeUpdateManyArgs>(args: SelectSubset<T, ProviderFeeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProviderFees and returns the data updated in the database.
+     * @param {ProviderFeeUpdateManyAndReturnArgs} args - Arguments to update many ProviderFees.
+     * @example
+     * // Update many ProviderFees
+     * const providerFee = await prisma.providerFee.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProviderFees and only return the `id`
+     * const providerFeeWithIdOnly = await prisma.providerFee.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProviderFeeUpdateManyAndReturnArgs>(args: SelectSubset<T, ProviderFeeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProviderFee.
+     * @param {ProviderFeeUpsertArgs} args - Arguments to update or create a ProviderFee.
+     * @example
+     * // Update or create a ProviderFee
+     * const providerFee = await prisma.providerFee.upsert({
+     *   create: {
+     *     // ... data to create a ProviderFee
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProviderFee we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProviderFeeUpsertArgs>(args: SelectSubset<T, ProviderFeeUpsertArgs<ExtArgs>>): Prisma__ProviderFeeClient<$Result.GetResult<Prisma.$ProviderFeePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProviderFees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeCountArgs} args - Arguments to filter ProviderFees to count.
+     * @example
+     * // Count the number of ProviderFees
+     * const count = await prisma.providerFee.count({
+     *   where: {
+     *     // ... the filter for the ProviderFees we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProviderFeeCountArgs>(
+      args?: Subset<T, ProviderFeeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProviderFeeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProviderFee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProviderFeeAggregateArgs>(args: Subset<T, ProviderFeeAggregateArgs>): Prisma.PrismaPromise<GetProviderFeeAggregateType<T>>
+
+    /**
+     * Group by ProviderFee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFeeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProviderFeeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProviderFeeGroupByArgs['orderBy'] }
+        : { orderBy?: ProviderFeeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProviderFeeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProviderFeeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProviderFee model
+   */
+  readonly fields: ProviderFeeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProviderFee.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProviderFeeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProviderFee model
+   */
+  interface ProviderFeeFieldRefs {
+    readonly id: FieldRef<"ProviderFee", 'String'>
+    readonly provider: FieldRef<"ProviderFee", 'PaymentProvider'>
+    readonly provider_transaction_id: FieldRef<"ProviderFee", 'String'>
+    readonly parent_transaction_id: FieldRef<"ProviderFee", 'String'>
+    readonly category: FieldRef<"ProviderFee", 'ProviderFeeCategory'>
+    readonly amount: FieldRef<"ProviderFee", 'Int'>
+    readonly currency: FieldRef<"ProviderFee", 'Currency'>
+    readonly description: FieldRef<"ProviderFee", 'String'>
+    readonly tag: FieldRef<"ProviderFee", 'String'>
+    readonly sub_type_id: FieldRef<"ProviderFee", 'Int'>
+    readonly period_from: FieldRef<"ProviderFee", 'DateTime'>
+    readonly period_to: FieldRef<"ProviderFee", 'DateTime'>
+    readonly charged_at: FieldRef<"ProviderFee", 'DateTime'>
+    readonly webhook_event_id: FieldRef<"ProviderFee", 'String'>
+    readonly created_at: FieldRef<"ProviderFee", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProviderFee findUnique
+   */
+  export type ProviderFeeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter, which ProviderFee to fetch.
+     */
+    where: ProviderFeeWhereUniqueInput
+  }
+
+  /**
+   * ProviderFee findUniqueOrThrow
+   */
+  export type ProviderFeeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter, which ProviderFee to fetch.
+     */
+    where: ProviderFeeWhereUniqueInput
+  }
+
+  /**
+   * ProviderFee findFirst
+   */
+  export type ProviderFeeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter, which ProviderFee to fetch.
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFees to fetch.
+     */
+    orderBy?: ProviderFeeOrderByWithRelationInput | ProviderFeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProviderFees.
+     */
+    cursor?: ProviderFeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProviderFees.
+     */
+    distinct?: ProviderFeeScalarFieldEnum | ProviderFeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFee findFirstOrThrow
+   */
+  export type ProviderFeeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter, which ProviderFee to fetch.
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFees to fetch.
+     */
+    orderBy?: ProviderFeeOrderByWithRelationInput | ProviderFeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProviderFees.
+     */
+    cursor?: ProviderFeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProviderFees.
+     */
+    distinct?: ProviderFeeScalarFieldEnum | ProviderFeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFee findMany
+   */
+  export type ProviderFeeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter, which ProviderFees to fetch.
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFees to fetch.
+     */
+    orderBy?: ProviderFeeOrderByWithRelationInput | ProviderFeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProviderFees.
+     */
+    cursor?: ProviderFeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFees.
+     */
+    skip?: number
+    distinct?: ProviderFeeScalarFieldEnum | ProviderFeeScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFee create
+   */
+  export type ProviderFeeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ProviderFee.
+     */
+    data: XOR<ProviderFeeCreateInput, ProviderFeeUncheckedCreateInput>
+  }
+
+  /**
+   * ProviderFee createMany
+   */
+  export type ProviderFeeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProviderFees.
+     */
+    data: ProviderFeeCreateManyInput | ProviderFeeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProviderFee createManyAndReturn
+   */
+  export type ProviderFeeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProviderFees.
+     */
+    data: ProviderFeeCreateManyInput | ProviderFeeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProviderFee update
+   */
+  export type ProviderFeeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ProviderFee.
+     */
+    data: XOR<ProviderFeeUpdateInput, ProviderFeeUncheckedUpdateInput>
+    /**
+     * Choose, which ProviderFee to update.
+     */
+    where: ProviderFeeWhereUniqueInput
+  }
+
+  /**
+   * ProviderFee updateMany
+   */
+  export type ProviderFeeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProviderFees.
+     */
+    data: XOR<ProviderFeeUpdateManyMutationInput, ProviderFeeUncheckedUpdateManyInput>
+    /**
+     * Filter which ProviderFees to update
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * Limit how many ProviderFees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProviderFee updateManyAndReturn
+   */
+  export type ProviderFeeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * The data used to update ProviderFees.
+     */
+    data: XOR<ProviderFeeUpdateManyMutationInput, ProviderFeeUncheckedUpdateManyInput>
+    /**
+     * Filter which ProviderFees to update
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * Limit how many ProviderFees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProviderFee upsert
+   */
+  export type ProviderFeeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ProviderFee to update in case it exists.
+     */
+    where: ProviderFeeWhereUniqueInput
+    /**
+     * In case the ProviderFee found by the `where` argument doesn't exist, create a new ProviderFee with this data.
+     */
+    create: XOR<ProviderFeeCreateInput, ProviderFeeUncheckedCreateInput>
+    /**
+     * In case the ProviderFee was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProviderFeeUpdateInput, ProviderFeeUncheckedUpdateInput>
+  }
+
+  /**
+   * ProviderFee delete
+   */
+  export type ProviderFeeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+    /**
+     * Filter which ProviderFee to delete.
+     */
+    where: ProviderFeeWhereUniqueInput
+  }
+
+  /**
+   * ProviderFee deleteMany
+   */
+  export type ProviderFeeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProviderFees to delete
+     */
+    where?: ProviderFeeWhereInput
+    /**
+     * Limit how many ProviderFees to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProviderFee without action
+   */
+  export type ProviderFeeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFee
+     */
+    select?: ProviderFeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProviderFee
+     */
+    omit?: ProviderFeeOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model TipDistribution
    */
 
@@ -30760,10 +32028,12 @@ export namespace Prisma {
 
   export type PayoutAvgAggregateOutputType = {
     amount: number | null
+    provider_fee: number | null
   }
 
   export type PayoutSumAggregateOutputType = {
     amount: number | null
+    provider_fee: number | null
   }
 
   export type PayoutMinAggregateOutputType = {
@@ -30776,6 +32046,7 @@ export namespace Prisma {
     currency: $Enums.Currency | null
     provider: $Enums.PaymentProvider | null
     provider_transfer_id: string | null
+    provider_fee: number | null
     status: $Enums.PayoutExecutionStatus | null
     failure_reason: string | null
     executed_at: Date | null
@@ -30793,6 +32064,7 @@ export namespace Prisma {
     currency: $Enums.Currency | null
     provider: $Enums.PaymentProvider | null
     provider_transfer_id: string | null
+    provider_fee: number | null
     status: $Enums.PayoutExecutionStatus | null
     failure_reason: string | null
     executed_at: Date | null
@@ -30810,6 +32082,7 @@ export namespace Prisma {
     currency: number
     provider: number
     provider_transfer_id: number
+    provider_fee: number
     status: number
     failure_reason: number
     executed_at: number
@@ -30821,10 +32094,12 @@ export namespace Prisma {
 
   export type PayoutAvgAggregateInputType = {
     amount?: true
+    provider_fee?: true
   }
 
   export type PayoutSumAggregateInputType = {
     amount?: true
+    provider_fee?: true
   }
 
   export type PayoutMinAggregateInputType = {
@@ -30837,6 +32112,7 @@ export namespace Prisma {
     currency?: true
     provider?: true
     provider_transfer_id?: true
+    provider_fee?: true
     status?: true
     failure_reason?: true
     executed_at?: true
@@ -30854,6 +32130,7 @@ export namespace Prisma {
     currency?: true
     provider?: true
     provider_transfer_id?: true
+    provider_fee?: true
     status?: true
     failure_reason?: true
     executed_at?: true
@@ -30871,6 +32148,7 @@ export namespace Prisma {
     currency?: true
     provider?: true
     provider_transfer_id?: true
+    provider_fee?: true
     status?: true
     failure_reason?: true
     executed_at?: true
@@ -30975,6 +32253,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider: $Enums.PaymentProvider
     provider_transfer_id: string | null
+    provider_fee: number | null
     status: $Enums.PayoutExecutionStatus
     failure_reason: string | null
     executed_at: Date | null
@@ -31011,6 +32290,7 @@ export namespace Prisma {
     currency?: boolean
     provider?: boolean
     provider_transfer_id?: boolean
+    provider_fee?: boolean
     status?: boolean
     failure_reason?: boolean
     executed_at?: boolean
@@ -31034,6 +32314,7 @@ export namespace Prisma {
     currency?: boolean
     provider?: boolean
     provider_transfer_id?: boolean
+    provider_fee?: boolean
     status?: boolean
     failure_reason?: boolean
     executed_at?: boolean
@@ -31054,6 +32335,7 @@ export namespace Prisma {
     currency?: boolean
     provider?: boolean
     provider_transfer_id?: boolean
+    provider_fee?: boolean
     status?: boolean
     failure_reason?: boolean
     executed_at?: boolean
@@ -31074,6 +32356,7 @@ export namespace Prisma {
     currency?: boolean
     provider?: boolean
     provider_transfer_id?: boolean
+    provider_fee?: boolean
     status?: boolean
     failure_reason?: boolean
     executed_at?: boolean
@@ -31081,7 +32364,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type PayoutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "recipient_type" | "store_id" | "employee_id" | "payout_account_id" | "amount" | "currency" | "provider" | "provider_transfer_id" | "status" | "failure_reason" | "executed_at" | "created_at" | "updated_at", ExtArgs["result"]["payout"]>
+  export type PayoutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "recipient_type" | "store_id" | "employee_id" | "payout_account_id" | "amount" | "currency" | "provider" | "provider_transfer_id" | "provider_fee" | "status" | "failure_reason" | "executed_at" | "created_at" | "updated_at", ExtArgs["result"]["payout"]>
   export type PayoutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     store?: boolean | Payout$storeArgs<ExtArgs>
     employee?: boolean | Payout$employeeArgs<ExtArgs>
@@ -31120,6 +32403,7 @@ export namespace Prisma {
       currency: $Enums.Currency
       provider: $Enums.PaymentProvider
       provider_transfer_id: string | null
+      provider_fee: number | null
       status: $Enums.PayoutExecutionStatus
       failure_reason: string | null
       executed_at: Date | null
@@ -31562,6 +32846,7 @@ export namespace Prisma {
     readonly currency: FieldRef<"Payout", 'Currency'>
     readonly provider: FieldRef<"Payout", 'PaymentProvider'>
     readonly provider_transfer_id: FieldRef<"Payout", 'String'>
+    readonly provider_fee: FieldRef<"Payout", 'Int'>
     readonly status: FieldRef<"Payout", 'PayoutExecutionStatus'>
     readonly failure_reason: FieldRef<"Payout", 'String'>
     readonly executed_at: FieldRef<"Payout", 'DateTime'>
@@ -50439,6 +51724,27 @@ export namespace Prisma {
   export type WebhookEventScalarFieldEnum = (typeof WebhookEventScalarFieldEnum)[keyof typeof WebhookEventScalarFieldEnum]
 
 
+  export const ProviderFeeScalarFieldEnum: {
+    id: 'id',
+    provider: 'provider',
+    provider_transaction_id: 'provider_transaction_id',
+    parent_transaction_id: 'parent_transaction_id',
+    category: 'category',
+    amount: 'amount',
+    currency: 'currency',
+    description: 'description',
+    tag: 'tag',
+    sub_type_id: 'sub_type_id',
+    period_from: 'period_from',
+    period_to: 'period_to',
+    charged_at: 'charged_at',
+    webhook_event_id: 'webhook_event_id',
+    created_at: 'created_at'
+  };
+
+  export type ProviderFeeScalarFieldEnum = (typeof ProviderFeeScalarFieldEnum)[keyof typeof ProviderFeeScalarFieldEnum]
+
+
   export const TipDistributionScalarFieldEnum: {
     id: 'id',
     tip_id: 'tip_id',
@@ -50470,6 +51776,7 @@ export namespace Prisma {
     currency: 'currency',
     provider: 'provider',
     provider_transfer_id: 'provider_transfer_id',
+    provider_fee: 'provider_fee',
     status: 'status',
     failure_reason: 'failure_reason',
     executed_at: 'executed_at',
@@ -51093,6 +52400,20 @@ export namespace Prisma {
    * Reference to a field of type 'PaymentTransactionStatus[]'
    */
   export type ListEnumPaymentTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentTransactionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProviderFeeCategory'
+   */
+  export type EnumProviderFeeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderFeeCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProviderFeeCategory[]'
+   */
+  export type ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProviderFeeCategory[]'>
     
 
 
@@ -53160,6 +54481,110 @@ export namespace Prisma {
     created_at?: DateTimeWithAggregatesFilter<"WebhookEvent"> | Date | string
   }
 
+  export type ProviderFeeWhereInput = {
+    AND?: ProviderFeeWhereInput | ProviderFeeWhereInput[]
+    OR?: ProviderFeeWhereInput[]
+    NOT?: ProviderFeeWhereInput | ProviderFeeWhereInput[]
+    id?: StringFilter<"ProviderFee"> | string
+    provider?: EnumPaymentProviderFilter<"ProviderFee"> | $Enums.PaymentProvider
+    provider_transaction_id?: StringFilter<"ProviderFee"> | string
+    parent_transaction_id?: StringNullableFilter<"ProviderFee"> | string | null
+    category?: EnumProviderFeeCategoryFilter<"ProviderFee"> | $Enums.ProviderFeeCategory
+    amount?: IntFilter<"ProviderFee"> | number
+    currency?: EnumCurrencyNullableFilter<"ProviderFee"> | $Enums.Currency | null
+    description?: StringFilter<"ProviderFee"> | string
+    tag?: StringNullableFilter<"ProviderFee"> | string | null
+    sub_type_id?: IntFilter<"ProviderFee"> | number
+    period_from?: DateTimeNullableFilter<"ProviderFee"> | Date | string | null
+    period_to?: DateTimeNullableFilter<"ProviderFee"> | Date | string | null
+    charged_at?: DateTimeFilter<"ProviderFee"> | Date | string
+    webhook_event_id?: StringNullableFilter<"ProviderFee"> | string | null
+    created_at?: DateTimeFilter<"ProviderFee"> | Date | string
+  }
+
+  export type ProviderFeeOrderByWithRelationInput = {
+    id?: SortOrder
+    provider?: SortOrder
+    provider_transaction_id?: SortOrder
+    parent_transaction_id?: SortOrderInput | SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrderInput | SortOrder
+    description?: SortOrder
+    tag?: SortOrderInput | SortOrder
+    sub_type_id?: SortOrder
+    period_from?: SortOrderInput | SortOrder
+    period_to?: SortOrderInput | SortOrder
+    charged_at?: SortOrder
+    webhook_event_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+  }
+
+  export type ProviderFeeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    provider_transaction_id?: string
+    AND?: ProviderFeeWhereInput | ProviderFeeWhereInput[]
+    OR?: ProviderFeeWhereInput[]
+    NOT?: ProviderFeeWhereInput | ProviderFeeWhereInput[]
+    provider?: EnumPaymentProviderFilter<"ProviderFee"> | $Enums.PaymentProvider
+    parent_transaction_id?: StringNullableFilter<"ProviderFee"> | string | null
+    category?: EnumProviderFeeCategoryFilter<"ProviderFee"> | $Enums.ProviderFeeCategory
+    amount?: IntFilter<"ProviderFee"> | number
+    currency?: EnumCurrencyNullableFilter<"ProviderFee"> | $Enums.Currency | null
+    description?: StringFilter<"ProviderFee"> | string
+    tag?: StringNullableFilter<"ProviderFee"> | string | null
+    sub_type_id?: IntFilter<"ProviderFee"> | number
+    period_from?: DateTimeNullableFilter<"ProviderFee"> | Date | string | null
+    period_to?: DateTimeNullableFilter<"ProviderFee"> | Date | string | null
+    charged_at?: DateTimeFilter<"ProviderFee"> | Date | string
+    webhook_event_id?: StringNullableFilter<"ProviderFee"> | string | null
+    created_at?: DateTimeFilter<"ProviderFee"> | Date | string
+  }, "id" | "provider_transaction_id">
+
+  export type ProviderFeeOrderByWithAggregationInput = {
+    id?: SortOrder
+    provider?: SortOrder
+    provider_transaction_id?: SortOrder
+    parent_transaction_id?: SortOrderInput | SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrderInput | SortOrder
+    description?: SortOrder
+    tag?: SortOrderInput | SortOrder
+    sub_type_id?: SortOrder
+    period_from?: SortOrderInput | SortOrder
+    period_to?: SortOrderInput | SortOrder
+    charged_at?: SortOrder
+    webhook_event_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: ProviderFeeCountOrderByAggregateInput
+    _avg?: ProviderFeeAvgOrderByAggregateInput
+    _max?: ProviderFeeMaxOrderByAggregateInput
+    _min?: ProviderFeeMinOrderByAggregateInput
+    _sum?: ProviderFeeSumOrderByAggregateInput
+  }
+
+  export type ProviderFeeScalarWhereWithAggregatesInput = {
+    AND?: ProviderFeeScalarWhereWithAggregatesInput | ProviderFeeScalarWhereWithAggregatesInput[]
+    OR?: ProviderFeeScalarWhereWithAggregatesInput[]
+    NOT?: ProviderFeeScalarWhereWithAggregatesInput | ProviderFeeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProviderFee"> | string
+    provider?: EnumPaymentProviderWithAggregatesFilter<"ProviderFee"> | $Enums.PaymentProvider
+    provider_transaction_id?: StringWithAggregatesFilter<"ProviderFee"> | string
+    parent_transaction_id?: StringNullableWithAggregatesFilter<"ProviderFee"> | string | null
+    category?: EnumProviderFeeCategoryWithAggregatesFilter<"ProviderFee"> | $Enums.ProviderFeeCategory
+    amount?: IntWithAggregatesFilter<"ProviderFee"> | number
+    currency?: EnumCurrencyNullableWithAggregatesFilter<"ProviderFee"> | $Enums.Currency | null
+    description?: StringWithAggregatesFilter<"ProviderFee"> | string
+    tag?: StringNullableWithAggregatesFilter<"ProviderFee"> | string | null
+    sub_type_id?: IntWithAggregatesFilter<"ProviderFee"> | number
+    period_from?: DateTimeNullableWithAggregatesFilter<"ProviderFee"> | Date | string | null
+    period_to?: DateTimeNullableWithAggregatesFilter<"ProviderFee"> | Date | string | null
+    charged_at?: DateTimeWithAggregatesFilter<"ProviderFee"> | Date | string
+    webhook_event_id?: StringNullableWithAggregatesFilter<"ProviderFee"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"ProviderFee"> | Date | string
+  }
+
   export type TipDistributionWhereInput = {
     AND?: TipDistributionWhereInput | TipDistributionWhereInput[]
     OR?: TipDistributionWhereInput[]
@@ -53292,6 +54717,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFilter<"Payout"> | $Enums.Currency
     provider?: EnumPaymentProviderFilter<"Payout"> | $Enums.PaymentProvider
     provider_transfer_id?: StringNullableFilter<"Payout"> | string | null
+    provider_fee?: IntNullableFilter<"Payout"> | number | null
     status?: EnumPayoutExecutionStatusFilter<"Payout"> | $Enums.PayoutExecutionStatus
     failure_reason?: StringNullableFilter<"Payout"> | string | null
     executed_at?: DateTimeNullableFilter<"Payout"> | Date | string | null
@@ -53314,6 +54740,7 @@ export namespace Prisma {
     currency?: SortOrder
     provider?: SortOrder
     provider_transfer_id?: SortOrderInput | SortOrder
+    provider_fee?: SortOrderInput | SortOrder
     status?: SortOrder
     failure_reason?: SortOrderInput | SortOrder
     executed_at?: SortOrderInput | SortOrder
@@ -53339,6 +54766,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFilter<"Payout"> | $Enums.Currency
     provider?: EnumPaymentProviderFilter<"Payout"> | $Enums.PaymentProvider
     provider_transfer_id?: StringNullableFilter<"Payout"> | string | null
+    provider_fee?: IntNullableFilter<"Payout"> | number | null
     status?: EnumPayoutExecutionStatusFilter<"Payout"> | $Enums.PayoutExecutionStatus
     failure_reason?: StringNullableFilter<"Payout"> | string | null
     executed_at?: DateTimeNullableFilter<"Payout"> | Date | string | null
@@ -53361,6 +54789,7 @@ export namespace Prisma {
     currency?: SortOrder
     provider?: SortOrder
     provider_transfer_id?: SortOrderInput | SortOrder
+    provider_fee?: SortOrderInput | SortOrder
     status?: SortOrder
     failure_reason?: SortOrderInput | SortOrder
     executed_at?: SortOrderInput | SortOrder
@@ -53386,6 +54815,7 @@ export namespace Prisma {
     currency?: EnumCurrencyWithAggregatesFilter<"Payout"> | $Enums.Currency
     provider?: EnumPaymentProviderWithAggregatesFilter<"Payout"> | $Enums.PaymentProvider
     provider_transfer_id?: StringNullableWithAggregatesFilter<"Payout"> | string | null
+    provider_fee?: IntNullableWithAggregatesFilter<"Payout"> | number | null
     status?: EnumPayoutExecutionStatusWithAggregatesFilter<"Payout"> | $Enums.PayoutExecutionStatus
     failure_reason?: StringNullableWithAggregatesFilter<"Payout"> | string | null
     executed_at?: DateTimeNullableWithAggregatesFilter<"Payout"> | Date | string | null
@@ -56869,6 +58299,132 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProviderFeeCreateInput = {
+    id?: string
+    provider?: $Enums.PaymentProvider
+    provider_transaction_id: string
+    parent_transaction_id?: string | null
+    category: $Enums.ProviderFeeCategory
+    amount: number
+    currency?: $Enums.Currency | null
+    description: string
+    tag?: string | null
+    sub_type_id: number
+    period_from?: Date | string | null
+    period_to?: Date | string | null
+    charged_at: Date | string
+    webhook_event_id?: string | null
+    created_at?: Date | string
+  }
+
+  export type ProviderFeeUncheckedCreateInput = {
+    id?: string
+    provider?: $Enums.PaymentProvider
+    provider_transaction_id: string
+    parent_transaction_id?: string | null
+    category: $Enums.ProviderFeeCategory
+    amount: number
+    currency?: $Enums.Currency | null
+    description: string
+    tag?: string | null
+    sub_type_id: number
+    period_from?: Date | string | null
+    period_to?: Date | string | null
+    charged_at: Date | string
+    webhook_event_id?: string | null
+    created_at?: Date | string
+  }
+
+  export type ProviderFeeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+    provider_transaction_id?: StringFieldUpdateOperationsInput | string
+    parent_transaction_id?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumProviderFeeCategoryFieldUpdateOperationsInput | $Enums.ProviderFeeCategory
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    description?: StringFieldUpdateOperationsInput | string
+    tag?: NullableStringFieldUpdateOperationsInput | string | null
+    sub_type_id?: IntFieldUpdateOperationsInput | number
+    period_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    period_to?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    charged_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhook_event_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFeeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+    provider_transaction_id?: StringFieldUpdateOperationsInput | string
+    parent_transaction_id?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumProviderFeeCategoryFieldUpdateOperationsInput | $Enums.ProviderFeeCategory
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    description?: StringFieldUpdateOperationsInput | string
+    tag?: NullableStringFieldUpdateOperationsInput | string | null
+    sub_type_id?: IntFieldUpdateOperationsInput | number
+    period_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    period_to?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    charged_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhook_event_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFeeCreateManyInput = {
+    id?: string
+    provider?: $Enums.PaymentProvider
+    provider_transaction_id: string
+    parent_transaction_id?: string | null
+    category: $Enums.ProviderFeeCategory
+    amount: number
+    currency?: $Enums.Currency | null
+    description: string
+    tag?: string | null
+    sub_type_id: number
+    period_from?: Date | string | null
+    period_to?: Date | string | null
+    charged_at: Date | string
+    webhook_event_id?: string | null
+    created_at?: Date | string
+  }
+
+  export type ProviderFeeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+    provider_transaction_id?: StringFieldUpdateOperationsInput | string
+    parent_transaction_id?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumProviderFeeCategoryFieldUpdateOperationsInput | $Enums.ProviderFeeCategory
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    description?: StringFieldUpdateOperationsInput | string
+    tag?: NullableStringFieldUpdateOperationsInput | string | null
+    sub_type_id?: IntFieldUpdateOperationsInput | number
+    period_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    period_to?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    charged_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhook_event_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFeeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+    provider_transaction_id?: StringFieldUpdateOperationsInput | string
+    parent_transaction_id?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: EnumProviderFeeCategoryFieldUpdateOperationsInput | $Enums.ProviderFeeCategory
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: NullableEnumCurrencyFieldUpdateOperationsInput | $Enums.Currency | null
+    description?: StringFieldUpdateOperationsInput | string
+    tag?: NullableStringFieldUpdateOperationsInput | string | null
+    sub_type_id?: IntFieldUpdateOperationsInput | number
+    period_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    period_to?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    charged_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhook_event_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TipDistributionCreateInput = {
     id?: string
     recipient_type: $Enums.DistributionRecipientType
@@ -56997,6 +58553,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -57019,6 +58576,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -57035,6 +58593,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57057,6 +58616,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57076,6 +58636,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -57090,6 +58651,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -57107,6 +58669,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -60468,6 +62031,104 @@ export namespace Prisma {
     event_type_id?: SortOrder
   }
 
+  export type EnumProviderFeeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProviderFeeCategory | EnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumProviderFeeCategoryFilter<$PrismaModel> | $Enums.ProviderFeeCategory
+  }
+
+  export type EnumCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
+  }
+
+  export type ProviderFeeCountOrderByAggregateInput = {
+    id?: SortOrder
+    provider?: SortOrder
+    provider_transaction_id?: SortOrder
+    parent_transaction_id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    description?: SortOrder
+    tag?: SortOrder
+    sub_type_id?: SortOrder
+    period_from?: SortOrder
+    period_to?: SortOrder
+    charged_at?: SortOrder
+    webhook_event_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type ProviderFeeAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    sub_type_id?: SortOrder
+  }
+
+  export type ProviderFeeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    provider?: SortOrder
+    provider_transaction_id?: SortOrder
+    parent_transaction_id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    description?: SortOrder
+    tag?: SortOrder
+    sub_type_id?: SortOrder
+    period_from?: SortOrder
+    period_to?: SortOrder
+    charged_at?: SortOrder
+    webhook_event_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type ProviderFeeMinOrderByAggregateInput = {
+    id?: SortOrder
+    provider?: SortOrder
+    provider_transaction_id?: SortOrder
+    parent_transaction_id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    description?: SortOrder
+    tag?: SortOrder
+    sub_type_id?: SortOrder
+    period_from?: SortOrder
+    period_to?: SortOrder
+    charged_at?: SortOrder
+    webhook_event_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type ProviderFeeSumOrderByAggregateInput = {
+    amount?: SortOrder
+    sub_type_id?: SortOrder
+  }
+
+  export type EnumProviderFeeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProviderFeeCategory | EnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumProviderFeeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ProviderFeeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProviderFeeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumProviderFeeCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.Currency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+  }
+
   export type EnumPayoutStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PayoutStatus | EnumPayoutStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PayoutStatus[] | ListEnumPayoutStatusFieldRefInput<$PrismaModel>
@@ -60598,6 +62259,7 @@ export namespace Prisma {
     currency?: SortOrder
     provider?: SortOrder
     provider_transfer_id?: SortOrder
+    provider_fee?: SortOrder
     status?: SortOrder
     failure_reason?: SortOrder
     executed_at?: SortOrder
@@ -60607,6 +62269,7 @@ export namespace Prisma {
 
   export type PayoutAvgOrderByAggregateInput = {
     amount?: SortOrder
+    provider_fee?: SortOrder
   }
 
   export type PayoutMaxOrderByAggregateInput = {
@@ -60619,6 +62282,7 @@ export namespace Prisma {
     currency?: SortOrder
     provider?: SortOrder
     provider_transfer_id?: SortOrder
+    provider_fee?: SortOrder
     status?: SortOrder
     failure_reason?: SortOrder
     executed_at?: SortOrder
@@ -60636,6 +62300,7 @@ export namespace Prisma {
     currency?: SortOrder
     provider?: SortOrder
     provider_transfer_id?: SortOrder
+    provider_fee?: SortOrder
     status?: SortOrder
     failure_reason?: SortOrder
     executed_at?: SortOrder
@@ -60645,6 +62310,7 @@ export namespace Prisma {
 
   export type PayoutSumOrderByAggregateInput = {
     amount?: SortOrder
+    provider_fee?: SortOrder
   }
 
   export type EnumPayoutExecutionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -64791,6 +66457,14 @@ export namespace Prisma {
     update?: XOR<XOR<TipUpdateToOneWithWhereWithoutPayment_transactionInput, TipUpdateWithoutPayment_transactionInput>, TipUncheckedUpdateWithoutPayment_transactionInput>
   }
 
+  export type EnumProviderFeeCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.ProviderFeeCategory
+  }
+
+  export type NullableEnumCurrencyFieldUpdateOperationsInput = {
+    set?: $Enums.Currency | null
+  }
+
   export type TipCreateNestedOneWithoutDistributionsInput = {
     create?: XOR<TipCreateWithoutDistributionsInput, TipUncheckedCreateWithoutDistributionsInput>
     connectOrCreate?: TipCreateOrConnectWithoutDistributionsInput
@@ -66566,6 +68240,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentTransactionStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentTransactionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProviderFeeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProviderFeeCategory | EnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumProviderFeeCategoryFilter<$PrismaModel> | $Enums.ProviderFeeCategory
+  }
+
+  export type NestedEnumCurrencyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableFilter<$PrismaModel> | $Enums.Currency | null
+  }
+
+  export type NestedEnumProviderFeeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProviderFeeCategory | EnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProviderFeeCategory[] | ListEnumProviderFeeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumProviderFeeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ProviderFeeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProviderFeeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumProviderFeeCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Currency | EnumCurrencyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Currency[] | ListEnumCurrencyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumCurrencyNullableWithAggregatesFilter<$PrismaModel> | $Enums.Currency | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumCurrencyNullableFilter<$PrismaModel>
+    _max?: NestedEnumCurrencyNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPayoutStatusFilter<$PrismaModel = never> = {
@@ -70260,6 +71968,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -70280,6 +71989,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -71064,6 +72774,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFilter<"Payout"> | $Enums.Currency
     provider?: EnumPaymentProviderFilter<"Payout"> | $Enums.PaymentProvider
     provider_transfer_id?: StringNullableFilter<"Payout"> | string | null
+    provider_fee?: IntNullableFilter<"Payout"> | number | null
     status?: EnumPayoutExecutionStatusFilter<"Payout"> | $Enums.PayoutExecutionStatus
     failure_reason?: StringNullableFilter<"Payout"> | string | null
     executed_at?: DateTimeNullableFilter<"Payout"> | Date | string | null
@@ -71557,6 +73268,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -71577,6 +73289,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -74244,6 +75957,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -74264,6 +75978,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -75634,6 +77349,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -75655,6 +77371,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -75910,6 +77627,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -75931,6 +77649,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76950,6 +78669,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -76971,6 +78691,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -77338,6 +79059,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -77359,6 +79081,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -83526,6 +85249,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -84102,6 +85826,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84122,6 +85847,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84140,6 +85866,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84421,6 +86148,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -84707,6 +86435,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84727,6 +86456,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84745,6 +86475,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -85181,6 +86912,7 @@ export namespace Prisma {
     currency: $Enums.Currency
     provider?: $Enums.PaymentProvider
     provider_transfer_id?: string | null
+    provider_fee?: number | null
     status?: $Enums.PayoutExecutionStatus
     failure_reason?: string | null
     executed_at?: Date | string | null
@@ -85195,6 +86927,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -85215,6 +86948,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -85233,6 +86967,7 @@ export namespace Prisma {
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     provider?: EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
     provider_transfer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    provider_fee?: NullableIntFieldUpdateOperationsInput | number | null
     status?: EnumPayoutExecutionStatusFieldUpdateOperationsInput | $Enums.PayoutExecutionStatus
     failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
     executed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

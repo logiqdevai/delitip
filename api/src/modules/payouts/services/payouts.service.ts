@@ -15,6 +15,7 @@ import { RunPayoutDto } from '../dto/run-payout.dto';
 import { PayoutsQueryType } from '../dto/payouts-query.schema';
 import { DistributionsQueryType } from '../dto/distributions-query.schema';
 import { AdminPayoutsQueryType } from '../dto/admin-payouts-query.schema';
+import { buildPayoutTransferDescription } from '../utils/payout-transfer-description.utils';
 import {
   eligibleDistributionsWhere,
   groupDistributions,
@@ -384,14 +385,14 @@ export class PayoutsService {
     walletId: number,
   ) {
     try {
-      const providerTransferId =
+      const { transferId, fee } =
         account.payout_method === PayoutMethod.CONNECTED_ACCOUNT
-          ? await this.executeConnectedAccountTransfer(payout, account.connected_account_id!)
+          ? { transferId: await this.executeConnectedAccountTransfer(payout, account.connected_account_id!), fee: null }
           : await this.executeBankTransfer(payout, account.bank_account_id!, walletId);
 
       return this.prisma.payout.update({
         where: { id: payout.id },
-        data: { provider_transfer_id: providerTransferId },
+        data: { provider_transfer_id: transferId, provider_fee: fee },
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -411,7 +412,15 @@ export class PayoutsService {
     }
   }
 
-  private async executeBankTransfer(payout: any, bankAccountId: string, walletId: number): Promise<string> {
+  // `fee` is what Viva charges the platform wallet for the transfer, on top
+  // of the amount — the :send response's, else the fee quote's (both major
+  // units), converted to minor units. Null when Viva reported neither; the
+  // 768 webhook fills it in later in that case.
+  private async executeBankTransfer(
+    payout: any,
+    bankAccountId: string,
+    walletId: number,
+  ): Promise<{ transferId: string; fee: number | null }> {
     const instructionTypesResponse = await this.vivaBankTransfers.getInstructionTypes(bankAccountId, payout.amount);
     const instructionTypes = instructionTypesResponse.instructionTypes ?? [];
     if (instructionTypes.length === 0) {
@@ -431,10 +440,14 @@ export class PayoutsService {
       amount: payout.amount,
       walletId,
       bankCommandId: fee.bankCommandId,
-      description: 'Delitip tip payout',
+      description: await this.transferDescription(payout),
     });
 
-    return execution.commandId ?? fee.bankCommandId;
+    const feeMajor = execution.fee ?? fee.fee;
+    return {
+      transferId: (execution.commandId ?? fee.bankCommandId)!,
+      fee: typeof feeMajor === 'number' ? Math.round(feeMajor * 100) : null,
+    };
   }
 
   // No fee-quote step here (unlike executeBankTransfer) — Marketplace
@@ -449,10 +462,38 @@ export class PayoutsService {
     const transfer = await this.connectedAccountsProvider.createTransfer({
       connectedAccountId,
       amount: payout.amount,
-      description: 'Delitip tip payout',
+      description: await this.transferDescription(payout),
     });
 
     return transfer.transferId;
+  }
+
+  // Shown on the Viva transfer and the receiving bank statement, so a line
+  // there can be traced back to our payout and store. An employee payout is
+  // labelled with the employee's store. A failed lookup never blocks the
+  // transfer — it just falls back to the payout id alone.
+  private async transferDescription(payout: {
+    id: string;
+    store_id?: string | null;
+    employee_id?: string | null;
+  }): Promise<string> {
+    try {
+      const storeId =
+        payout.store_id ??
+        (payout.employee_id
+          ? (await this.prisma.employee.findUnique({ where: { id: payout.employee_id }, select: { store_id: true } }))
+              ?.store_id
+          : null) ??
+        null;
+      const store = storeId
+        ? await this.prisma.store.findUnique({ where: { id: storeId }, select: { name: true } })
+        : null;
+      return buildPayoutTransferDescription({ payoutId: payout.id, storeId, storeName: store?.name ?? null });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(`Could not resolve the store for payout ${payout.id}'s transfer description: ${message}`);
+      return buildPayoutTransferDescription({ payoutId: payout.id, storeId: null, storeName: null });
+    }
   }
 
   async findForStore(user: AuthUser, storeId: string, query: PayoutsQueryType) {

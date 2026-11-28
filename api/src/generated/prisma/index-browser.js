@@ -392,6 +392,24 @@ exports.Prisma.WebhookEventScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.ProviderFeeScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  provider_transaction_id: 'provider_transaction_id',
+  parent_transaction_id: 'parent_transaction_id',
+  category: 'category',
+  amount: 'amount',
+  currency: 'currency',
+  description: 'description',
+  tag: 'tag',
+  sub_type_id: 'sub_type_id',
+  period_from: 'period_from',
+  period_to: 'period_to',
+  charged_at: 'charged_at',
+  webhook_event_id: 'webhook_event_id',
+  created_at: 'created_at'
+};
+
 exports.Prisma.TipDistributionScalarFieldEnum = {
   id: 'id',
   tip_id: 'tip_id',
@@ -420,6 +438,7 @@ exports.Prisma.PayoutScalarFieldEnum = {
   currency: 'currency',
   provider: 'provider',
   provider_transfer_id: 'provider_transfer_id',
+  provider_fee: 'provider_fee',
   status: 'status',
   failure_reason: 'failure_reason',
   executed_at: 'executed_at',
@@ -794,6 +813,13 @@ exports.PaymentTransactionStatus = exports.$Enums.PaymentTransactionStatus = {
   EXPIRED: 'EXPIRED'
 };
 
+exports.ProviderFeeCategory = exports.$Enums.ProviderFeeCategory = {
+  CARD_COMMISSION: 'CARD_COMMISSION',
+  BILLING_FEE: 'BILLING_FEE',
+  TOP_UP_FEE: 'TOP_UP_FEE',
+  OTHER: 'OTHER'
+};
+
 exports.PayoutStatus = exports.$Enums.PayoutStatus = {
   PENDING: 'PENDING',
   PROCESSING: 'PROCESSING',
@@ -889,6 +915,7 @@ exports.Prisma.ModelName = {
   Tip: 'Tip',
   PaymentTransaction: 'PaymentTransaction',
   WebhookEvent: 'WebhookEvent',
+  ProviderFee: 'ProviderFee',
   TipDistribution: 'TipDistribution',
   Payout: 'Payout',
   PayoutRequest: 'PayoutRequest',

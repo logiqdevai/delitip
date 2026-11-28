@@ -154,6 +154,15 @@ enum PaymentProvider {
   PAYPAL
 }
 
+// What a fee the payment provider debited from the platform wallet was for —
+// see ProviderFee.
+enum ProviderFeeCategory {
+  CARD_COMMISSION // card processing commission on sales (per-sale amounts are also on PaymentTransaction.processor_fee_confirmed_amount)
+  BILLING_FEE // plan/subscription and other periodic fees, billed per period
+  TOP_UP_FEE // fee for adding balance to the wallet by card
+  OTHER // any other debit the provider describes as a fee or commission
+}
+
 // Where a Distribution Rule's money is actually sent. DIRECT pays every
 // recipient their own share to their own payout account. VIA_STORE sends
 // the whole tip to the Store's account instead, and the Store hands each
@@ -834,6 +843,33 @@ model WebhookEvent {
   @@map("webhook_events")
 }
 
+// Every fee the payment provider debited from the platform wallet, one row
+// per wallet transaction — the ledger behind the provider's monthly invoices
+// (e.g. Viva's "Sales Clearance Commission Cards" invoice is the sum of the
+// CARD_COMMISSION rows for that month). Built from Viva's Account
+// Transaction Created (2054) webhooks; Viva has no invoice API.
+model ProviderFee {
+  id                      String              @id @default(uuid())
+  provider                PaymentProvider     @default(VIVA)
+  provider_transaction_id String              @unique // Viva WalletTransactionId of the debit
+  parent_transaction_id   String? // Viva ParentId — the movement this fee belongs to, when any
+  category                ProviderFeeCategory
+  amount                  Int // the fee charged, positive, in minor units
+  currency                Currency?
+  description             String // the provider's own wording, e.g. "Billing Fee - Ecommerce Zero (2026-08-31 - 2026-09-29)"
+  tag                     String? // Viva's tag, e.g. "account-plan-sub", "terminalid-fee"
+  sub_type_id             Int // Viva SubTypeId
+  period_from             DateTime?           @db.Date // billing period, when the description states one
+  period_to               DateTime?           @db.Date
+  charged_at              DateTime // when we received the debit notification
+  webhook_event_id        String?
+  created_at              DateTime            @default(now())
+
+  @@index([charged_at])
+  @@index([category])
+  @@map("provider_fees")
+}
+
 // The frozen, per-recipient breakdown of a Tip at the moment it was paid —
 // so later changes to a Distribution Rule never affect past tips, and
 // each recipient's payout can be tracked independently.
@@ -892,6 +928,7 @@ model Payout {
   currency             Currency
   provider             PaymentProvider           @default(VIVA)
   provider_transfer_id String? // Viva bank-transfer commandId
+  provider_fee         Int? // what the provider charged us for the transfer, on top of `amount` (minor units); null until known
   status               PayoutExecutionStatus     @default(PROCESSING)
   failure_reason       String?
   executed_at          DateTime?

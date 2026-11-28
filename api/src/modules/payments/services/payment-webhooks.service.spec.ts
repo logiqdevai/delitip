@@ -28,16 +28,17 @@ describe('PaymentWebhooksService', () => {
 
     beforeEach(() => {
         prisma = {
-            webhookEvent: { create: jest.fn(), update: jest.fn() },
+            webhookEvent: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn(), findMany: jest.fn().mockResolvedValue([]) },
             tip: { findUnique: jest.fn(), findFirst: jest.fn(), update: jest.fn() },
             paymentTransaction: { update: jest.fn(), findFirst: jest.fn() },
             distributionRuleRecipient: { findMany: jest.fn().mockResolvedValue([]) },
             distributionRule: { findUnique: jest.fn().mockResolvedValue(null) },
             tipDistribution: { createMany: jest.fn(), updateMany: jest.fn(), findMany: jest.fn().mockResolvedValue([]), update: jest.fn() },
             refund: { findUnique: jest.fn(), update: jest.fn() },
-            payout: { findFirst: jest.fn(), update: jest.fn() },
+            payout: { findFirst: jest.fn(), update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
             payoutRequest: { updateMany: jest.fn() },
             payoutAccount: { findFirst: jest.fn() },
+            providerFee: { upsert: jest.fn() },
             $transaction: jest.fn((arg) => (Array.isArray(arg) ? Promise.all(arg) : arg(prisma))),
         };
         vivaTransactions = { getTransaction: jest.fn() };
@@ -637,13 +638,37 @@ describe('PaymentWebhooksService', () => {
     });
 
     describe('769 bank transfer executed', () => {
-        it('completes the Payout and marks its distributions PAID on success', async () => {
+        // Shape of a real production 769: carries both ids and no success flag.
+        const executed769 = {
+            CommandId: 'cmd-send',
+            BankCommandId: 'cmd-fee',
+            WalletTransactionId: 'wtx1',
+            Amount: 3.17,
+            Fee: 0.5,
+            IsInstant: false,
+        };
+
+        it('matches the Payout on CommandId (and BankCommandId as fallback), not BankCommandId alone', async () => {
             prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.PROCESSING });
 
             await service.process({
                 EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
                 MessageId: 'm6',
-                EventData: { BankCommandId: 'cmd1', Success: true },
+                EventData: executed769,
+            } as any);
+
+            expect(prisma.payout.findFirst).toHaveBeenCalledWith({
+                where: { provider_transfer_id: { in: ['cmd-send', 'cmd-fee'] } },
+            });
+        });
+
+        it('completes the Payout and marks its distributions PAID', async () => {
+            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.PROCESSING });
+
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+                MessageId: 'm6',
+                EventData: executed769,
             } as any);
 
             expect(prisma.payout.update).toHaveBeenCalledWith(
@@ -654,27 +679,235 @@ describe('PaymentWebhooksService', () => {
             );
         });
 
-        it('fails the Payout and releases its distributions back to PENDING on failure', async () => {
-            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.PROCESSING });
+        it('leaves an already-resolved Payout alone', async () => {
+            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.FAILED });
+
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+                MessageId: 'm6',
+                EventData: executed769,
+            } as any);
+
+            expect(prisma.payout.update).not.toHaveBeenCalled();
+        });
+
+        it('records a processing_error when no Payout matches, instead of silently marking it processed', async () => {
+            prisma.payout.findFirst.mockResolvedValue(null);
 
             await service.process({
                 EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
                 MessageId: 'm7',
-                EventData: { BankCommandId: 'cmd1', Success: false },
+                EventData: executed769,
             } as any);
 
-            expect(prisma.payout.update).toHaveBeenCalledWith(
-                expect.objectContaining({ data: expect.objectContaining({ status: PayoutExecutionStatus.FAILED }) }),
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith({
+                where: { id: 'we1' },
+                data: { processing_error: expect.stringContaining('cmd-send') },
+            });
+            expect(prisma.payout.update).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('2054 account transaction created', () => {
+        const reversal = { SubTypeId: 30, ParentId: 'wtx1', Amount: 3.17, StatusId: 'F' };
+
+        it('ignores wallet movements that are not a bank-transfer reversal', async () => {
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm20',
+                EventData: { SubTypeId: 22, ParentId: 'x', Amount: 10 },
+            } as any);
+
+            expect(prisma.webhookEvent.findFirst).not.toHaveBeenCalled();
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith(
+                expect.objectContaining({ data: expect.objectContaining({ processed_at: expect.any(Date) }) }),
             );
-            expect(prisma.tipDistribution.updateMany).toHaveBeenCalledWith(
-                expect.objectContaining({ data: expect.objectContaining({ payout_status: PayoutStatus.PENDING, payout_id: null }) }),
-            );
+        });
+
+        it('fails the Payout found through the 769 whose WalletTransactionId is the ParentId, even if already COMPLETED', async () => {
+            prisma.webhookEvent.findFirst.mockResolvedValue({
+                payload: { EventData: { CommandId: 'cmd-send', BankCommandId: 'cmd-fee', WalletTransactionId: 'wtx1' } },
+            });
+            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.COMPLETED });
+
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm21',
+                EventData: reversal,
+            } as any);
+
+            expect(prisma.webhookEvent.findFirst).toHaveBeenCalledWith({
+                where: {
+                    event_type_id: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+                    payload: { path: ['EventData', 'WalletTransactionId'], equals: 'wtx1' },
+                },
+            });
+            expect(prisma.payout.updateMany).toHaveBeenCalledWith({
+                where: { id: 'payout1', status: { in: [PayoutExecutionStatus.PROCESSING, PayoutExecutionStatus.COMPLETED] } },
+                data: expect.objectContaining({ status: PayoutExecutionStatus.FAILED, executed_at: null }),
+            });
+            expect(prisma.tipDistribution.updateMany).toHaveBeenCalledWith({
+                where: { payout_id: 'payout1' },
+                data: { payout_status: PayoutStatus.PENDING, payout_id: null, paid_out_at: null },
+            });
             // An approved payout request that produced this payout goes back
             // to the admin queue, with its distributions still locked to it.
             expect(prisma.payoutRequest.updateMany).toHaveBeenCalledWith({
                 where: { payout_id: 'payout1', status: 'APPROVED' },
                 data: expect.objectContaining({ status: 'PENDING_REVIEW', payout_id: null }),
             });
+        });
+
+        it('does nothing further when the Payout was already failed (duplicate reversal)', async () => {
+            prisma.webhookEvent.findFirst.mockResolvedValue({
+                payload: { EventData: { CommandId: 'cmd-send', WalletTransactionId: 'wtx1' } },
+            });
+            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.FAILED });
+            prisma.payout.updateMany.mockResolvedValue({ count: 0 });
+
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm22',
+                EventData: reversal,
+            } as any);
+
+            expect(prisma.tipDistribution.updateMany).not.toHaveBeenCalled();
+            expect(prisma.payoutRequest.updateMany).not.toHaveBeenCalled();
+        });
+
+        it('records a processing_error when the matching 769 has not been received', async () => {
+            prisma.webhookEvent.findFirst.mockResolvedValue(null);
+
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm23',
+                EventData: reversal,
+            } as any);
+
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith({
+                where: { id: 'we1' },
+                data: { processing_error: expect.stringContaining('wtx1') },
+            });
+            expect(prisma.payout.updateMany).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('2054 provider fee debits', () => {
+        it('records a Viva billing fee as a ProviderFee, positive minor units with its period', async () => {
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm40',
+                EventData: {
+                    TypeId: 20,
+                    SubTypeId: 223,
+                    Amount: -4.99,
+                    Tag: 'account-plan-sub',
+                    CurrencyCode: '978',
+                    ParentId: 'parent1',
+                    WalletTransactionId: 'wtx-fee-1',
+                    Description: 'Billing Fee - Ecommerce Zero (2026-08-31 - 2026-09-29)',
+                },
+            } as any);
+
+            expect(prisma.providerFee.upsert).toHaveBeenCalledWith({
+                where: { provider_transaction_id: 'wtx-fee-1' },
+                update: {},
+                create: expect.objectContaining({
+                    provider_transaction_id: 'wtx-fee-1',
+                    parent_transaction_id: 'parent1',
+                    category: 'BILLING_FEE',
+                    amount: 499,
+                    currency: 'EUR',
+                    tag: 'account-plan-sub',
+                    sub_type_id: 223,
+                    period_from: new Date('2026-08-31T00:00:00Z'),
+                    period_to: new Date('2026-09-29T00:00:00Z'),
+                }),
+            });
+        });
+
+        it('does not record reserve/unreserve obligations (holds, not charges)', async () => {
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: 'm41',
+                EventData: { TypeId: 32, SubTypeId: 157, Amount: -2, WalletTransactionId: 'wtx-hold', Description: 'Reserve Obligation - Extra Web Source Fee' },
+            } as any);
+
+            expect(prisma.providerFee.upsert).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('768 bank transfer created', () => {
+        it('fills in the payout transfer fee (minor units) only where it is still unknown', async () => {
+            await service.process({
+                EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_CREATED,
+                MessageId: 'm42',
+                EventData: { CommandId: 'cmd-send', BankCommandId: 'cmd-fee', Fee: 0.5 },
+            } as any);
+
+            expect(prisma.payout.updateMany).toHaveBeenCalledWith({
+                where: { provider_transfer_id: { in: ['cmd-send', 'cmd-fee'] }, provider_fee: null },
+                data: { provider_fee: 50 },
+            });
+        });
+    });
+
+    describe('retryFailedBankTransferEvents', () => {
+        it('re-dispatches errored 769/2054 events oldest first and clears the error once applied', async () => {
+            prisma.webhookEvent.findMany.mockResolvedValue([
+                {
+                    id: 'we-769',
+                    payload: {
+                        EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+                        MessageId: 'm30',
+                        EventData: { CommandId: 'cmd-send', WalletTransactionId: 'wtx1' },
+                    },
+                },
+            ]);
+            prisma.payout.findFirst.mockResolvedValue({ id: 'payout1', status: PayoutExecutionStatus.PROCESSING });
+
+            const result = await service.retryFailedBankTransferEvents();
+
+            expect(prisma.webhookEvent.findMany).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    where: expect.objectContaining({
+                        processed_at: null,
+                        processing_error: { not: null },
+                        event_type_id: { in: [769, 2054] },
+                    }),
+                    orderBy: { created_at: 'asc' },
+                }),
+            );
+            expect(prisma.payout.update).toHaveBeenCalledWith(
+                expect.objectContaining({ data: expect.objectContaining({ status: PayoutExecutionStatus.COMPLETED }) }),
+            );
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith({
+                where: { id: 'we-769' },
+                data: { processed_at: expect.any(Date), processing_error: null },
+            });
+            expect(result).toEqual({ recovered: 1 });
+        });
+
+        it('keeps the event errored when it still cannot be matched', async () => {
+            prisma.webhookEvent.findMany.mockResolvedValue([
+                {
+                    id: 'we-769',
+                    payload: {
+                        EventTypeId: VivaWebhookEventTypeId.COMMAND_BANK_TRANSFER_EXECUTED,
+                        MessageId: 'm31',
+                        EventData: { CommandId: 'cmd-unknown' },
+                    },
+                },
+            ]);
+            prisma.payout.findFirst.mockResolvedValue(null);
+
+            const result = await service.retryFailedBankTransferEvents();
+
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith({
+                where: { id: 'we-769' },
+                data: { processing_error: expect.stringContaining('cmd-unknown') },
+            });
+            expect(result).toEqual({ recovered: 0 });
         });
     });
 

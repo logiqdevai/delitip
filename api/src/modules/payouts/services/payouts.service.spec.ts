@@ -40,7 +40,7 @@ describe('PayoutsService', () => {
         vivaBankTransfers = {
             getBankAccount: jest.fn(),
             getInstructionTypes: jest.fn().mockResolvedValue({ instructionTypes: [1] }),
-            createBankTransferFee: jest.fn().mockResolvedValue({ bankCommandId: 'fee-cmd-1' }),
+            createBankTransferFee: jest.fn().mockResolvedValue({ bankCommandId: 'fee-cmd-1', fee: 0.5 }),
             executeBankTransfer: jest.fn().mockResolvedValue({ commandId: 'exec-cmd-1' }),
         };
         payoutAccountsService = {
@@ -292,8 +292,25 @@ describe('PayoutsService', () => {
         );
         expect(vivaBankTransfers.executeBankTransfer).toHaveBeenCalledWith('bank1', expect.objectContaining({ bankCommandId: 'fee-cmd-1' }));
         expect(result.payouts).toHaveLength(1);
-        expect(result.payouts[0]).toEqual(expect.objectContaining({ provider_transfer_id: 'exec-cmd-1' }));
+        expect(result.payouts[0]).toEqual(expect.objectContaining({ provider_transfer_id: 'exec-cmd-1', provider_fee: 50 }));
         expect(result.skipped_recipients).toEqual([]);
+    });
+
+    it('describes the bank transfer with the payout id, store name and store id', async () => {
+        prisma.tipDistribution.findMany.mockResolvedValue([storeDistribution()]);
+        prisma.payoutAccount.findUnique.mockResolvedValue({ id: 'pa1', status: PayoutAccountStatus.ACTIVE, bank_account_id: 'bank1' });
+        prisma.payout.create.mockResolvedValue({ id: 'payout1', amount: 500, currency: 'EUR' });
+        prisma.tipDistribution.updateMany.mockResolvedValue({ count: 1 });
+        prisma.payout.findUniqueOrThrow.mockResolvedValue({ id: 'payout1', amount: 500, store_id: 'store1', employee_id: null });
+        prisma.payout.update.mockImplementation(async ({ data }: any) => ({ id: 'payout1', ...data }));
+        prisma.store.findUnique.mockResolvedValue({ name: 'Καφέ Λίμνη', primary_language: 'EN' });
+
+        await service.run(user, 'store1', {});
+
+        expect(vivaBankTransfers.executeBankTransfer).toHaveBeenCalledWith(
+            'bank1',
+            expect.objectContaining({ description: 'Delitip payout payout1 - Store Kafe Limni (store1)' }),
+        );
     });
 
     it('falls back to the first supported instruction type when the account does not support Shared (1)', async () => {
@@ -333,11 +350,11 @@ describe('PayoutsService', () => {
         expect(connectedAccountsProvider.createTransfer).toHaveBeenCalledWith({
             connectedAccountId: 'acc_1',
             amount: 500,
-            description: 'Delitip tip payout',
+            description: 'Delitip payout payout1',
         });
         expect(vivaBankTransfers.getInstructionTypes).not.toHaveBeenCalled();
         expect(vivaBankTransfers.createBankTransferFee).not.toHaveBeenCalled();
-        expect(result.payouts[0]).toEqual(expect.objectContaining({ provider_transfer_id: 'tr_1' }));
+        expect(result.payouts[0]).toEqual(expect.objectContaining({ provider_transfer_id: 'tr_1', provider_fee: null }));
         expect(result.skipped_recipients).toEqual([]);
     });
 
