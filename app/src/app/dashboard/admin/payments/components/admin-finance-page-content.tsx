@@ -1,6 +1,7 @@
 "use client";
 
-import { type FC, useState } from "react";
+import { type FC, Suspense } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardPageHeader } from "@/app/dashboard/components/dashboard-shared";
@@ -13,14 +14,40 @@ import { AdminPayoutRequestsTable } from "@/app/dashboard/admin/payments/compone
 import { useReconcilePayments } from "@/features/tips/hooks/use-tips";
 import { useReconcilePayoutAccounts } from "@/features/payout-accounts/hooks/use-payout-accounts";
 import { useAdminPendingPayoutRequestCount } from "@/features/payout-requests/hooks/use-payout-requests";
+import {
+  AdminFinanceTabs,
+  DASHBOARD_TAB_PARAM,
+  type AdminFinanceTab,
+} from "@/routes/routes";
 
-export const AdminFinancePageContent: FC = () => {
+const isAdminFinanceTab = (value: unknown): value is AdminFinanceTab =>
+  value === AdminFinanceTabs.payments ||
+  value === AdminFinanceTabs.payouts ||
+  value === AdminFinanceTabs.requests;
+
+const AdminFinancePageInner: FC = () => {
   const t = useTranslations("dashboard.admin.finance");
   const reconcilePayments = useReconcilePayments();
   const reconcilePayoutAccounts = useReconcilePayoutAccounts();
   const pendingRequestsQuery = useAdminPendingPayoutRequestCount();
   const pendingRequests = pendingRequestsQuery.data ?? 0;
-  const [tab, setTab] = useState(pendingRequests > 0 ? "requests" : "payments");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const tabParam = searchParams.get(DASHBOARD_TAB_PARAM);
+  const tab: AdminFinanceTab = isAdminFinanceTab(tabParam)
+    ? tabParam
+    : pendingRequests > 0
+      ? AdminFinanceTabs.requests
+      : AdminFinanceTabs.payments;
+
+  const setTab = (value: unknown) => {
+    if (!isAdminFinanceTab(value)) return;
+    const params = new URLSearchParams(searchParams);
+    params.set(DASHBOARD_TAB_PARAM, value);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <>
@@ -59,7 +86,7 @@ export const AdminFinancePageContent: FC = () => {
         }
       />
 
-      <Tabs value={tab} onValueChange={(value) => setTab(String(value))}>
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsMenu
           aria-label={t("tabs.payments")}
           items={[
@@ -98,3 +125,9 @@ export const AdminFinancePageContent: FC = () => {
     </>
   );
 };
+
+export const AdminFinancePageContent: FC = () => (
+  <Suspense fallback={null}>
+    <AdminFinancePageInner />
+  </Suspense>
+);

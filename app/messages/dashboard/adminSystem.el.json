@@ -42,6 +42,8 @@
       "averageTipAmount": "Μέσο ποσό φιλοδωρήματος",
       "platformNetRevenue": "Καθαρά έσοδα πλατφόρμας",
       "processingFees": "Προμήθειες επεξεργασίας",
+      "payoutFees": "Τέλη εξοφλήσεων",
+      "platformNetProfit": "Καθαρό κέρδος πλατφόρμας",
       "employeeNetRevenue": "Καθαρά έσοδα εργαζομένων",
       "storeNetRevenue": "Καθαρά έσοδα καταστημάτων",
       "payoutsCompleted": "Ολοκληρωμένες εξοφλήσεις",
@@ -50,6 +52,7 @@
     "help": {
       "newUsersInRange": "+{count} σε αυτό το διάστημα",
       "completedTips": "{count} ολοκληρωμένα φιλοδωρήματα",
+      "netProfit": "Καθαρά έσοδα μείον τέλη εξοφλήσεων",
       "awaitingVerification": "Αναμένουν επαλήθευση"
     },
     "otherCurrencies": "Ενεργή και σε {currencies} - τα παραπάνω ποσά αφορούν μόνο {currency}, το νόμισμα με τον μεγαλύτερο όγκο φιλοδωρημάτων της πλατφόρμας σε αυτό το διάστημα.",

@@ -97,13 +97,22 @@ export const TipFlow: FC<TipFlowProps> = ({
 
   const needsRecipientStep = employees.length > 0;
 
+  // Sent with every funnel event so each step can be broken down by store / QR.
+  const funnelProps = {
+    store_slug: storeSlug,
+    store_id: store.id,
+    qr_code_id: qr.qr_code.id,
+  };
+
   useEffect(() => {
     if (preview) return;
-    trackEvent(AnalyticsEvents.tipPageViewed, {
-      store_slug: storeSlug,
-      qr_code_id: qr.qr_code.id,
-      resumed_checkout: !!recoveredTipId,
-    });
+    // Coming back from the payment provider is not a new scan.
+    trackEvent(
+      recoveredTipId
+        ? AnalyticsEvents.tipCheckoutReturned
+        : AnalyticsEvents.tipPageViewed,
+      funnelProps,
+    );
     // Once per page load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -111,6 +120,17 @@ export const TipFlow: FC<TipFlowProps> = ({
   const [step, setStep] = useState<FlowStep>(
     preview?.step ?? (recoveredTipId ? "done" : "amount"),
   );
+
+  useEffect(() => {
+    if (preview || step !== "review") return;
+    trackEvent(AnalyticsEvents.tipReviewViewed, {
+      ...funnelProps,
+      value: amount / 100,
+      currency: store.currency,
+    });
+    // Fires each time the customer reaches the review step.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
   const [selectedEmployeeIds, setSelectedEmployeeIds] =
     useState<string[]>(initialSelectedIds);
   const [amount, setAmount] = useState(preview?.amount ?? 0);
@@ -211,7 +231,7 @@ export const TipFlow: FC<TipFlowProps> = ({
               onContinue={(value) => {
                 if (!preview) {
                   trackEvent(AnalyticsEvents.tipAmountSelected, {
-                    store_slug: storeSlug,
+                    ...funnelProps,
                     value: value / 100,
                     currency: store.currency,
                   });
@@ -244,7 +264,7 @@ export const TipFlow: FC<TipFlowProps> = ({
               onContinue={() => {
                 if (!preview) {
                   trackEvent(AnalyticsEvents.tipRecipientsSelected, {
-                    store_slug: storeSlug,
+                    ...funnelProps,
                     recipient_count: selectedEmployeeIds.length,
                     selection_mode: mode,
                   });
@@ -293,6 +313,7 @@ export const TipFlow: FC<TipFlowProps> = ({
           >
             <CheckoutStatusStep
               tipId={recoveredTipId}
+              analyticsProps={funnelProps}
               storeName={store.name}
               industry={store.industry}
               onRestart={resetFlow}

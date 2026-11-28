@@ -42,6 +42,8 @@
       "averageTipAmount": "Average tip amount",
       "platformNetRevenue": "Platform net revenue",
       "processingFees": "Processing fees",
+      "payoutFees": "Payout fees",
+      "platformNetProfit": "Platform net profit",
       "employeeNetRevenue": "Employee net revenue",
       "storeNetRevenue": "Store net revenue",
       "payoutsCompleted": "Payouts completed",
@@ -50,6 +52,7 @@
     "help": {
       "newUsersInRange": "+{count} in this range",
       "completedTips": "{count} completed tips",
+      "netProfit": "Net revenue minus payout fees",
       "awaitingVerification": "Awaiting verification"
     },
     "otherCurrencies": "Also active in {currencies} - figures above show {currency} only, the platform's largest currency by tip volume in this range.",

@@ -21,6 +21,8 @@ const MAX_NAMED_RECIPIENTS = 3;
 
 interface CheckoutStatusStepProps {
   tipId: string;
+  // Store / QR identifiers attached to the payment outcome events.
+  analyticsProps: { store_slug: string; store_id: string; qr_code_id: string };
   storeName: string;
   industry?: StoreIndustry;
   onRestart: () => void;
@@ -32,6 +34,7 @@ interface CheckoutStatusStepProps {
 // UI, rather than assuming success the way the old synchronous flow did.
 export const CheckoutStatusStep: FC<CheckoutStatusStepProps> = ({
   tipId,
+  analyticsProps,
   storeName,
   industry,
   onRestart,
@@ -113,13 +116,26 @@ export const CheckoutStatusStep: FC<CheckoutStatusStepProps> = ({
     trackEvent(
       completed ? AnalyticsEvents.tipCompleted : AnalyticsEvents.tipFailed,
       {
+        ...analyticsProps,
         transaction_id: tipId,
         value: amount / 100,
         currency,
         status: finalStatus,
       },
     );
+    // analyticsProps is a fresh object each render; the dedupe key makes
+    // re-running harmless, but there is no reason to.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusQuery.data, tipId]);
+
+  useEffect(() => {
+    if (!timedOut) return;
+    trackEvent(AnalyticsEvents.tipConfirmationTimedOut, {
+      ...analyticsProps,
+      transaction_id: tipId,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timedOut, tipId]);
 
   useEffect(() => {
     if (isTerminal) clearPendingTip();

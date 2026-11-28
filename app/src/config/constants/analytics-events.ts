@@ -13,11 +13,20 @@ export const AnalyticsEvents = {
   contactFormSubmitted: "contact_form_submitted",
   ctaClicked: "cta_clicked",
 
-  // Public tip flow
+  // Public tip flow. Funnel, in order (recipients step is skipped for stores
+  // without employees, so leave it optional in funnel definitions):
+  //   tip_page_viewed (= QR scan) -> tip_amount_selected -> tip_recipients_selected
+  //   -> tip_review_viewed -> tip_checkout_started -> tip_completed
+  // tip_checkout_returned fires on the return from the payment provider and is
+  // deliberately NOT a page view, so scans are not double counted.
   tipPageViewed: "tip_page_viewed",
   tipAmountSelected: "tip_amount_selected",
   tipRecipientsSelected: "tip_recipients_selected",
+  tipReviewViewed: "tip_review_viewed",
   tipCheckoutStarted: "tip_checkout_started",
+  tipCheckoutFailed: "tip_checkout_failed",
+  tipCheckoutReturned: "tip_checkout_returned",
+  tipConfirmationTimedOut: "tip_confirmation_timed_out",
   tipCompleted: "tip_completed",
   tipFailed: "tip_failed",
   reviewSubmitted: "review_submitted",

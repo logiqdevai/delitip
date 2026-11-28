@@ -10,7 +10,9 @@ import {
   HandCoins,
   Landmark,
   Percent,
+  Receipt,
   Store,
+  TrendingUp,
   UserPlus,
   Users,
   Wallet,
@@ -108,7 +110,7 @@ export const AdminAnalyticsPageContent: FC = () => {
             <h2 className="text-base font-bold tracking-wider text-zinc-400 uppercase">
               {t("sections.revenue", { currency })}
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <StatTile
                 label={t("tiles.grossTipsRevenue")}
                 value={money(totals.tips_gross_revenue, currency)}
@@ -132,6 +134,18 @@ export const AdminAnalyticsPageContent: FC = () => {
                 label={t("tiles.processingFees")}
                 value={money(totals.processing_fees_total, currency)}
                 icon={<CreditCard />}
+              />
+              <StatTile
+                label={t("tiles.payoutFees")}
+                value={money(totals.payout_fees_total, currency)}
+                icon={<Receipt />}
+              />
+              <StatTile
+                label={t("tiles.platformNetProfit")}
+                value={money(totals.platform_net_profit, currency)}
+                icon={<TrendingUp />}
+                tone="brand"
+                helpText={t("help.netProfit")}
               />
             </div>
           </section>

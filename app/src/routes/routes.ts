@@ -18,6 +18,15 @@ export const TipsTabs = {
 
 export type TipsTab = (typeof TipsTabs)[keyof typeof TipsTabs];
 
+export const AdminFinanceTabs = {
+  payments: "payments",
+  payouts: "payouts",
+  requests: "requests",
+} as const;
+
+export type AdminFinanceTab =
+  (typeof AdminFinanceTabs)[keyof typeof AdminFinanceTabs];
+
 export const Routes = {
   home: "/",
   contact: "/contact",

@@ -32,6 +32,16 @@ export const trackEvent = (
   if (typeof window === "undefined") return;
   if (posthogReady) posthog.capture(event, properties);
   window.gtag?.("event", event, properties);
+  // GA4 recommended ecommerce events, so its monetization reports and
+  // checkout funnel work without custom setup. Sent in addition to the
+  // custom event; PostHog only gets the custom one.
+  const gaStandardEvent = GA_STANDARD_EVENTS[event];
+  if (gaStandardEvent) window.gtag?.("event", gaStandardEvent, properties);
+};
+
+const GA_STANDARD_EVENTS: Partial<Record<AnalyticsEvent, string>> = {
+  tip_checkout_started: "begin_checkout",
+  tip_completed: "purchase",
 };
 
 export const identifyUser = (

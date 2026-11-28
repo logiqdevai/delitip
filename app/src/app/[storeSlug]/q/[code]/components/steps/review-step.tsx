@@ -139,8 +139,13 @@ export const ReviewStep: FC<ReviewStepProps> = ({
       onPreviewPay();
       return;
     }
-    trackEvent(AnalyticsEvents.tipCheckoutStarted, {
+    const funnelProps = {
       store_slug: storeSlug,
+      store_id: storeId,
+      qr_code_id: qrCodeId,
+    };
+    trackEvent(AnalyticsEvents.tipCheckoutStarted, {
+      ...funnelProps,
       value: amount / 100,
       currency,
       rated: hasRated,
@@ -158,6 +163,13 @@ export const ReviewStep: FC<ReviewStepProps> = ({
           : {}),
       },
       {
+        onError: () => {
+          trackEvent(AnalyticsEvents.tipCheckoutFailed, {
+            ...funnelProps,
+            value: amount / 100,
+            currency,
+          });
+        },
         onSuccess: ({ tip_id, checkout_url }) => {
           savePendingTip({
             tipId: tip_id,

@@ -131,6 +131,8 @@ export interface AdminCurrencyBreakdown {
   total_fee_percentage: number;
   net_distributable_total: number;
   payouts_completed_total: number;
+  payout_fees_total: number;
+  platform_net_profit: number;
 }
 
 export interface AdminOverview {

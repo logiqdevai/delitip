@@ -21,6 +21,11 @@ export interface CurrencyBreakdown {
     total_fee_percentage: number;
     net_distributable_total: number;
     payouts_completed_total: number;
+    // What Viva charged the platform wallet to send payouts (Payout.provider_fee),
+    // a cost the platform bears on top of the amount paid out.
+    payout_fees_total: number;
+    // platform_net_revenue minus payout_fees_total.
+    platform_net_profit: number;
 }
 
 const emptyBreakdown = (currency: string): CurrencyBreakdown => ({
@@ -38,6 +43,8 @@ const emptyBreakdown = (currency: string): CurrencyBreakdown => ({
     total_fee_percentage: 0,
     net_distributable_total: 0,
     payouts_completed_total: 0,
+    payout_fees_total: 0,
+    platform_net_profit: 0,
 });
 
 @Injectable()
@@ -57,6 +64,7 @@ export class AdminAnalyticsService {
             feeTransactions,
             distributions,
             payoutsByCurrency,
+            payoutFeesByCurrency,
             totalUsers,
             newUsersInPeriod,
             totalStores,
@@ -104,6 +112,14 @@ export class AdminAnalyticsService {
                 where: { created_at: { gte, lte }, status: PayoutExecutionStatus.COMPLETED },
                 _sum: { amount: true },
             }),
+            // Every payout Viva charged a fee for, whatever its outcome: a
+            // transfer that later bounces keeps its fee (only the amount is
+            // reversed), and one Viva refused outright has no fee recorded.
+            this.prisma.payout.groupBy({
+                by: ['currency'],
+                where: { created_at: { gte, lte }, provider_fee: { not: null } },
+                _sum: { provider_fee: true },
+            }),
             this.prisma.user.count(),
             this.prisma.user.count({ where: { created_at: { gte, lte } } }),
             this.prisma.store.count(),
@@ -137,6 +153,9 @@ export class AdminAnalyticsService {
         for (const row of payoutsByCurrency) {
             ensure(row.currency).payouts_completed_total = row._sum.amount ?? 0;
         }
+        for (const row of payoutFeesByCurrency) {
+            ensure(row.currency).payout_fees_total = row._sum.provider_fee ?? 0;
+        }
         for (const distribution of distributions) {
             const entry = ensure(distribution.tip.currency);
             if (distribution.recipient_type === DistributionRecipientType.EMPLOYEE) {
@@ -153,6 +172,7 @@ export class AdminAnalyticsService {
         for (const entry of byCurrency.values()) {
             entry.total_fee_total = entry.platform_net_revenue + entry.processing_fees_total;
             entry.net_distributable_total = entry.tips_gross_revenue - entry.total_fee_total;
+            entry.platform_net_profit = entry.platform_net_revenue - entry.payout_fees_total;
             if (entry.tips_gross_revenue > 0) {
                 entry.platform_fee_percentage = round2((entry.platform_net_revenue / entry.tips_gross_revenue) * 100);
                 entry.payment_fee_percentage = round2((entry.processing_fees_total / entry.tips_gross_revenue) * 100);

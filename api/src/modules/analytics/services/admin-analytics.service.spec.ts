@@ -84,6 +84,39 @@ describe('AdminAnalyticsService', () => {
         });
     });
 
+    describe('overview — payout fees and net profit', () => {
+        it('subtracts the payout transfer fees from platform revenue to give net profit', async () => {
+            prisma.paymentTransaction.groupBy.mockResolvedValue([
+                { currency: 'EUR', _sum: { commission_amount: 300 } },
+            ]);
+            prisma.payout.groupBy.mockImplementation(async (args: any) =>
+                args._sum.provider_fee ? [{ currency: 'EUR', _sum: { provider_fee: 100 } }] : [],
+            );
+
+            const result = await service.overview({ period: '30d' });
+
+            expect(prisma.payout.groupBy).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    where: expect.objectContaining({ provider_fee: { not: null } }),
+                    _sum: { provider_fee: true },
+                }),
+            );
+            expect(result.totals.payout_fees_total).toBe(100);
+            expect(result.totals.platform_net_profit).toBe(200);
+        });
+
+        it('equals platform revenue when no payout fees were charged', async () => {
+            prisma.paymentTransaction.groupBy.mockResolvedValue([
+                { currency: 'EUR', _sum: { commission_amount: 300 } },
+            ]);
+
+            const result = await service.overview({ period: '30d' });
+
+            expect(result.totals.payout_fees_total).toBe(0);
+            expect(result.totals.platform_net_profit).toBe(300);
+        });
+    });
+
     describe('overview — derived fee percentages', () => {
         it('computes weighted fee percentages and net distributable total from the aggregate sums', async () => {
             prisma.tip.groupBy.mockResolvedValue([
