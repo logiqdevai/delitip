@@ -95,6 +95,12 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
         <div className="flex items-center gap-3 lg:justify-self-end">
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <Link
+            href={Routes.auth.sign_in}
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-bold text-ink-foreground transition duration-200 ease-out hover:border-electric-lime/60 hover:text-electric-lime"
+          >
+            {t("logIn")}
+          </Link>
+          <Link
             href={Routes.auth.sign_up}
             className="inline-flex h-11 items-center justify-center rounded-xl bg-electric-lime px-4 text-sm font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03]"
           >
