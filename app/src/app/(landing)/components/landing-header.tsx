@@ -71,7 +71,7 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
     >
       <header
         className={cn(
-          "relative mx-auto flex items-center justify-between px-6 transition-all duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-16",
+          "relative mx-auto flex items-center justify-between gap-2 px-4 transition-all sm:px-6 duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-16",
           isScrolled ? "h-16" : "h-[5.75rem]"
         )}
       >
@@ -92,17 +92,17 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 lg:justify-self-end">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:justify-self-end">
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <Link
             href={Routes.auth.sign_in}
-            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-bold text-ink-foreground transition duration-200 ease-out hover:border-electric-lime/60 hover:text-electric-lime"
+            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg border border-white/20 px-2.5 text-xs font-bold text-ink-foreground transition duration-200 ease-out hover:border-electric-lime/60 hover:text-electric-lime sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
           >
             {t("logIn")}
           </Link>
           <Link
             href={Routes.auth.sign_up}
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-electric-lime px-4 text-sm font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03]"
+            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-electric-lime px-2.5 text-xs font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03] sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
           >
             {t("createAccount")}
           </Link>
@@ -112,7 +112,7 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
             aria-expanded={isMenuOpen}
             aria-controls="landing-mobile-menu"
             aria-label={t(isMenuOpen ? "closeMenu" : "openMenu")}
-            className="flex size-10 items-center justify-center rounded-full border border-white/15 text-ink-foreground transition hover:border-electric-lime/40 hover:text-electric-lime lg:hidden"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full sm:size-10 border border-white/15 text-ink-foreground transition hover:border-electric-lime/40 hover:text-electric-lime lg:hidden"
           >
             {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
