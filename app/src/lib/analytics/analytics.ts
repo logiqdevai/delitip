@@ -25,18 +25,27 @@ export const initPosthog = () => {
   posthogReady = true;
 };
 
+// Sends to Google through gtag when the direct GA4 script is loaded; with GTM
+// only, there is no gtag, so the event goes onto the dataLayer for GTM triggers
+// (custom-event trigger named after the event; params are dataLayer variables).
+const sendGoogleEvent = (name: string, properties?: EventProperties) => {
+  if (window.gtag) window.gtag("event", name, properties);
+  else if (environments.gtmId) window.dataLayer?.push({ event: name, ...properties });
+};
+
 export const trackEvent = (
   event: AnalyticsEvent,
   properties?: EventProperties,
 ) => {
   if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer ?? [];
   if (posthogReady) posthog.capture(event, properties);
-  window.gtag?.("event", event, properties);
+  sendGoogleEvent(event, properties);
   // GA4 recommended ecommerce events, so its monetization reports and
   // checkout funnel work without custom setup. Sent in addition to the
   // custom event; PostHog only gets the custom one.
   const gaStandardEvent = GA_STANDARD_EVENTS[event];
-  if (gaStandardEvent) window.gtag?.("event", gaStandardEvent, properties);
+  if (gaStandardEvent) sendGoogleEvent(gaStandardEvent, properties);
 };
 
 const GA_STANDARD_EVENTS: Partial<Record<AnalyticsEvent, string>> = {
@@ -50,11 +59,13 @@ export const identifyUser = (
 ) => {
   if (typeof window === "undefined") return;
   if (posthogReady) posthog.identify(userId, properties);
-  window.gtag?.("set", "user_id", userId);
+  if (window.gtag) window.gtag("set", "user_id", userId);
+  else if (environments.gtmId) window.dataLayer?.push({ user_id: userId });
 };
 
 export const resetAnalytics = () => {
   if (typeof window === "undefined") return;
   if (posthogReady) posthog.reset();
-  window.gtag?.("set", "user_id", null);
+  if (window.gtag) window.gtag("set", "user_id", null);
+  else if (environments.gtmId) window.dataLayer?.push({ user_id: null });
 };

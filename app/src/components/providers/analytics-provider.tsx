@@ -13,7 +13,7 @@ import {
 } from "@/lib/analytics/analytics";
 import { useAuthStore } from "@/stores/auth.store";
 
-const { gaMeasurementId } = environments;
+const { gaMeasurementId, gtmId } = environments;
 
 // Loads GA4 + PostHog and ties both to the signed-in user. Pageviews are
 // automatic: GA4 enhanced measurement and PostHog both follow history changes.
@@ -51,8 +51,25 @@ export function AnalyticsProvider() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  if (!gaMeasurementId) return null;
+  return (
+    <>
+      {gtmId && (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
+          </Script>
+          <Script
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            strategy="afterInteractive"
+          />
+        </>
+      )}
+      {gaMeasurementId && <GaScripts />}
+    </>
+  );
+}
 
+function GaScripts() {
   return (
     <>
       <Script
