@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import type { DashboardPeriod } from "@/features/analytics/interfaces/analytics.interfaces";
 
-const PERIOD_IDS: DashboardPeriod[] = ["today", "7d", "30d"];
+const PERIOD_IDS: DashboardPeriod[] = ["today", "7d", "30d", "all"];
 
 export const AnalyticsPeriodSelect: FC<{
   value: DashboardPeriod;
