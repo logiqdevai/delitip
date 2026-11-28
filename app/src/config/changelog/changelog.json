@@ -754,5 +754,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "EXPLORATORY",
     "sessionNote": "Started with a question about what the setting does, then moved to fixing it after reading the code together."
+  },
+  {
+    "commit": "ee90975",
+    "date": "2026-11-28",
+    "type": "FEATURE",
+    "title": "Add Google Tag Manager, mirror analytics events to Google, fix mobile landing header buttons",
+    "description": "Google Tag Manager now loads on every page and can be switched off per environment, and the same events sent to PostHog also reach Google through GTM or GA4. The Log in and Create account buttons in the landing header now fit on small phone screens.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "FOCUSED",
+    "sessionNote": "Short, direct asks, each building on the previous one."
   }
 ]
