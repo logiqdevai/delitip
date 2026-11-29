@@ -782,11 +782,11 @@
     "date": "2026-11-29",
     "type": "FEATURE",
     "title": "Add Meta Pixel and a server-side analytics gateway (Meta CAPI, GA4, PostHog)",
-    "description": "The Meta Pixel now loads on every page and counts each page change, and the site is ready for Meta domain verification. Tip payments are now reported to Meta, Google Analytics and PostHog from the server once the payment is confirmed, using the visitor's browser details saved at checkout, so ad conversions are matched and counted once.",
+    "description": "The Meta Pixel now loads on every page and counts each page change, using the pixel owned by the Delitip business portfolio, and the delitip.com domain is verified with Meta. Tip payments are now reported to Meta, Google Analytics and PostHog from the server once the payment is confirmed, using the visitor's browser details saved at checkout, so ad conversions are matched and counted once.",
     "author": "Petros Rodinos",
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "EXPLORATORY",
-    "sessionNote": "Started with a pixel install, then grew into a server-side tracking design after pasting an outside brief and answering a few architecture questions."
+    "sessionNote": "Started with a pixel install, then grew into a server-side tracking design and Meta account setup done through the browser."
   },
   {
     "commit": "8c539ba",
@@ -809,5 +809,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "RUSHED",
     "sessionNote": "Short, urgent messages asking for the branches to be synced and pushed."
+  },
+  {
+    "commit": "9f1dc23",
+    "date": "2026-11-29",
+    "type": "IMPROVEMENT",
+    "title": "Switch to the Delitip portfolio Meta pixel and update the landing QR editor and tip page demo",
+    "description": "The site now sends events to the pixel owned by the Delitip business portfolio. The landing page has a mini QR editor and a demo store tip page with new demo images, and the tip flow is tidied up.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "RUSHED",
+    "sessionNote": "Tired, short messages asking to finish the Meta setup and push the branches."
   }
 ]
