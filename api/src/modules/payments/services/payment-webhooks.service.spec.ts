@@ -25,6 +25,7 @@ describe('PaymentWebhooksService', () => {
     let tipsService: any;
     let payoutAccountsService: any;
     let configService: any;
+    let analytics: any;
 
     beforeEach(() => {
         prisma = {
@@ -52,7 +53,9 @@ describe('PaymentWebhooksService', () => {
 
         configService = { get: jest.fn().mockReturnValue('test') };
 
-        service = new PaymentWebhooksService(prisma, vivaTransactions, platformFinanceConfig, tipsService, payoutAccountsService, configService);
+        analytics = { track: jest.fn() };
+
+        service = new PaymentWebhooksService(prisma, vivaTransactions, platformFinanceConfig, tipsService, payoutAccountsService, configService, analytics);
         prisma.webhookEvent.create.mockResolvedValue({ id: 'we1' });
     });
 
@@ -179,6 +182,65 @@ describe('PaymentWebhooksService', () => {
                 data: [expect.objectContaining({ recipient_type: 'STORE', amount: 911 })],
             });
             expect(tipsService.triggerPerformanceChangeAlert).toHaveBeenCalled();
+        });
+
+        it('tracks tip_completed once, with a deterministic event id for browser/server dedup', async () => {
+            prisma.tip.findUnique.mockResolvedValue({
+                id: 'tip1',
+                store_id: 'store1',
+                amount: 1000,
+                currency: 'EUR',
+                customer_email: 'a@b.com',
+                customer_user_id: null,
+                tracking_context: {
+                    ip: '1.2.3.4',
+                    user_agent: 'UA',
+                    fbp: 'fb.1.2.3',
+                    fbc: 'fb.1.2.4',
+                    ga_client_id: '111.222',
+                    source_url: 'https://delitip.com/q/1',
+                    injected: 'ignored',
+                },
+                status: TipStatus.CREATED,
+                distribution_rule_id: null,
+                selected_employee_ids: null,
+                employee_id: null,
+                payment_transaction: { id: 'pt1', tip_amount: 1000, gross_amount: 1000, commission_amount: 50 },
+            });
+
+            await service.applyVerifiedTransaction(transaction as any);
+
+            expect(analytics.track).toHaveBeenCalledTimes(1);
+            expect(analytics.track).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    name: 'tip_completed',
+                    eventId: 'tip_completed_tip1',
+                    value: 10,
+                    currency: 'EUR',
+                    sourceUrl: 'https://delitip.com/q/1',
+                    user: expect.objectContaining({
+                        email: 'a@b.com',
+                        userId: undefined,
+                        ip: '1.2.3.4',
+                        userAgent: 'UA',
+                        fbp: 'fb.1.2.3',
+                        fbc: 'fb.1.2.4',
+                        gaClientId: '111.222',
+                    }),
+                }),
+            );
+        });
+
+        it('does not track tip_completed for an already completed tip', async () => {
+            prisma.tip.findUnique.mockResolvedValue({
+                id: 'tip1',
+                status: TipStatus.COMPLETED,
+                payment_transaction: { tip_amount: 1000, gross_amount: 1000 },
+            });
+
+            await service.applyVerifiedTransaction(transaction as any);
+
+            expect(analytics.track).not.toHaveBeenCalled();
         });
 
         it('freezes the payout_mode of the rule onto each distribution and marks pooled employee shares as owed', async () => {

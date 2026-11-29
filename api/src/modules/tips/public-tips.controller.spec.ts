@@ -14,9 +14,9 @@ describe('PublicTipsController', () => {
         const dto = { qr_code_id: 'qr1', amount: 1000 } as CreatePublicTipDto;
         tipsService.createPublicTip.mockReturnValue('result');
 
-        const result = controller.create(dto);
+        const result = controller.create(dto, { ip: '1.2.3.4', headers: { 'user-agent': 'UA' } } as any);
 
-        expect(tipsService.createPublicTip).toHaveBeenCalledWith(dto);
+        expect(tipsService.createPublicTip).toHaveBeenCalledWith(dto, { ip: '1.2.3.4', userAgent: 'UA' });
         expect(result).toBe('result');
     });
 });

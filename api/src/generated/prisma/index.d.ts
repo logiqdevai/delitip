@@ -25594,6 +25594,7 @@ export namespace Prisma {
     customer_user_id: number
     customer_email: number
     customer_name: number
+    tracking_context: number
     amount: number
     currency: number
     status: number
@@ -25662,6 +25663,7 @@ export namespace Prisma {
     customer_user_id?: true
     customer_email?: true
     customer_name?: true
+    tracking_context?: true
     amount?: true
     currency?: true
     status?: true
@@ -25769,6 +25771,7 @@ export namespace Prisma {
     customer_user_id: string | null
     customer_email: string | null
     customer_name: string | null
+    tracking_context: JsonValue | null
     amount: number
     currency: $Enums.Currency
     status: $Enums.TipStatus
@@ -25808,6 +25811,7 @@ export namespace Prisma {
     customer_user_id?: boolean
     customer_email?: boolean
     customer_name?: boolean
+    tracking_context?: boolean
     amount?: boolean
     currency?: boolean
     status?: boolean
@@ -25838,6 +25842,7 @@ export namespace Prisma {
     customer_user_id?: boolean
     customer_email?: boolean
     customer_name?: boolean
+    tracking_context?: boolean
     amount?: boolean
     currency?: boolean
     status?: boolean
@@ -25863,6 +25868,7 @@ export namespace Prisma {
     customer_user_id?: boolean
     customer_email?: boolean
     customer_name?: boolean
+    tracking_context?: boolean
     amount?: boolean
     currency?: boolean
     status?: boolean
@@ -25888,6 +25894,7 @@ export namespace Prisma {
     customer_user_id?: boolean
     customer_email?: boolean
     customer_name?: boolean
+    tracking_context?: boolean
     amount?: boolean
     currency?: boolean
     status?: boolean
@@ -25898,7 +25905,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type TipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "store_id" | "qr_code_id" | "employee_id" | "distribution_rule_id" | "selected_employee_ids" | "customer_user_id" | "customer_email" | "customer_name" | "amount" | "currency" | "status" | "payment_provider" | "payment_reference" | "paid_at" | "created_at" | "updated_at", ExtArgs["result"]["tip"]>
+  export type TipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "store_id" | "qr_code_id" | "employee_id" | "distribution_rule_id" | "selected_employee_ids" | "customer_user_id" | "customer_email" | "customer_name" | "tracking_context" | "amount" | "currency" | "status" | "payment_provider" | "payment_reference" | "paid_at" | "created_at" | "updated_at", ExtArgs["result"]["tip"]>
   export type TipInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     store?: boolean | StoreDefaultArgs<ExtArgs>
     qr_code?: boolean | QrCodeDefaultArgs<ExtArgs>
@@ -25949,6 +25956,7 @@ export namespace Prisma {
       customer_user_id: string | null
       customer_email: string | null
       customer_name: string | null
+      tracking_context: Prisma.JsonValue | null
       amount: number
       currency: $Enums.Currency
       status: $Enums.TipStatus
@@ -26398,6 +26406,7 @@ export namespace Prisma {
     readonly customer_user_id: FieldRef<"Tip", 'String'>
     readonly customer_email: FieldRef<"Tip", 'String'>
     readonly customer_name: FieldRef<"Tip", 'String'>
+    readonly tracking_context: FieldRef<"Tip", 'Json'>
     readonly amount: FieldRef<"Tip", 'Int'>
     readonly currency: FieldRef<"Tip", 'Currency'>
     readonly status: FieldRef<"Tip", 'TipStatus'>
@@ -51660,6 +51669,7 @@ export namespace Prisma {
     customer_user_id: 'customer_user_id',
     customer_email: 'customer_email',
     customer_name: 'customer_name',
+    tracking_context: 'tracking_context',
     amount: 'amount',
     currency: 'currency',
     status: 'status',
@@ -54097,6 +54107,7 @@ export namespace Prisma {
     customer_user_id?: StringNullableFilter<"Tip"> | string | null
     customer_email?: StringNullableFilter<"Tip"> | string | null
     customer_name?: StringNullableFilter<"Tip"> | string | null
+    tracking_context?: JsonNullableFilter<"Tip">
     amount?: IntFilter<"Tip"> | number
     currency?: EnumCurrencyFilter<"Tip"> | $Enums.Currency
     status?: EnumTipStatusFilter<"Tip"> | $Enums.TipStatus
@@ -54126,6 +54137,7 @@ export namespace Prisma {
     customer_user_id?: SortOrderInput | SortOrder
     customer_email?: SortOrderInput | SortOrder
     customer_name?: SortOrderInput | SortOrder
+    tracking_context?: SortOrderInput | SortOrder
     amount?: SortOrder
     currency?: SortOrder
     status?: SortOrder
@@ -54158,6 +54170,7 @@ export namespace Prisma {
     customer_user_id?: StringNullableFilter<"Tip"> | string | null
     customer_email?: StringNullableFilter<"Tip"> | string | null
     customer_name?: StringNullableFilter<"Tip"> | string | null
+    tracking_context?: JsonNullableFilter<"Tip">
     amount?: IntFilter<"Tip"> | number
     currency?: EnumCurrencyFilter<"Tip"> | $Enums.Currency
     status?: EnumTipStatusFilter<"Tip"> | $Enums.TipStatus
@@ -54187,6 +54200,7 @@ export namespace Prisma {
     customer_user_id?: SortOrderInput | SortOrder
     customer_email?: SortOrderInput | SortOrder
     customer_name?: SortOrderInput | SortOrder
+    tracking_context?: SortOrderInput | SortOrder
     amount?: SortOrder
     currency?: SortOrder
     status?: SortOrder
@@ -54215,6 +54229,7 @@ export namespace Prisma {
     customer_user_id?: StringNullableWithAggregatesFilter<"Tip"> | string | null
     customer_email?: StringNullableWithAggregatesFilter<"Tip"> | string | null
     customer_name?: StringNullableWithAggregatesFilter<"Tip"> | string | null
+    tracking_context?: JsonNullableWithAggregatesFilter<"Tip">
     amount?: IntWithAggregatesFilter<"Tip"> | number
     currency?: EnumCurrencyWithAggregatesFilter<"Tip"> | $Enums.Currency
     status?: EnumTipStatusWithAggregatesFilter<"Tip"> | $Enums.TipStatus
@@ -57839,6 +57854,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -57868,6 +57884,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -57887,6 +57904,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -57916,6 +57934,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -57940,6 +57959,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -57955,6 +57975,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -57975,6 +57996,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -61754,6 +61776,7 @@ export namespace Prisma {
     customer_user_id?: SortOrder
     customer_email?: SortOrder
     customer_name?: SortOrder
+    tracking_context?: SortOrder
     amount?: SortOrder
     currency?: SortOrder
     status?: SortOrder
@@ -68618,6 +68641,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -68645,6 +68669,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -69266,6 +69291,7 @@ export namespace Prisma {
     customer_user_id?: StringNullableFilter<"Tip"> | string | null
     customer_email?: StringNullableFilter<"Tip"> | string | null
     customer_name?: StringNullableFilter<"Tip"> | string | null
+    tracking_context?: JsonNullableFilter<"Tip">
     amount?: IntFilter<"Tip"> | number
     currency?: EnumCurrencyFilter<"Tip"> | $Enums.Currency
     status?: EnumTipStatusFilter<"Tip"> | $Enums.TipStatus
@@ -71643,6 +71669,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -71670,6 +71697,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -73090,6 +73118,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -73117,6 +73146,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -74251,6 +74281,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -74278,6 +74309,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -75293,6 +75325,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -75320,6 +75353,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -77139,6 +77173,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -77167,6 +77202,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -77201,6 +77237,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -77229,6 +77266,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -77247,6 +77285,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -77275,6 +77314,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -77513,6 +77553,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -77541,6 +77582,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -80427,6 +80469,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -80455,6 +80498,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -80651,6 +80695,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -80679,6 +80724,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -80956,6 +81002,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -80984,6 +81031,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -81313,6 +81361,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -81341,6 +81390,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -83565,6 +83615,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -83883,6 +83934,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -83910,6 +83962,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -83933,6 +83986,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -85158,6 +85212,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -85531,6 +85586,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -85558,6 +85614,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -85581,6 +85638,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86087,6 +86145,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -86236,6 +86295,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86263,6 +86323,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86286,6 +86347,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86622,6 +86684,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -86673,6 +86736,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86700,6 +86764,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86723,6 +86788,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86762,6 +86828,7 @@ export namespace Prisma {
     customer_user_id?: string | null
     customer_email?: string | null
     customer_name?: string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount: number
     currency?: $Enums.Currency
     status?: $Enums.TipStatus
@@ -86843,6 +86910,7 @@ export namespace Prisma {
     selected_employee_ids?: NullableJsonNullValueInput | InputJsonValue
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86870,6 +86938,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus
@@ -86893,6 +86962,7 @@ export namespace Prisma {
     customer_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     customer_email?: NullableStringFieldUpdateOperationsInput | string | null
     customer_name?: NullableStringFieldUpdateOperationsInput | string | null
+    tracking_context?: NullableJsonNullValueInput | InputJsonValue
     amount?: IntFieldUpdateOperationsInput | number
     currency?: EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
     status?: EnumTipStatusFieldUpdateOperationsInput | $Enums.TipStatus

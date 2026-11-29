@@ -13,6 +13,7 @@ import { TipsQueryType } from '../dto/tips-query.schema';
 import { TipsExportQueryType } from '../dto/tips-export-query.schema';
 import { AdminTipsQueryType } from '../dto/admin-tips-query.schema';
 import { buildTipsCsv, tipsExportFilename } from '../utils/tips-csv.utils';
+import { buildTrackingContext } from '@/integrations/analytics/utils/tracking-context.utils';
 import { Currency, Language, PaymentTransactionStatus, Tip, TipStatus } from 'generated/prisma';
 
 const PERFORMANCE_CHANGE_THRESHOLD_PERCENT = 20;
@@ -76,7 +77,7 @@ export class TipsService {
         };
     }
 
-    async createPublicTip(dto: CreatePublicTipDto) {
+    async createPublicTip(dto: CreatePublicTipDto, requestContext: { ip?: string; userAgent?: string } = {}) {
         if (dto.client_request_id) {
             const existing = await this.prisma.paymentTransaction.findUnique({
                 where: { client_request_id: dto.client_request_id },
@@ -141,6 +142,9 @@ export class TipsService {
                     customer_user_id: customerUserId,
                     customer_email: dto.customer_email,
                     customer_name: dto.customer_name,
+                    // Kept so the payment webhook can attribute the conversion
+                    // (Meta CAPI / GA4 / PostHog) to this visitor later.
+                    tracking_context: buildTrackingContext(dto.tracking, requestContext),
                     amount: dto.amount,
                     currency,
                     status: TipStatus.CREATED,

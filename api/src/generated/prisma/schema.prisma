@@ -752,6 +752,7 @@ model Tip {
   customer_user_id      String? // customers are never required to identify themselves — these three fields stay null for anonymous tips
   customer_email        String?
   customer_name         String?
+  tracking_context      Json? // browser/request context captured when the checkout started (ip, user agent, fbp/fbc, GA/PostHog ids, page url) — the webhook that confirms payment has none of it, and the server-side conversion events need it for match quality
   amount                Int // in the smallest currency unit (e.g. cents)
   currency              Currency         @default(EUR)
   status                TipStatus        @default(CREATED) // payment lifecycle of the tip itself, separate from payout_status on each TipDistribution

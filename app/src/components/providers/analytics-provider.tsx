@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { environments } from "@/config/environments";
 import { AnalyticsEvents } from "@/config/constants/analytics-events";
@@ -13,12 +14,22 @@ import {
 } from "@/lib/analytics/analytics";
 import { useAuthStore } from "@/stores/auth.store";
 
-const { gaMeasurementId, gtmId } = environments;
+const { gaMeasurementId, gtmId, metaPixelId } = environments;
 
 // Loads GA4 + PostHog and ties both to the signed-in user. Pageviews are
 // automatic: GA4 enhanced measurement and PostHog both follow history changes.
 // Each tool is a no-op until its env var is set.
 export function AnalyticsProvider() {
+  // The pixel snippet sends the first PageView itself; this covers the
+  // client-side route changes that follow.
+  const pathname = usePathname();
+  const lastPathname = useRef(pathname);
+  useEffect(() => {
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
+    window.fbq?.("track", "PageView");
+  }, [pathname]);
+
   useEffect(() => {
     initPosthog();
 
@@ -65,6 +76,23 @@ export function AnalyticsProvider() {
         </>
       )}
       {gaMeasurementId && <GaScripts />}
+      {metaPixelId && (
+        <>
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
+          </Script>
+          <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              height="1"
+              width="1"
+              style={{ display: "none" }}
+              alt=""
+              src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+            />
+          </noscript>
+        </>
+      )}
     </>
   );
 }
