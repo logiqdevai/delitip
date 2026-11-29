@@ -5,17 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { QR_TEMPLATES } from "@/features/qr-templates/config/qr-templates.config";
 import { Routes } from "@/routes/routes";
+import { LandingQrMiniEditor } from "./landing-qr-mini-editor";
 
 const SHOWN_TEMPLATES = QR_TEMPLATES.slice(0, 4);
-const SWATCHES = [
-  "#C8F169",
-  "#181A1B",
-  "#B5654A",
-  "#2F5D46",
-  "#F3E9D8",
-] as const;
 const EDITOR_POINT_KEYS = ["drag", "colours", "print"] as const;
-const EDITOR_TOOL_KEYS = ["text", "logo", "qr"] as const;
 
 export const LandingQrDesigns: FC = async () => {
   const t = await getTranslations("landing.qrDesigns");
@@ -79,94 +72,7 @@ export const LandingQrDesigns: FC = async () => {
                 </ul>
               </div>
 
-              <div
-                aria-hidden
-                className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl"
-              >
-                <div className="flex items-center gap-2 border-b border-zinc-100 px-4 py-3">
-                  <span className="size-2.5 rounded-full bg-zinc-200" />
-                  <span className="size-2.5 rounded-full bg-zinc-200" />
-                  <span className="size-2.5 rounded-full bg-zinc-200" />
-                  <div className="ml-3 flex gap-1.5">
-                    {EDITOR_TOOL_KEYS.map((key, index) => (
-                      <span
-                        key={key}
-                        className={
-                          index === 0
-                            ? "rounded-full bg-ink-charcoal px-3 py-1 text-[11px] font-semibold text-electric-lime"
-                            : "rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-semibold text-zinc-500"
-                        }
-                      >
-                        {t(`editor.tools.${key}`)}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="grid grid-cols-[1fr_9.5rem] sm:grid-cols-[1fr_11rem]">
-                  <div className="flex items-center justify-center bg-zinc-100 p-4 sm:p-6">
-                    <div className="relative w-full max-w-[220px]">
-                      <div className="relative aspect-[349/367] overflow-hidden rounded-2xl bg-zinc-900 shadow-xs">
-                        <Image
-                          src={QR_TEMPLATES[0].thumbnailSrc}
-                          alt=""
-                          fill
-                          sizes="220px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="absolute inset-x-[22%] top-[34%] h-[17%] rounded-md border-2 border-dashed border-electric-lime">
-                        {[
-                          "-top-1.5 -left-1.5",
-                          "-top-1.5 -right-1.5",
-                          "-bottom-1.5 -left-1.5",
-                          "-bottom-1.5 -right-1.5",
-                        ].map((pos) => (
-                          <span
-                            key={pos}
-                            className={`absolute ${pos} size-2.5 rounded-full border-2 border-electric-lime bg-white`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-5 border-l border-zinc-100 p-4">
-                    <div>
-                      <p className="text-[11px] font-semibold text-zinc-400 uppercase">
-                        {t("editor.panel.colour")}
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {SWATCHES.map((color, index) => (
-                          <span
-                            key={color}
-                            style={{ backgroundColor: color }}
-                            className={
-                              index === 0
-                                ? "size-6 rounded-full ring-2 ring-ink-charcoal ring-offset-2"
-                                : "size-6 rounded-full border border-zinc-200"
-                            }
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-semibold text-zinc-400 uppercase">
-                        {t("editor.panel.text")}
-                      </p>
-                      <p className="mt-2 rounded-lg border border-zinc-200 px-2.5 py-2 text-xs text-ink-charcoal">
-                        {t("editor.panel.sample")}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-semibold text-zinc-400 uppercase">
-                        {t("editor.panel.size")}
-                      </p>
-                      <div className="mt-3 h-1.5 rounded-full bg-zinc-100">
-                        <div className="h-full w-2/3 rounded-full bg-electric-lime" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <LandingQrMiniEditor />
             </div>
           </div>
 

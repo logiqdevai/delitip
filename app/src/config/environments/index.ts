@@ -14,7 +14,7 @@ export const environments = {
   googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "",
   gaMeasurementId: optionalEnv(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   gtmId: optionalEnv(process.env.NEXT_PUBLIC_GTM_ID, "GTM-MV3R3FGJ"),
-  metaPixelId: optionalEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID, "1715282393281536"),
+  metaPixelId: optionalEnv(process.env.NEXT_PUBLIC_META_PIXEL_ID, "29652510514361698"),
   posthogKey: process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "",
   posthogHost:
     process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com",

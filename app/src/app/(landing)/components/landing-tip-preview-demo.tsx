@@ -29,12 +29,12 @@ const DEMO_STORE: PublicStore = {
   primary_language: Languages.EN,
   supported_languages: [Languages.EN],
   public_review_rating_threshold: null,
-  logo_url: "/landing/delitip-logo.png",
-  cover_url: "/landing/delitip-banner.png",
+  logo_url: "/landing/demo-store-logo.jpg",
+  cover_url: "/landing/demo-store-banner.jpg",
 };
 
 const DEMO_QR: PublicQrCode = {
-  qr_code: { id: "demo-qr", label: "Table 4", selection_mode: "CHOOSE_ONE" },
+  qr_code: { id: "demo-qr", label: "Table 4", selection_mode: "CHOOSE_MANY" },
   store: {
     id: DEMO_STORE.id,
     name: DEMO_STORE.name,

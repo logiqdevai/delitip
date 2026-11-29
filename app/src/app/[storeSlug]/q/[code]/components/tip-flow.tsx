@@ -2,7 +2,14 @@
 
 import { trackEvent } from "@/lib/analytics/analytics";
 import { AnalyticsEvents } from "@/config/constants/analytics-events";
-import { type CSSProperties, type FC, useEffect, useMemo, useState } from "react";
+import {
+  type CSSProperties,
+  type FC,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -131,6 +138,25 @@ export const TipFlow: FC<TipFlowProps> = ({
     // Fires each time the customer reaches the review step.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
+  const mainRef = useRef<HTMLElement>(null);
+  const isFirstStepRender = useRef(true);
+
+  // Each step is a new screen: start it at the top. In the landing preview
+  // the flow lives inside a scrollable phone frame instead of the window.
+  useEffect(() => {
+    if (isFirstStepRender.current) {
+      isFirstStepRender.current = false;
+      return;
+    }
+    if (preview) {
+      mainRef.current?.parentElement?.scrollTo({ top: 0 });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+    // Only when the step changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+
   const [selectedEmployeeIds, setSelectedEmployeeIds] =
     useState<string[]>(initialSelectedIds);
   const [amount, setAmount] = useState(preview?.amount ?? 0);
@@ -194,6 +220,7 @@ export const TipFlow: FC<TipFlowProps> = ({
 
   return (
     <main
+      ref={mainRef}
       className={cn(
         "relative mx-auto flex w-full max-w-md flex-col bg-paper-offwhite",
         preview ? "min-h-full" : "min-h-dvh",
@@ -220,7 +247,12 @@ export const TipFlow: FC<TipFlowProps> = ({
             transition={{ duration: 0.28, ease: stepEase }}
             className="flex flex-1 flex-col"
           >
-            <StoreHero store={store} logoUrl={logoUrl} welcome={welcome} />
+            <StoreHero
+              store={store}
+              logoUrl={logoUrl}
+              welcome={welcome}
+              showLogoRing={!preview}
+            />
             <AmountStep
               currency={store.currency}
               suggestedAmounts={store.suggested_tip_amounts}
@@ -251,7 +283,11 @@ export const TipFlow: FC<TipFlowProps> = ({
             transition={{ duration: 0.28, ease: stepEase }}
             className="flex flex-1 flex-col"
           >
-            <StoreHero store={store} logoUrl={logoUrl} />
+            <StoreHero
+              store={store}
+              logoUrl={logoUrl}
+              showLogoRing={!preview}
+            />
             <RecipientStep
               storeName={store.name}
               industry={store.industry}

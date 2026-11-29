@@ -150,9 +150,9 @@ export const RecipientStep: FC<RecipientStepProps> = ({
           />
         ) : null}
         <div className="relative max-w-[60%]">
-          <div className="flex items-center gap-3 text-[11px] font-semibold tracking-widest text-zinc-500 uppercase">
-            <span className="h-px w-8 shrink-0 bg-(--tip-primary)" />
-            <span className="truncate">
+          <div className="flex items-start gap-3 text-[11px] font-semibold tracking-widest text-zinc-500 uppercase">
+            <span className="mt-[0.45em] h-px w-8 shrink-0 bg-(--tip-primary)" />
+            <span className="min-w-0 leading-snug">
               {employees.length === 0 ? t("eyebrowTipStore") : copy.eyebrow}
             </span>
           </div>

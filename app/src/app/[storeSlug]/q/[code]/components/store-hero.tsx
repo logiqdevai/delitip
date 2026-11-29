@@ -6,9 +6,15 @@ interface StoreHeroProps {
   store: PublicStore;
   logoUrl?: string | null;
   welcome?: string;
+  showLogoRing?: boolean;
 }
 
-export const StoreHero: FC<StoreHeroProps> = ({ store, logoUrl, welcome }) => {
+export const StoreHero: FC<StoreHeroProps> = ({
+  store,
+  logoUrl,
+  welcome,
+  showLogoRing = true,
+}) => {
   const hasBanner = Boolean(store.cover_url);
 
   return (
@@ -30,7 +36,10 @@ export const StoreHero: FC<StoreHeroProps> = ({ store, logoUrl, welcome }) => {
           <img
             src={logoUrl}
             alt=""
-            className="size-20 shrink-0 rounded-2xl object-cover shadow-lg ring-4 ring-(--tip-primary)"
+            className={cn(
+              "size-20 shrink-0 rounded-2xl object-cover shadow-lg",
+              showLogoRing && "ring-4 ring-(--tip-primary)",
+            )}
           />
         )}
 

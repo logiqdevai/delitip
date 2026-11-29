@@ -71,11 +71,6 @@
           "colours": "Change colours, fonts and wording to match your brand.",
           "print": "Download a print-ready file and put it on your tables."
         },
-        "tools": {
-          "text": "Text",
-          "logo": "Logo",
-          "qr": "QR code"
-        },
         "panel": {
           "colour": "Colour",
           "text": "Text",
