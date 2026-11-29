@@ -3241,6 +3241,16 @@
     border-color: var(--color-amber-200);
   }
 
+  .border-black\/15 {
+    border-color: #00000026;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-black\/15 {
+      border-color: color-mix(in oklab, var(--color-black) 15%, transparent);
+    }
+  }
+
   .border-border {
     border-color: var(--border);
   }
@@ -9595,6 +9605,10 @@
       top: calc(var(--spacing) * -6);
     }
 
+    .sm\:top-4 {
+      top: calc(var(--spacing) * 4);
+    }
+
     .sm\:right-4 {
       right: calc(var(--spacing) * 4);
     }
@@ -9671,6 +9685,10 @@
 
     .sm\:h-80 {
       height: calc(var(--spacing) * 80);
+    }
+
+    .sm\:h-\[5\.25rem\] {
+      height: 5.25rem;
     }
 
     .sm\:h-\[calc\(100dvh-2rem\)\] {
@@ -9945,6 +9963,10 @@
       padding-inline: calc(var(--spacing) * 4);
     }
 
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
@@ -9979,6 +10001,10 @@
 
     .sm\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
+    }
+
+    .sm\:pt-9 {
+      padding-top: calc(var(--spacing) * 9);
     }
 
     .sm\:pr-4 {
@@ -10756,6 +10782,10 @@
 
     .lg\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
+    }
+
+    .lg\:pt-11 {
+      padding-top: calc(var(--spacing) * 11);
     }
 
     .lg\:pb-1\.5 {
