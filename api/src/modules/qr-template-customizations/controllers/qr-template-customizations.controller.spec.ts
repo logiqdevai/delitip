@@ -16,24 +16,24 @@ describe('QrTemplateCustomizationsController', () => {
     it('delegates findOne to the service with user, storeId, and templateId', () => {
         service.findOne.mockResolvedValue(null);
 
-        controller.findOne(user, 'store1', 'classic-card');
+        controller.findOne(user, 'store1', 'forest-frame');
 
-        expect(service.findOne).toHaveBeenCalledWith(user, 'store1', 'classic-card');
+        expect(service.findOne).toHaveBeenCalledWith(user, 'store1', 'forest-frame');
     });
 
     it('delegates upsert to the service with user, storeId, templateId, and body', () => {
         service.upsert.mockResolvedValue({ id: 'c1' });
 
-        controller.upsert(user, 'store1', 'classic-card', payload);
+        controller.upsert(user, 'store1', 'forest-frame', payload);
 
-        expect(service.upsert).toHaveBeenCalledWith(user, 'store1', 'classic-card', payload);
+        expect(service.upsert).toHaveBeenCalledWith(user, 'store1', 'forest-frame', payload);
     });
 
     it('delegates remove to the service with user, storeId, and templateId', () => {
         service.remove.mockResolvedValue(null);
 
-        controller.remove(user, 'store1', 'classic-card');
+        controller.remove(user, 'store1', 'forest-frame');
 
-        expect(service.remove).toHaveBeenCalledWith(user, 'store1', 'classic-card');
+        expect(service.remove).toHaveBeenCalledWith(user, 'store1', 'forest-frame');
     });
 });

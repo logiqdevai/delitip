@@ -1,16 +1,18 @@
 import { useTranslations } from "next-intl";
 import {
+  ReviewArt,
+  ScanArt,
+  TipArt,
+} from "@/app/dashboard/access/components/qr-templates/template-artwork";
+import {
   BedDouble,
   Coffee,
   Dumbbell,
-  HeartHandshake,
   Martini,
-  ScanQrCode,
   Scissors,
   ShoppingBag,
   Sparkles,
   SprayCan,
-  Star,
   Store as StoreIcon,
   Truck,
   UtensilsCrossed,
@@ -20,14 +22,9 @@ import type {
   Store,
   StoreIndustry,
 } from "@/features/stores/interfaces/stores.interfaces";
-import {
-  getCardPalette,
-  resolveHeadline,
-  type CardPalette,
-} from "@/features/qr-templates/utils/qr-template-content.utils";
 import { cn } from "@/lib/utils";
 
-// Shared building blocks reused across template layouts (framed / banded / CTA).
+// Shared building blocks reused across template layouts.
 // Add a new industry icon here, not per-template, so every template stays in sync.
 
 export const INDUSTRY_ICONS: Record<StoreIndustry, LucideIcon> = {
@@ -44,8 +41,6 @@ export const INDUSTRY_ICONS: Record<StoreIndustry, LucideIcon> = {
   CLEANING: SprayCan,
   OTHER: StoreIcon,
 };
-
-export { getCardPalette, resolveHeadline, type CardPalette };
 
 interface TemplateBrandMarkProps {
   store: Store;
@@ -98,61 +93,64 @@ interface TemplateQrBlockProps {
   qrObjectUrl: string;
   qrLabel: string;
   size?: number;
-  showBadge?: boolean;
+  borderColor?: string;
 }
 
+/** The QR on a white rounded plate (keeps contrast on dark cards). Never badged - printed stands carry no DelyTip mark. */
 export function TemplateQrBlock({
   qrObjectUrl,
   qrLabel,
   size = 132,
-  showBadge = true,
+  borderColor,
 }: TemplateQrBlockProps) {
   const t = useTranslations("dashboard.access.templateEditor.content");
   return (
     <div
-      style={{ width: size, height: size }}
-      className="relative flex items-center justify-center rounded-lg border border-black/15 bg-white p-2"
+      style={{
+        width: size,
+        height: size,
+        padding: Math.round(size * 0.07),
+        borderRadius: Math.round(size * 0.075),
+        border: borderColor ? `1px solid ${borderColor}` : undefined,
+      }}
+      className="flex items-center justify-center bg-white"
     >
       <img
         src={qrObjectUrl}
         alt={t("qrAlt", { label: qrLabel })}
         className="size-full object-contain"
       />
-      {showBadge ? (
-        <img
-          src="/delitip.png"
-          alt=""
-          aria-hidden
-          className="absolute size-7 rounded-full border border-black/15 bg-white object-cover"
-        />
-      ) : null}
     </div>
   );
 }
 
+const ROW_ART = [ScanArt, TipArt, ReviewArt];
+
 export function ScanTipReviewRow({
   color,
   labelFontSize = 9,
+  labels,
 }: {
   color: string;
   labelFontSize?: number;
+  labels: string[];
 }) {
-  const t = useTranslations("dashboard.access.templateEditor.content");
-  const items = [
-    { icon: ScanQrCode, label: t("scan") },
-    { icon: HeartHandshake, label: t("tip") },
-    { icon: Star, label: t("review") },
-  ];
+  const iconSize = Math.round(labelFontSize * 2.8);
   return (
-    <div className="flex items-center gap-5" style={{ color }}>
-      {items.map(({ icon: Icon, label }) => (
+    <div
+      className="grid size-full grid-cols-3 items-start"
+      style={{ color }}
+    >
+      {ROW_ART.map((Art, index) => (
         <span
-          key={label}
-          style={{ fontSize: labelFontSize }}
-          className="flex flex-col items-center gap-1 font-semibold tracking-wider uppercase"
+          key={index}
+          style={{ fontSize: labelFontSize, gap: labelFontSize * 0.55 }}
+          className="flex flex-col items-center font-semibold tracking-[0.08em] uppercase"
         >
-          <Icon className="size-4" strokeWidth={1.75} />
-          {label}
+          <span style={{ width: iconSize, height: iconSize }}>
+            <Art />
+          </span>
+          <span className="leading-none whitespace-nowrap">{labels[index] ?? ""}</span>
         </span>
       ))}
     </div>

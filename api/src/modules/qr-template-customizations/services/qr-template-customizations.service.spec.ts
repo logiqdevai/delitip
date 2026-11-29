@@ -42,11 +42,11 @@ describe('QrTemplateCustomizationsService', () => {
         it('checks store access and returns the row for the given template', async () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue({ id: 'c1' });
 
-            const result = await service.findOne(user, 'store1', 'classic-card');
+            const result = await service.findOne(user, 'store1', 'forest-frame');
 
             expect(accessControl.assertStoreAccess).toHaveBeenCalledWith(user, 'store1');
             expect(prisma.qrTemplateCustomization.findFirst).toHaveBeenCalledWith({
-                where: { store_id: 'store1', template_id: 'classic-card' },
+                where: { store_id: 'store1', template_id: 'forest-frame' },
             });
             expect(result).toEqual({ id: 'c1' });
         });
@@ -62,7 +62,7 @@ describe('QrTemplateCustomizationsService', () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue(null);
             prisma.qrTemplateCustomization.create.mockResolvedValue({ id: 'c1' });
 
-            await service.upsert(user, 'store1', 'classic-card', payload);
+            await service.upsert(user, 'store1', 'forest-frame', payload);
 
             expect(accessControl.assertStoreAccess).toHaveBeenCalledWith(user, 'store1', [
                 OrganizationRole.OWNER,
@@ -81,7 +81,7 @@ describe('QrTemplateCustomizationsService', () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue({ id: 'c1' });
             prisma.qrTemplateCustomization.update.mockResolvedValue({ id: 'c1' });
 
-            const result = await service.upsert(user, 'store1', 'classic-card', payload);
+            const result = await service.upsert(user, 'store1', 'forest-frame', payload);
 
             expect(prisma.qrTemplateCustomization.update).toHaveBeenCalledWith({
                 where: { id: 'c1' },
@@ -95,12 +95,12 @@ describe('QrTemplateCustomizationsService', () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue(null);
             prisma.qrTemplateCustomization.create.mockResolvedValue({ id: 'c2' });
 
-            const result = await service.upsert(user, 'store1', 'classic-card', payload);
+            const result = await service.upsert(user, 'store1', 'forest-frame', payload);
 
             expect(prisma.qrTemplateCustomization.create).toHaveBeenCalledWith({
                 data: {
                     store_id: 'store1',
-                    template_id: 'classic-card',
+                    template_id: 'forest-frame',
                     canvas: payload.canvas,
                     elements: payload.elements,
                 },
@@ -115,7 +115,7 @@ describe('QrTemplateCustomizationsService', () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue({ id: 'c1' });
             prisma.qrTemplateCustomization.delete.mockResolvedValue({ id: 'c1' });
 
-            const result = await service.remove(user, 'store1', 'classic-card');
+            const result = await service.remove(user, 'store1', 'forest-frame');
 
             expect(accessControl.assertStoreAccess).toHaveBeenCalledWith(user, 'store1', [
                 OrganizationRole.OWNER,
@@ -128,7 +128,7 @@ describe('QrTemplateCustomizationsService', () => {
         it('returns null without deleting when no row exists', async () => {
             prisma.qrTemplateCustomization.findFirst.mockResolvedValue(null);
 
-            const result = await service.remove(user, 'store1', 'classic-card');
+            const result = await service.remove(user, 'store1', 'forest-frame');
 
             expect(prisma.qrTemplateCustomization.delete).not.toHaveBeenCalled();
             expect(result).toBeNull();

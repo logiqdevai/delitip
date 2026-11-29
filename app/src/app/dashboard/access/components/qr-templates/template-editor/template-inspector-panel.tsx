@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ColorPicker } from "@/components/ui/color-picker";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumberPicker } from "@/components/ui/number-picker";
 import {
@@ -16,18 +17,21 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { TemplateIconArt } from "@/app/dashboard/access/components/qr-templates/template-artwork";
 import { useTemplateEditor } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-provider";
+import { TemplateFontFamilyFormOptions } from "@/config/constants/dropdowns/qr-templates/template-font-family-form.options";
+import { TemplateIconFormOptions } from "@/config/constants/dropdowns/qr-templates/template-icon-form.options";
 import type {
+  TemplateElement,
+  TemplateElementPatch,
+  TemplateFontFamily,
   TemplateFontWeight,
   TemplateTextAlign,
 } from "@/features/qr-templates/interfaces/qr-template-elements.interfaces";
+import { tr } from "@/lib/i18n-runtime";
+import { cn } from "@/lib/utils";
 
-const FONT_WEIGHT_OPTIONS: { value: TemplateFontWeight }[] = [
-  { value: 500 },
-  { value: 600 },
-  { value: 700 },
-  { value: 800 },
-];
+const FONT_WEIGHT_OPTIONS: TemplateFontWeight[] = [400, 500, 600, 700, 800];
 
 const ALIGN_OPTIONS: {
   value: TemplateTextAlign;
@@ -44,6 +48,32 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
     <div className="space-y-1.5">
       <Label>{label}</Label>
       {children}
+    </div>
+  );
+}
+
+function ToggleRow({
+  id,
+  label,
+  checked,
+  disabled,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <Label htmlFor={id}>{label}</Label>
+      <Switch
+        id={id}
+        checked={checked}
+        disabled={disabled}
+        onCheckedChange={(value) => onChange(value === true)}
+      />
     </div>
   );
 }
@@ -78,7 +108,7 @@ function GeometryFields() {
         <NumberPicker
           size="sm"
           value={Math.round(el.width)}
-          min={4}
+          min={1}
           max={800}
           onChange={(width) => updateElement(el.id, { width })}
         />
@@ -87,12 +117,49 @@ function GeometryFields() {
         <NumberPicker
           size="sm"
           value={Math.round(el.height)}
-          min={4}
+          min={1}
           max={800}
           onChange={(height) => updateElement(el.id, { height })}
         />
       </Field>
     </div>
+  );
+}
+
+/** The default value of one color field on the selected element, for the picker's "Reset". */
+function useDefaultColor(
+  el: TemplateElement,
+  key: "color" | "secondaryColor" | "borderColor",
+): string | undefined {
+  const { defaultElements } = useTemplateEditor();
+  const match = defaultElements.find((item) => item.id === el.id) as
+    | Record<string, unknown>
+    | undefined;
+  const value = match?.[key];
+  return typeof value === "string" ? value : undefined;
+}
+
+function ColorField({
+  el,
+  field = "color",
+  label,
+  value,
+  update,
+}: {
+  el: TemplateElement;
+  field?: "color" | "secondaryColor" | "borderColor";
+  label: string;
+  value: string;
+  update: (patch: TemplateElementPatch) => void;
+}) {
+  const defaultValue = useDefaultColor(el, field);
+  return (
+    <ColorPicker
+      label={label}
+      value={value}
+      defaultValue={defaultValue}
+      onChange={(color) => update({ [field]: color } as TemplateElementPatch)}
+    />
   );
 }
 
@@ -103,8 +170,8 @@ export const TemplateInspectorPanel: FC = () => {
     canvas,
     updateCanvas,
     updateElement,
-    defaultElements,
     defaultCanvas,
+    logoObjectUrl,
   } = useTemplateEditor();
 
   if (!selectedElement) {
@@ -117,15 +184,13 @@ export const TemplateInspectorPanel: FC = () => {
           defaultValue={defaultCanvas.backgroundColor}
           onChange={(backgroundColor) => updateCanvas({ backgroundColor })}
         />
-        <p className="text-xs text-zinc-400">
-          {t("selectHint")}
-        </p>
+        <p className="text-xs text-zinc-400">{t("selectHint")}</p>
       </div>
     );
   }
 
   const el = selectedElement;
-  const defaultEl = defaultElements.find((item) => item.id === el.id);
+  const update = (patch: TemplateElementPatch) => updateElement(el.id, patch);
 
   return (
     <div className="space-y-5 p-4">
@@ -135,9 +200,7 @@ export const TemplateInspectorPanel: FC = () => {
             <Textarea
               rows={3}
               value={el.content}
-              onChange={(event) =>
-                updateElement(el.id, { content: event.target.value })
-              }
+              onChange={(event) => update({ content: event.target.value })}
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
@@ -145,17 +208,18 @@ export const TemplateInspectorPanel: FC = () => {
               <Select
                 value={el.fontFamily}
                 onValueChange={(value) =>
-                  updateElement(el.id, {
-                    fontFamily: value as "sans" | "serif",
-                  })
+                  update({ fontFamily: value as TemplateFontFamily })
                 }
               >
-                <SelectTrigger size="sm" className="w-full">
+                <SelectTrigger size="sm" className="w-full" aria-label={t("font")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="sans">{t("sans")}</SelectItem>
-                  <SelectItem value="serif">{t("serif")}</SelectItem>
+                  {TemplateFontFamilyFormOptions.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {tr(option.labelKey)}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </Field>
@@ -163,18 +227,16 @@ export const TemplateInspectorPanel: FC = () => {
               <Select
                 value={String(el.fontWeight)}
                 onValueChange={(value) =>
-                  updateElement(el.id, {
-                    fontWeight: Number(value) as TemplateFontWeight,
-                  })
+                  update({ fontWeight: Number(value) as TemplateFontWeight })
                 }
               >
-                <SelectTrigger size="sm" className="w-full">
+                <SelectTrigger size="sm" className="w-full" aria-label={t("weight")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {FONT_WEIGHT_OPTIONS.map((option) => (
-                    <SelectItem key={option.value} value={String(option.value)}>
-                      {t(`fontWeights.${option.value}`)}
+                  {FONT_WEIGHT_OPTIONS.map((weight) => (
+                    <SelectItem key={weight} value={String(weight)}>
+                      {t(`fontWeights.${weight}`)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -187,8 +249,9 @@ export const TemplateInspectorPanel: FC = () => {
                 size="sm"
                 value={el.fontSize}
                 min={8}
-                max={72}
-                onChange={(fontSize) => updateElement(el.id, { fontSize })}
+                max={96}
+                step={0.5}
+                onChange={(fontSize) => update({ fontSize })}
               />
             </Field>
             <Field label={t("letterSpacing")}>
@@ -196,141 +259,203 @@ export const TemplateInspectorPanel: FC = () => {
                 size="sm"
                 value={el.letterSpacing}
                 min={-2}
-                max={12}
+                max={20}
                 step={0.5}
-                onChange={(letterSpacing) =>
-                  updateElement(el.id, { letterSpacing })
-                }
+                onChange={(letterSpacing) => update({ letterSpacing })}
               />
             </Field>
           </div>
-          <Field label={t("align")}>
-            <div className="flex gap-1">
-              {ALIGN_OPTIONS.map(({ value, icon: Icon, labelKey }) => (
-                <Button
-                  key={value}
-                  type="button"
-                  size="icon-sm"
-                  variant={el.align === value ? "secondary" : "outline"}
-                  aria-label={t(labelKey)}
-                  onClick={() => updateElement(el.id, { align: value })}
-                >
-                  <Icon className="size-3.5" />
-                </Button>
-              ))}
-            </div>
-          </Field>
-          <ColorPicker
-            label={t("color")}
-            value={el.color}
-            defaultValue={
-              defaultEl?.kind === "text" ? defaultEl.color : undefined
-            }
-            onChange={(color) => updateElement(el.id, { color })}
-          />
-          <div className="flex items-center justify-between">
-            <Label htmlFor="uppercase-switch">{t("uppercase")}</Label>
-            <Switch
-              id="uppercase-switch"
-              checked={el.uppercase}
-              onCheckedChange={(uppercase) =>
-                updateElement(el.id, { uppercase: uppercase === true })
-              }
-            />
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t("lineHeight")}>
+              <NumberPicker
+                size="sm"
+                value={el.lineHeight ?? 1.25}
+                min={0.8}
+                max={3}
+                step={0.05}
+                onChange={(lineHeight) => update({ lineHeight })}
+              />
+            </Field>
+            <Field label={t("align")}>
+              <div className="flex gap-1">
+                {ALIGN_OPTIONS.map(({ value, icon: Icon, labelKey }) => (
+                  <Button
+                    key={value}
+                    type="button"
+                    size="icon-sm"
+                    variant={el.align === value ? "secondary" : "outline"}
+                    aria-label={t(labelKey)}
+                    onClick={() => update({ align: value })}
+                  >
+                    <Icon className="size-3.5" />
+                  </Button>
+                ))}
+              </div>
+            </Field>
           </div>
+          <ColorField el={el} label={t("color")} value={el.color} update={update} />
+          <ToggleRow
+            id="uppercase-switch"
+            label={t("uppercase")}
+            checked={el.uppercase}
+            onChange={(uppercase) => update({ uppercase })}
+          />
+          <ToggleRow
+            id="italic-switch"
+            label={t("italic")}
+            checked={el.italic ?? false}
+            onChange={(italic) => update({ italic })}
+          />
         </>
       ) : null}
 
-      {el.kind === "image" ? (
+      {el.kind === "icon" ? (
         <>
-          <Field label={t("shape")}>
-            <Select
-              value={el.shape}
-              onValueChange={(value) =>
-                updateElement(el.id, {
-                  shape: value as "circle" | "square",
-                })
-              }
-            >
-              <SelectTrigger size="sm" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="circle">{t("circle")}</SelectItem>
-                <SelectItem value="square">{t("square")}</SelectItem>
-              </SelectContent>
-            </Select>
+          <Field label={t("emblem")}>
+            <div className="grid grid-cols-4 gap-1.5">
+              {TemplateIconFormOptions.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  title={tr(option.labelKey)}
+                  aria-label={tr(option.labelKey)}
+                  aria-pressed={el.icon === option.id}
+                  disabled={el.useLogo && !!logoObjectUrl}
+                  onClick={() => update({ icon: option.id })}
+                  className={cn(
+                    "flex aspect-square items-center justify-center rounded-lg border p-2 transition-colors disabled:opacity-40",
+                    el.icon === option.id
+                      ? "border-brand-600 bg-brand-50"
+                      : "border-zinc-200 hover:bg-zinc-50",
+                  )}
+                >
+                  <TemplateIconArt icon={option.id} color="#27272a" />
+                </button>
+              ))}
+            </div>
           </Field>
-          <div className="flex items-center justify-between">
-            <Label htmlFor="backdrop-switch">{t("whiteBackdrop")}</Label>
-            <Switch
-              id="backdrop-switch"
-              checked={el.backdrop}
-              onCheckedChange={(backdrop) =>
-                updateElement(el.id, { backdrop: backdrop === true })
-              }
-            />
-          </div>
-          <ColorPicker
-            label={t("fallbackIconColor")}
-            value={el.iconColor}
-            defaultValue={
-              defaultEl?.kind === "image" ? defaultEl.iconColor : undefined
-            }
-            onChange={(iconColor) => updateElement(el.id, { iconColor })}
+          <ColorField el={el} label={t("color")} value={el.color} update={update} />
+          <ToggleRow
+            id="use-logo-switch"
+            label={t("useLogo")}
+            checked={el.useLogo}
+            disabled={!logoObjectUrl}
+            onChange={(useLogo) => update({ useLogo })}
           />
-          <p className="text-xs text-zinc-400">
-            {t("fallbackIconHint")}
-          </p>
+          {!logoObjectUrl ? (
+            <p className="text-xs text-zinc-400">{t("useLogoHint")}</p>
+          ) : null}
         </>
       ) : null}
 
       {el.kind === "qr" ? (
-        <div className="flex items-center justify-between">
-          <Label htmlFor="qr-badge-switch">{t("showBadge")}</Label>
-          <Switch
-            id="qr-badge-switch"
-            checked={el.showBadge}
-            onCheckedChange={(showBadge) =>
-              updateElement(el.id, { showBadge: showBadge === true })
-            }
+        <>
+          <ToggleRow
+            id="qr-border-switch"
+            label={t("qrBorder")}
+            checked={!!el.borderColor}
+            onChange={(on) => update({ borderColor: on ? "#a3a3a3" : undefined })}
           />
-        </div>
+          {el.borderColor ? (
+            <ColorField
+              el={el}
+              field="borderColor"
+              label={t("color")}
+              value={el.borderColor}
+              update={update}
+            />
+          ) : null}
+        </>
       ) : null}
 
       {el.kind === "iconRow" ? (
         <>
-          <ColorPicker
-            label={t("color")}
-            value={el.color}
-            defaultValue={
-              defaultEl?.kind === "iconRow" ? defaultEl.color : undefined
-            }
-            onChange={(color) => updateElement(el.id, { color })}
-          />
+          <Field label={t("labels")}>
+            <div className="space-y-1.5">
+              {[0, 1, 2].map((index) => (
+                <Input
+                  key={index}
+                  value={el.labels?.[index] ?? ""}
+                  maxLength={40}
+                  onChange={(event) => {
+                    const labels = [...(el.labels ?? ["", "", ""])];
+                    labels[index] = event.target.value;
+                    update({ labels });
+                  }}
+                />
+              ))}
+            </div>
+          </Field>
+          <ColorField el={el} label={t("color")} value={el.color} update={update} />
           <Field label={t("labelSize")}>
             <NumberPicker
               size="sm"
               value={el.labelFontSize}
               min={6}
               max={20}
-              onChange={(labelFontSize) =>
-                updateElement(el.id, { labelFontSize })
-              }
+              step={0.5}
+              onChange={(labelFontSize) => update({ labelFontSize })}
             />
           </Field>
         </>
       ) : null}
 
       {el.kind === "band" ? (
-        <ColorPicker
-          label={t("color")}
-          value={el.color}
-          defaultValue={
-            defaultEl?.kind === "band" ? defaultEl.color : undefined
-          }
-          onChange={(color) => updateElement(el.id, { color })}
-        />
+        <ColorField el={el} label={t("color")} value={el.color} update={update} />
+      ) : null}
+
+      {el.kind === "frame" ? (
+        <>
+          <ColorField el={el} label={t("color")} value={el.color} update={update} />
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t("strokeWidth")}>
+              <NumberPicker
+                size="sm"
+                value={el.strokeWidth}
+                min={0.5}
+                max={8}
+                step={0.5}
+                onChange={(strokeWidth) => update({ strokeWidth })}
+              />
+            </Field>
+            <Field label={t("cornerRadius")}>
+              <NumberPicker
+                size="sm"
+                value={el.radius}
+                min={0}
+                max={60}
+                onChange={(radius) => update({ radius })}
+              />
+            </Field>
+          </div>
+        </>
+      ) : null}
+
+      {el.kind === "decoration" ? (
+        <>
+          <ColorField el={el} label={t("color")} value={el.color} update={update} />
+          {el.secondaryColor ? (
+            <ColorField
+              el={el}
+              field="secondaryColor"
+              label={t("accentColor")}
+              value={el.secondaryColor}
+              update={update}
+            />
+          ) : null}
+          <ToggleRow
+            id="flip-x-switch"
+            label={t("flipX")}
+            checked={el.flipX ?? false}
+            onChange={(flipX) => update({ flipX })}
+          />
+          <ToggleRow
+            id="flip-y-switch"
+            label={t("flipY")}
+            checked={el.flipY ?? false}
+            onChange={(flipY) => update({ flipY })}
+          />
+        </>
       ) : null}
 
       <div className="border-t border-zinc-100 pt-4">

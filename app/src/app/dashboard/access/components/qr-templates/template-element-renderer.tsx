@@ -4,8 +4,15 @@ import {
   TemplateBrandMark,
   TemplateQrBlock,
 } from "@/app/dashboard/access/components/qr-templates/qr-template-shared";
+import {
+  TemplateDecorationArt,
+  TemplateFrameArt,
+  TemplateIconArt,
+} from "@/app/dashboard/access/components/qr-templates/template-artwork";
+import { TEMPLATE_FONT_STACKS } from "@/app/dashboard/access/components/qr-templates/template-fonts";
 import type { TemplateElement } from "@/features/qr-templates/interfaces/qr-template-elements.interfaces";
 import type { Store } from "@/features/stores/interfaces/stores.interfaces";
+import { tr } from "@/lib/i18n-runtime";
 
 interface TemplateElementRendererProps {
   element: TemplateElement;
@@ -40,15 +47,16 @@ export const TemplateElementRenderer: FC<TemplateElementRendererProps> = ({
             ...positionStyle(element),
             color: element.color,
             fontFamily:
-              element.fontFamily === "serif"
-                ? "var(--qr-template-serif)"
-                : "var(--font-sans)",
+              TEMPLATE_FONT_STACKS[element.fontFamily] ?? TEMPLATE_FONT_STACKS.sans,
             fontSize: element.fontSize,
             fontWeight: element.fontWeight,
+            fontStyle: element.italic ? "italic" : undefined,
             textAlign: element.align,
             letterSpacing: element.letterSpacing,
             textTransform: element.uppercase ? "uppercase" : undefined,
-            lineHeight: 1.25,
+            lineHeight: element.lineHeight ?? 1.25,
+            whiteSpace: "pre-line",
+            overflowWrap: "break-word",
             ...(element.lineClamp
               ? {
                   display: "-webkit-box",
@@ -56,7 +64,7 @@ export const TemplateElementRenderer: FC<TemplateElementRendererProps> = ({
                   WebkitBoxOrient: "vertical",
                   overflow: "hidden",
                 }
-              : { overflow: "hidden" }),
+              : {}),
           }}
         >
           {element.content}
@@ -77,6 +85,17 @@ export const TemplateElementRenderer: FC<TemplateElementRendererProps> = ({
         </div>
       );
 
+    case "icon":
+      return (
+        <div style={positionStyle(element)}>
+          {element.useLogo && logoObjectUrl ? (
+            <img src={logoObjectUrl} alt="" className="size-full object-contain" />
+          ) : (
+            <TemplateIconArt icon={element.icon} color={element.color} />
+          )}
+        </div>
+      );
+
     case "qr":
       return (
         <div style={positionStyle(element)}>
@@ -84,20 +103,24 @@ export const TemplateElementRenderer: FC<TemplateElementRendererProps> = ({
             qrObjectUrl={qrObjectUrl}
             qrLabel={qrLabel}
             size={element.width}
-            showBadge={element.showBadge}
+            borderColor={element.borderColor}
           />
         </div>
       );
 
     case "iconRow":
       return (
-        <div
-          style={positionStyle(element)}
-          className="flex items-center justify-center"
-        >
+        <div style={positionStyle(element)}>
           <ScanTipReviewRow
             color={element.color}
             labelFontSize={element.labelFontSize}
+            labels={
+              element.labels ?? [
+                tr("dashboard.access.templateEditor.content.scan"),
+                tr("dashboard.access.templateEditor.content.tip"),
+                tr("dashboard.access.templateEditor.content.review"),
+              ]
+            }
           />
         </div>
       );
@@ -114,6 +137,36 @@ export const TemplateElementRenderer: FC<TemplateElementRendererProps> = ({
             borderBottomRightRadius: element.borderRadius?.bottomRight,
           }}
         />
+      );
+
+    case "frame":
+      return (
+        <div style={{ ...positionStyle(element), pointerEvents: "none" }}>
+          <TemplateFrameArt
+            shape={element.shape}
+            width={element.width}
+            height={element.height}
+            color={element.color}
+            strokeWidth={element.strokeWidth}
+            radius={element.radius}
+            archHeight={element.archHeight}
+          />
+        </div>
+      );
+
+    case "decoration":
+      return (
+        <div style={{ ...positionStyle(element), pointerEvents: "none" }}>
+          <TemplateDecorationArt
+            variant={element.variant}
+            width={element.width}
+            height={element.height}
+            color={element.color}
+            secondaryColor={element.secondaryColor}
+            flipX={element.flipX}
+            flipY={element.flipY}
+          />
+        </div>
       );
   }
 };

@@ -88,9 +88,18 @@
   },
   "templateEditor": {
     "templateNames": {
-      "classic-card": "Classic Card",
-      "arched-band-card": "Arched Band",
-      "cta-band-card": "Bold CTA"
+      "forest-frame": "Forest Frame",
+      "olive-tent": "Olive Grove",
+      "midnight-bar": "Midnight Gold",
+      "ivory-hotel": "Ivory Monogram",
+      "trattoria": "Trattoria",
+      "terracotta": "Terracotta",
+      "garden-arch": "Garden Arch",
+      "emerald-arch": "Emerald Arch",
+      "nautical": "Nautical",
+      "thank-you": "Thank You",
+      "monarch": "Monarch",
+      "salon-arch": "Salon Arch"
     },
     "downloadFailed": "Could not download template",
     "tryAgain": "Please try again.",
@@ -115,20 +124,26 @@
     "resetFailed": "Could not reset design",
     "assetsError": "Could not load the QR code image. Please try again.",
     "elements": {
-      "brandMark": "Logo / Icon",
+      "brandMark": "Emblem",
+      "monogram": "Monogram",
       "storeName": "Store Name",
-      "industryLabel": "Category Label",
       "headline": "Headline",
-      "qr": "QR Code",
-      "scanTipReviewCaption": "Caption",
-      "scanTipReview": "Scan / Tip / Review",
-      "footerWordmark": "Footer Text",
-      "footerBand": "Footer Band",
+      "body": "Message",
+      "caption": "Caption",
+      "script": "Script Accent",
       "tagline": "Tagline",
-      "scanCta": "Call To Action"
+      "cta": "Call To Action",
+      "qr": "QR Code",
+      "scanTipReview": "Scan / Tip / Review",
+      "footerBand": "Footer Band",
+      "frame": "Border",
+      "branchTop": "Top Branch",
+      "branchBottom": "Bottom Branch",
+      "waves": "Waves"
     },
     "inspector": {
       "fontWeights": {
+        "400": "Light",
         "500": "Regular",
         "600": "Medium",
         "700": "Bold",
@@ -143,8 +158,7 @@
       "selectHint": "Select an element on the card to edit it.",
       "text": "Text",
       "font": "Font",
-      "sans": "Sans",
-      "serif": "Serif",
+      "serif": "Book serif",
       "weight": "Weight",
       "size": "Size",
       "letterSpacing": "Letter spacing",
@@ -154,25 +168,111 @@
       "alignRight": "Align right",
       "color": "Color",
       "uppercase": "Uppercase",
-      "shape": "Shape",
-      "circle": "Circle",
-      "square": "Square",
-      "whiteBackdrop": "White backdrop",
-      "fallbackIconColor": "Fallback icon color",
-      "fallbackIconHint": "Shown when this store has no logo uploaded.",
-      "showBadge": "Show center badge",
       "labelSize": "Label size",
-      "positionSize": "Position & size"
+      "positionSize": "Position & size",
+      "display": "Engraved caps",
+      "script": "Script",
+      "italic": "Italic",
+      "emblem": "Emblem",
+      "useLogo": "Use my store logo",
+      "useLogoHint": "Upload a logo in your store settings to use it here.",
+      "strokeWidth": "Line width",
+      "lineHeight": "Line height",
+      "labels": "Labels",
+      "flipX": "Flip horizontally",
+      "flipY": "Flip vertically",
+      "accentColor": "Highlight color",
+      "qrBorder": "QR border",
+      "cornerRadius": "Corner radius",
+      "sans": "Sans"
     },
     "content": {
-      "defaultHeadline": "Enjoying your experience? Thank our team with a tip or review.",
-      "scanTipReviewCaption": "Scan · Tip · Review",
-      "tagline": "Tip your favorite team member.",
-      "scanCta": "Scan to begin",
       "scan": "Scan",
       "tip": "Tip",
       "review": "Review",
       "qrAlt": "QR code for {label}"
+    },
+    "samples": {
+      "forestFrame": {
+        "headline": "Enjoying your\nexperience?",
+        "body": "Thank our team\nwith a tip or review.",
+        "caption": "Scan to get started"
+      },
+      "oliveTent": {
+        "headline": "Loved your\nexperience?",
+        "body": "Tip your server\nand leave a review.",
+        "caption": "Scan to thank our team"
+      },
+      "midnightBar": {
+        "headline": "Great drinks?\nGreat service?",
+        "body": "Show your appreciation.",
+        "caption": "Scan • Tip • Review"
+      },
+      "ivoryHotel": {
+        "headline": "Thank a team member\nwho made your stay\nexceptional.",
+        "caption": "Scan to tip and\nleave feedback"
+      },
+      "trattoria": {
+        "script": "Grazie!",
+        "body": "If you enjoyed your visit,\nthank our team."
+      },
+      "terracotta": {
+        "headline": "Good food.\nGreat service.",
+        "tagline": "Tip your favorite\nteam member.",
+        "cta": "→  Scan to begin"
+      },
+      "gardenArch": {
+        "headline": "Enjoyed your\nexperience?",
+        "body": "Scan to tip your server\nand leave a review."
+      },
+      "emeraldArch": {
+        "headline": "Thank you for being here!",
+        "body": "Tip your server\nand share your feedback.",
+        "caption": "We appreciate you!"
+      },
+      "nautical": {
+        "headline": "Loved your meal?",
+        "body": "Tip your server\nand leave a review.",
+        "caption": "Thank you!"
+      },
+      "thankYou": {
+        "headline": "Thank you",
+        "body": "Your support means\nthe world to us."
+      },
+      "monarch": {
+        "headline": "Great vibes?\nGreat service?",
+        "body": "Scan to tip and\nshow your appreciation."
+      },
+      "salonArch": {
+        "headline": "Happy with your\nexperience?",
+        "body": "Tip your stylist and\nleave a review."
+      }
+    },
+    "gallery": {
+      "title": "Choose your stand design",
+      "subtitle": "Pick a style. Every text, color and position is editable on the next step.",
+      "hoverHint": "Preview with your store",
+      "choose": "Customize",
+      "backToGallery": "All designs",
+      "printReady": "Print-ready 4×6 in"
+    },
+    "icons": {
+      "sprig": "Sprig",
+      "olive-branch": "Olive branch",
+      "cocktail-seal": "Cocktail seal",
+      "facade": "Facade",
+      "chef-hat": "Chef hat",
+      "lotus-leaf": "Leaf",
+      "laurel": "Laurel",
+      "anchor": "Anchor",
+      "crown": "Crown",
+      "scissors": "Scissors",
+      "coffee": "Coffee",
+      "wine": "Wine",
+      "utensils": "Utensils",
+      "bed": "Bed",
+      "sparkles": "Sparkles",
+      "star": "Star"
     }
   },
   "qrEditor": {
