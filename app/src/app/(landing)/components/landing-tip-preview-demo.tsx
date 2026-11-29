@@ -1,10 +1,9 @@
 "use client";
 
-import { type FC, useMemo, useState } from "react";
+import { type FC, useMemo } from "react";
 import { NextIntlClientProvider, useLocale, useTranslations } from "next-intl";
 import {
   TipFlow,
-  type FlowStep,
 } from "@/app/[storeSlug]/q/[code]/components/tip-flow";
 import type { TipLocale } from "@/app/[storeSlug]/q/[code]/lib/locale-store";
 import { MESSAGES_BY_LOCALE } from "@/app/[storeSlug]/q/[code]/messages";
@@ -16,9 +15,6 @@ import {
   StoreIndustries,
   type PublicStore,
 } from "@/features/stores/interfaces/stores.interfaces";
-import { cn } from "@/lib/utils";
-
-const STEPS: FlowStep[] = ["amount", "select", "review", "done"];
 
 const DEMO_AMOUNTS = [200, 500, 1000];
 
@@ -33,6 +29,8 @@ const DEMO_STORE: PublicStore = {
   primary_language: Languages.EN,
   supported_languages: [Languages.EN],
   public_review_rating_threshold: null,
+  logo_url: "/landing/delitip-logo.png",
+  cover_url: "/landing/delitip-banner.png",
 };
 
 const DEMO_QR: PublicQrCode = {
@@ -59,7 +57,6 @@ export const LandingTipPreviewDemo: FC = () => {
   const t = useTranslations("landing.tipPreview");
   const appLocale = useLocale();
   const locale: TipLocale = isTipLocale(appLocale) ? appLocale : "en";
-  const [step, setStep] = useState<FlowStep>("amount");
 
   const reviewConfig = useMemo<PublicReviewConfig>(
     () => ({
@@ -77,37 +74,7 @@ export const LandingTipPreviewDemo: FC = () => {
   );
 
   return (
-    <div className="flex min-w-0 flex-col items-center gap-5">
-      <div
-        role="tablist"
-        aria-label={t("stepsAria")}
-        className="flex w-full max-w-full overflow-x-auto sm:w-auto rounded-full bg-zinc-100 p-1 [scrollbar-width:none]"
-      >
-        {STEPS.map((id, index) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-label={t(`steps.${id}`)}
-            aria-selected={step === id}
-            onClick={() => setStep(id)}
-            className={cn(
-              "flex-1 rounded-full px-1.5 py-2 text-center sm:flex-none sm:shrink-0 sm:px-4 sm:py-2 text-xs font-semibold whitespace-nowrap transition",
-              step === id
-                ? "bg-white text-ink-charcoal shadow-xs"
-                : "text-zinc-500 hover:text-ink-charcoal",
-            )}
-          >
-            <span aria-hidden className="sm:hidden">
-              {index + 1}
-            </span>
-            <span aria-hidden className="hidden sm:inline">
-              {t(`steps.${id}`)}
-            </span>
-          </button>
-        ))}
-      </div>
-
+    <div className="flex min-w-0 flex-col items-center">
       <div className="h-[640px] w-full max-w-[360px] overflow-hidden rounded-[2.5rem] border-[8px] border-ink-charcoal bg-paper-offwhite shadow-2xl">
         <div className="h-full overflow-y-auto overscroll-contain">
           <NextIntlClientProvider
@@ -115,12 +82,12 @@ export const LandingTipPreviewDemo: FC = () => {
             messages={MESSAGES_BY_LOCALE[locale]}
           >
             <TipFlow
-              key={`${step}|${locale}`}
+              key={locale}
               storeSlug={DEMO_STORE.slug}
               code="demo"
               store={DEMO_STORE}
               qr={DEMO_QR}
-              preview={{ step, amount: DEMO_AMOUNTS[1], reviewConfig }}
+              preview={{ step: "amount", amount: DEMO_AMOUNTS[1], reviewConfig }}
             />
           </NextIntlClientProvider>
         </div>

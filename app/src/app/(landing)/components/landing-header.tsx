@@ -7,7 +7,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { useAuthHydrated } from "@/hooks/use-auth-hydrated";
 import { Routes } from "@/routes/routes";
+import { useAuthStore } from "@/stores/auth.store";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD_PX = 80;
@@ -29,6 +31,9 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
   const t = useTranslations("landing.header");
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const hydrated = useAuthHydrated();
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const isLoggedIn = hydrated && !!accessToken;
   const visibleLinks = navLinks.filter((link) => !link.hidden);
   const isScrolled = alwaysScrolled || hasScrolled;
 
@@ -97,10 +102,10 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:justify-self-end">
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <Link
-            href={Routes.auth.sign_in}
+            href={isLoggedIn ? Routes.dashboard.root : Routes.auth.sign_in}
             className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-electric-lime px-2.5 text-xs font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03] sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
           >
-            {t("logIn")}
+            {t(isLoggedIn ? "dashboard" : "logIn")}
           </Link>
           <button
             type="button"

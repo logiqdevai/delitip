@@ -9,6 +9,7 @@
       "estimate": "Estimate",
       "pricing": "Pricing",
       "logIn": "Log in",
+      "dashboard": "Dashboard",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "language": "Language",
@@ -50,13 +51,6 @@
         "noApp": "No app to download and no account to create.",
         "yourBrand": "Your name, colours and welcome message on every page.",
         "yourLanguage": "Shown in your customers' own language."
-      },
-      "stepsAria": "Preview step",
-      "steps": {
-        "amount": "Amount",
-        "select": "Recipient",
-        "review": "Review",
-        "done": "Done"
       },
       "categories": {
         "service": "Service",
