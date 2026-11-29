@@ -35,7 +35,7 @@ export const LandingQrDesigns: FC = async () => {
             {t("subtitle")}
           </p>
 
-          <div className="mt-12 grid gap-10 lg:items-stretch lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_28rem]">
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:items-stretch lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_28rem]">
             <ul className="grid grid-cols-2 gap-4 lg:grid-rows-2">
               {SHOWN_TEMPLATES.map((template) => {
                 const name = names(`templateNames.${template.id}`);

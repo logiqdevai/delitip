@@ -12,8 +12,8 @@ export const LandingTipPreview: FC = async () => {
       id="customer-view"
       className="mx-auto max-w-7xl px-6 py-20 lg:py-28"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="min-w-0">
           <p className="text-xs tracking-[0.2em] text-zinc-500 uppercase">
             {t("eyebrow")}
           </p>

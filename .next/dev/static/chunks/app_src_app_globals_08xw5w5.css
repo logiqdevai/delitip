@@ -2258,6 +2258,10 @@
     flex: 1;
   }
 
+  .flex-auto {
+    flex: auto;
+  }
+
   .flex-shrink-0, .shrink-0 {
     flex-shrink: 0;
   }
@@ -9605,6 +9609,10 @@
       top: calc(var(--spacing) * -6);
     }
 
+    .sm\:top-4 {
+      top: calc(var(--spacing) * 4);
+    }
+
     .sm\:right-4 {
       right: calc(var(--spacing) * 4);
     }
@@ -9681,6 +9689,10 @@
 
     .sm\:h-80 {
       height: calc(var(--spacing) * 80);
+    }
+
+    .sm\:h-\[5\.25rem\] {
+      height: 5.25rem;
     }
 
     .sm\:h-\[calc\(100dvh-2rem\)\] {
@@ -9953,6 +9965,10 @@
 
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
+    }
+
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
     }
 
     .sm\:px-6 {
