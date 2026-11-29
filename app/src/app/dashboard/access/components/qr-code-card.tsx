@@ -34,7 +34,6 @@ import { QrCodeSelectionModeFormOptions } from "@/config/constants/dropdowns/qr-
 import { useDropdownLabel } from "@/hooks/use-dropdown-options";
 import { useQrCodeActions } from "@/app/dashboard/access/hooks/use-qr-code-actions";
 import { TemplateEditorDialog } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-dialog";
-import { QR_TEMPLATES } from "@/features/qr-templates/config/qr-templates.config";
 import { useQrCodeStats } from "@/features/qr-codes/hooks/use-qr-codes";
 import type { QrCode } from "@/features/qr-codes/interfaces/qr-codes.interfaces";
 import { getQrCodeEmployeeCount } from "@/features/qr-codes/interfaces/qr-codes.interfaces";
@@ -346,7 +345,6 @@ export const QrCodeCard: FC<QrCodeCardProps> = ({
         store={store}
         qrLabel={qr.label}
         tipUrl={tipUrl}
-        initialTemplateId={QR_TEMPLATES[0].id}
       />
     </div>
   );

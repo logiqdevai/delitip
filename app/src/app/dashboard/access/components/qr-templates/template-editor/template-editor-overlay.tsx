@@ -44,6 +44,9 @@ function DraggableElementBox({
       ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
       : undefined,
     touchAction: "none",
+    // A full-card border would otherwise swallow every click on the card;
+    // it stays selectable from the element list.
+    pointerEvents: element.kind === "frame" && !selected ? "none" : undefined,
   };
 
   return (

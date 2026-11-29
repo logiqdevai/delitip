@@ -7,7 +7,6 @@ import { TemplateEditorDialog } from "@/app/dashboard/access/components/qr-templ
 import { SectionCard } from "@/app/dashboard/access/qr/components/sections/section-card";
 import { useQrEditor } from "@/app/dashboard/access/qr/hooks/use-qr-editor";
 import { Button } from "@/components/ui/button";
-import { QR_TEMPLATES } from "@/features/qr-templates/config/qr-templates.config";
 import { QrEditorSections } from "@/config/constants/dropdowns/qr-codes/qr-editor-section.options";
 import { getAbsoluteTipUrl } from "@/features/qr-codes/utils/qr-tip-url.utils";
 
@@ -33,7 +32,6 @@ export const PrintSection: FC = () => {
             store={store}
             qrLabel={qr.label}
             tipUrl={getAbsoluteTipUrl(store.slug, qr.code)}
-            initialTemplateId={QR_TEMPLATES[0].id}
           />
         </>
       ) : (

@@ -2,7 +2,7 @@
 
 import { type FC, type RefObject, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Download, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, Download, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   ConfirmationDialog,
@@ -10,9 +10,7 @@ import {
 } from "@/components/ui/confirmation-dialog";
 import { toast } from "@/components/ui/toast";
 import { useTemplateEditor } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-provider";
-import { QR_TEMPLATES } from "@/features/qr-templates/config/qr-templates.config";
 import { downloadTemplatePdf } from "@/features/qr-templates/utils/qr-template-export.utils";
-import type { QrTemplateId } from "@/features/qr-templates/interfaces/qr-templates.interfaces";
 import { getErrorMessage } from "@/lib/api-error";
 
 interface TemplateEditorToolbarProps {
@@ -26,7 +24,7 @@ export const TemplateEditorToolbar: FC<TemplateEditorToolbarProps> = ({
 }) => {
   const {
     templateId,
-    setTemplateId,
+    backToGallery,
     isDirty,
     isSaving,
     isResetting,
@@ -36,19 +34,15 @@ export const TemplateEditorToolbar: FC<TemplateEditorToolbarProps> = ({
   } = useTemplateEditor();
   const t = useTranslations("dashboard.access.templateEditor");
   const [downloading, setDownloading] = useState(false);
-  const [pendingTemplateId, setPendingTemplateId] =
-    useState<QrTemplateId | null>(null);
   const switchConfirm = useConfirmationDialog();
   const resetConfirm = useConfirmationDialog();
 
-  const requestSwitch = (id: QrTemplateId) => {
-    if (id === templateId) return;
+  const requestBackToGallery = () => {
     if (isDirty) {
-      setPendingTemplateId(id);
       switchConfirm.openDialog();
       return;
     }
-    setTemplateId(id);
+    backToGallery();
   };
 
   const handleDownload = async () => {
@@ -72,19 +66,20 @@ export const TemplateEditorToolbar: FC<TemplateEditorToolbarProps> = ({
 
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-zinc-100 px-5 py-3">
-      <div className="flex flex-wrap items-center gap-1.5">
-        {QR_TEMPLATES.map((option) => (
-          <Button
-            key={option.id}
-            type="button"
-            size="xs"
-            variant={option.id === templateId ? "secondary" : "outline"}
-            className="rounded-full"
-            onClick={() => requestSwitch(option.id)}
-          >
-            {t(`templateNames.${option.id}`)}
-          </Button>
-        ))}
+      <div className="flex items-center gap-3">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+          onClick={requestBackToGallery}
+        >
+          <ArrowLeft data-icon="inline-start" className="size-3.5" />
+          {t("gallery.backToGallery")}
+        </Button>
+        <span className="text-sm font-semibold text-ink-charcoal">
+          {t(`templateNames.${templateId}`)}
+        </span>
       </div>
 
       <div className="flex items-center gap-2">
@@ -133,10 +128,7 @@ export const TemplateEditorToolbar: FC<TemplateEditorToolbarProps> = ({
         description={t("switchDescription")}
         confirmLabel={t("discardConfirm")}
         variant="destructive"
-        onConfirm={() => {
-          if (pendingTemplateId) setTemplateId(pendingTemplateId);
-          setPendingTemplateId(null);
-        }}
+        onConfirm={backToGallery}
       />
       <ConfirmationDialog
         state={resetConfirm}

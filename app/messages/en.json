@@ -44,6 +44,54 @@
         }
       }
     },
+    "tipPreview": {
+      "eyebrow": "The customer's view",
+      "title": "This is what your customers see",
+      "subtitle": "After scanning the QR code, customers land on a page branded with your logo, colours and welcome message. Try it yourself.",
+      "points": {
+        "noApp": "No app to download and no account to create.",
+        "yourBrand": "Your name, colours and welcome message on every page.",
+        "yourLanguage": "Shown in your customers' own language."
+      },
+      "stepsAria": "Preview step",
+      "steps": {
+        "amount": "Amount",
+        "select": "Recipient",
+        "review": "Review",
+        "done": "Done"
+      },
+      "categories": {
+        "service": "Service",
+        "atmosphere": "Atmosphere",
+        "value": "Value for money"
+      }
+    },
+    "qrDesigns": {
+      "eyebrow": "Your QR stand",
+      "title": "Your QR code looks like your business",
+      "subtitle": "Pick a ready-made stand design, then add your logo, colours and wording. Print it and place it on every table.",
+      "cta": "Design your QR stand",
+      "editor": {
+        "title": "Make it yours in a few clicks",
+        "subtitle": "Open any design in the editor and change it the way you would in a design tool. No designer needed.",
+        "points": {
+          "drag": "Drag, resize and rearrange the logo, QR code and text.",
+          "colours": "Change colours, fonts and wording to match your brand.",
+          "print": "Download a print-ready file and put it on your tables."
+        },
+        "tools": {
+          "text": "Text",
+          "logo": "Logo",
+          "qr": "QR code"
+        },
+        "panel": {
+          "colour": "Colour",
+          "text": "Text",
+          "size": "Size",
+          "sample": "Scan to tip"
+        }
+      }
+    },
     "ecosystem": {
       "eyebrow": "Built for your business and your team",
       "title": "Transparency for your business. <accent>Recognition for your team.</accent>",

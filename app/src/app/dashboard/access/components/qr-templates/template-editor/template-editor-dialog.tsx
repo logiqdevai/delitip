@@ -9,13 +9,13 @@ import {
 } from "@/components/ui/confirmation-dialog";
 import { TemplateEditorCanvasArea } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-canvas-area";
 import { TemplateEditorToolbar } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-toolbar";
+import { TemplateGallery } from "@/app/dashboard/access/components/qr-templates/template-editor/template-gallery";
 import { TemplateElementList } from "@/app/dashboard/access/components/qr-templates/template-editor/template-element-list";
 import { TemplateInspectorPanel } from "@/app/dashboard/access/components/qr-templates/template-editor/template-inspector-panel";
 import {
   TemplateEditorProvider,
   useTemplateEditor,
 } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-provider";
-import type { QrTemplateId } from "@/features/qr-templates/interfaces/qr-templates.interfaces";
 import type { Store } from "@/features/stores/interfaces/stores.interfaces";
 
 interface TemplateEditorDialogProps {
@@ -24,7 +24,6 @@ interface TemplateEditorDialogProps {
   store: Store;
   qrLabel: string;
   tipUrl: string;
-  initialTemplateId: QrTemplateId;
 }
 
 export const TemplateEditorDialog: FC<TemplateEditorDialogProps> = ({
@@ -33,16 +32,16 @@ export const TemplateEditorDialog: FC<TemplateEditorDialogProps> = ({
   store,
   qrLabel,
   tipUrl,
-  initialTemplateId,
 }) => {
   const canvasRef = useRef<HTMLDivElement>(null);
 
   return (
+    // Remounted per opening so every session starts fresh in the gallery.
     <TemplateEditorProvider
+      key={open ? "open" : "closed"}
       store={store}
       qrLabel={qrLabel}
       tipUrl={tipUrl}
-      initialTemplateId={initialTemplateId}
       open={open}
     >
       <TemplateEditorDialogShell
@@ -66,7 +65,7 @@ const TemplateEditorDialogShell: FC<TemplateEditorDialogShellProps> = ({
   canvasRef,
 }) => {
   const t = useTranslations("dashboard.access.templateEditor");
-  const { isDirty } = useTemplateEditor();
+  const { isDirty, view } = useTemplateEditor();
   const discardConfirm = useConfirmationDialog();
 
   // Routes every way of closing this dialog (the toolbar's X, Escape, an
@@ -90,19 +89,25 @@ const TemplateEditorDialogShell: FC<TemplateEditorDialogShellProps> = ({
           showCloseButton={false}
           className="flex h-[85vh] max-h-[900px] w-[95vw] max-w-[1100px] flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-[1100px]"
         >
-          <TemplateEditorToolbar
-            canvasRef={canvasRef}
-            onRequestClose={() => requestOpenChange(false)}
-          />
-          <div className="flex min-h-0 flex-1">
-            <div className="w-44 shrink-0 overflow-y-auto border-r border-zinc-100">
-              <TemplateElementList />
-            </div>
-            <TemplateEditorCanvasArea canvasRef={canvasRef} />
-            <div className="w-72 shrink-0 overflow-y-auto border-l border-zinc-100">
-              <TemplateInspectorPanel />
-            </div>
-          </div>
+          {view === "gallery" ? (
+            <TemplateGallery onRequestClose={() => requestOpenChange(false)} />
+          ) : (
+            <>
+              <TemplateEditorToolbar
+                canvasRef={canvasRef}
+                onRequestClose={() => requestOpenChange(false)}
+              />
+              <div className="flex min-h-0 flex-1">
+                <div className="w-44 shrink-0 overflow-y-auto border-r border-zinc-100">
+                  <TemplateElementList />
+                </div>
+                <TemplateEditorCanvasArea canvasRef={canvasRef} />
+                <div className="w-72 shrink-0 overflow-y-auto border-l border-zinc-100">
+                  <TemplateInspectorPanel />
+                </div>
+              </div>
+            </>
+          )}
         </DialogContent>
       </Dialog>
 
