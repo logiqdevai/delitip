@@ -8,7 +8,6 @@ import { Routes } from "@/routes/routes";
 import { LandingQrMiniEditor } from "./landing-qr-mini-editor";
 
 const SHOWN_TEMPLATES = QR_TEMPLATES.slice(0, 4);
-const EDITOR_POINT_KEYS = ["drag", "colours", "print"] as const;
 
 export const LandingQrDesigns: FC = async () => {
   const t = await getTranslations("landing.qrDesigns");
@@ -28,20 +27,23 @@ export const LandingQrDesigns: FC = async () => {
             {t("subtitle")}
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-10 lg:items-stretch lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_28rem]">
-            <ul className="grid grid-cols-2 gap-4 lg:grid-rows-2">
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:items-start lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <div className="flex flex-col gap-8">
+              <LandingQrMiniEditor />
+            </div>
+            <ul className="grid grid-cols-2 content-start gap-3">
               {SHOWN_TEMPLATES.map((template) => {
                 const name = names(`templateNames.${template.id}`);
                 return (
                   <li
                     key={template.id}
-                    className="relative aspect-[349/367] overflow-hidden rounded-2xl bg-zinc-900 shadow-xs lg:aspect-auto"
+                    className="relative aspect-[349/367] overflow-hidden rounded-xl bg-zinc-900 shadow-xs"
                   >
                     <Image
                       src={template.thumbnailSrc}
                       alt={name}
                       fill
-                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      sizes="(min-width: 1024px) 10rem, 50vw"
                       className="object-cover"
                     />
                   </li>
@@ -49,31 +51,6 @@ export const LandingQrDesigns: FC = async () => {
               })}
             </ul>
 
-            <div className="flex flex-col gap-8">
-              <div>
-                <h3 className="text-2xl font-extrabold tracking-tight text-ink-charcoal sm:text-3xl">
-                  {t("editor.title")}
-                </h3>
-                <p className="mt-3 max-w-md text-sm text-zinc-500 lg:text-base">
-                  {t("editor.subtitle")}
-                </p>
-                <ul className="mt-6 space-y-3 text-sm text-zinc-600 lg:text-base">
-                  {EDITOR_POINT_KEYS.map((key) => (
-                    <li key={key} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="font-semibold text-brand-800"
-                      >
-                        ✦
-                      </span>
-                      <span>{t(`editor.points.${key}`)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <LandingQrMiniEditor />
-            </div>
           </div>
 
           <Link

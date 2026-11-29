@@ -64,14 +64,8 @@
       "subtitle": "Pick a ready-made stand design, then add your logo, colours and wording. Print it and place it on every table.",
       "cta": "Design your QR stand",
       "editor": {
-        "title": "Make it yours in a few clicks",
-        "subtitle": "Open any design in the editor and change it the way you would in a design tool. No designer needed.",
-        "points": {
-          "drag": "Drag, resize and rearrange the logo, QR code and text.",
-          "colours": "Change colours, fonts and wording to match your brand.",
-          "print": "Download a print-ready file and put it on your tables."
-        },
         "panel": {
+          "background": "Background",
           "colour": "Colour",
           "text": "Text",
           "size": "Size",
