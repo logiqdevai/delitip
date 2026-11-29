@@ -6,6 +6,8 @@ import { LandingHeader } from "./components/landing-header";
 import { LandingHero } from "./components/landing-hero";
 import { LandingAbout } from "./components/landing-about";
 import { LandingHowItWorks } from "./components/landing-how-it-works";
+import { LandingTipPreview } from "./components/landing-tip-preview";
+import { LandingQrDesigns } from "./components/landing-qr-designs";
 import { LandingEcosystem } from "./components/landing-ecosystem";
 import { LandingCalculator } from "./components/landing-calculator";
 import { LandingCta } from "./components/landing-cta";
@@ -58,6 +60,8 @@ const LandingPage: FC = () => {
         <LandingHero />
         <LandingAbout />
         <LandingHowItWorks />
+        <LandingTipPreview />
+        <LandingQrDesigns />
         <LandingEcosystem />
         <LandingCalculator />
         <LandingFaq />
