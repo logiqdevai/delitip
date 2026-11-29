@@ -66,13 +66,15 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
         "fixed z-50 text-ink-foreground transition-all duration-300",
         isScrolled
           ? "inset-x-3 top-2 rounded-[2rem] border border-white/10 bg-ink-charcoal/90 backdrop-blur-md sm:inset-x-4 sm:rounded-[2.5rem] lg:inset-x-0 lg:top-0 lg:rounded-none lg:border-x-0 lg:border-t-0"
-          : "inset-x-0 top-4 rounded-[2rem] border border-transparent sm:rounded-[2.5rem]"
+          : "inset-x-3 top-3 rounded-[2rem] border border-transparent sm:inset-x-4 sm:top-4 sm:rounded-[2.5rem]"
       )}
     >
       <header
         className={cn(
-          "relative mx-auto flex items-center justify-between gap-2 px-4 transition-all sm:px-6 duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-16",
-          isScrolled ? "h-16" : "h-[5.75rem]"
+          "relative mx-auto flex items-center justify-between gap-2 px-4 transition-all duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]",
+          isScrolled
+            ? "h-16 sm:px-6 lg:px-16"
+            : "h-[4.25rem] sm:h-[5.25rem] sm:px-5"
         )}
       >
         <Link href={Routes.home} className="flex items-center gap-2 font-bold">
@@ -96,16 +98,9 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <Link
             href={Routes.auth.sign_in}
-            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg border border-white/20 px-2.5 text-xs font-bold text-ink-foreground transition duration-200 ease-out hover:border-electric-lime/60 hover:text-electric-lime sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
-          >
-            {t("logIn")}
-          </Link>
-          <Link
-            href={Routes.auth.sign_up}
             className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-electric-lime px-2.5 text-xs font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03] sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
           >
-            <span className="sm:hidden">{t("createAccountShort")}</span>
-            <span className="hidden sm:inline">{t("createAccount")}</span>
+            {t("logIn")}
           </Link>
           <button
             type="button"
