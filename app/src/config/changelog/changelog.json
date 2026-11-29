@@ -787,5 +787,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "EXPLORATORY",
     "sessionNote": "Started with a pixel install, then grew into a server-side tracking design after pasting an outside brief and answering a few architecture questions."
+  },
+  {
+    "commit": "8c539ba",
+    "date": "2026-11-29",
+    "type": "CHORE",
+    "title": "Remove unused components, option lists and dependencies from the app",
+    "description": "Deleted 46 files nothing in the app uses anymore, including unused UI primitives, an old landing pricing section, a refunds table and leftover dropdown option lists, along with four packages only they needed. The app builds and type-checks the same as before.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "EXPLORATORY",
+    "sessionNote": "Short follow-up asks on top of the tracking work, including a mid-session branch switch."
   }
 ]
