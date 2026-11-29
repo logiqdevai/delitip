@@ -61,18 +61,24 @@ interface DashboardPageHeaderProps {
   title: ReactNode;
   description: string;
   actions?: ReactNode;
+  /** Rendered inline, to the left of the title (e.g. an icon-only back button). */
+  leading?: ReactNode;
 }
 
 export const DashboardPageHeader: FC<DashboardPageHeaderProps> = ({
   title,
   description,
   actions,
+  leading,
 }) => {
   return (
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-      <div>
-        <h1 className="text-xl font-bold text-ink-charcoal">{title}</h1>
-        <p className="mt-0.5 text-xs text-zinc-500">{description}</p>
+      <div className="flex min-w-0 items-center gap-3">
+        {leading}
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-ink-charcoal">{title}</h1>
+          <p className="mt-0.5 text-xs text-zinc-500">{description}</p>
+        </div>
       </div>
       {actions ? (
         <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">

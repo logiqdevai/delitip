@@ -96,16 +96,18 @@ const QrEditorLayout: FC = () => {
 
   return (
     <div className="space-y-6">
-      <Link
-        href={Routes.dashboard.access}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 transition hover:text-ink-charcoal"
-      >
-        <ArrowLeft className="size-3.5" strokeWidth={2} />
-        {t("allQrCodes")}
-      </Link>
-
-      <div className="sticky -top-4 z-20 -mx-4 bg-zinc-50 px-4 pt-7 pb-3 sm:-top-6 sm:-mx-6 sm:px-6 sm:pt-9 lg:-top-8 lg:-mx-8 lg:px-8 lg:pt-11">
+      <div className="sticky -top-4 z-20 -mx-4 bg-zinc-50 px-4 pt-4 pb-3 sm:-top-6 sm:-mx-6 sm:px-6 sm:pt-6 lg:-top-8 lg:-mx-8 lg:px-8 lg:pt-8">
         <DashboardPageHeader
+          leading={
+            <Link
+              href={Routes.dashboard.access}
+              aria-label={t("allQrCodes")}
+              title={t("allQrCodes")}
+              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-500 transition hover:text-ink-charcoal focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <ArrowLeft className="size-4" strokeWidth={2} />
+            </Link>
+          }
           title={
             qr ? (
               <span className="inline-flex items-center gap-2">
