@@ -798,5 +798,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "EXPLORATORY",
     "sessionNote": "Short follow-up asks on top of the tracking work, including a mid-session branch switch."
+  },
+  {
+    "commit": "11db22d",
+    "date": "2026-11-29",
+    "type": "IMPROVEMENT",
+    "title": "Show Dashboard in the landing header when signed in and simplify the landing tip preview",
+    "description": "Signed-in visitors now see a Dashboard button in the landing header instead of Log in. The landing tip preview no longer has the step tabs and shows the delitip logo and banner.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "RUSHED",
+    "sessionNote": "Short, urgent messages asking for the branches to be synced and pushed."
   }
 ]
