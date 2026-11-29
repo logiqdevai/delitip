@@ -104,7 +104,8 @@ export const LandingHeader: FC<LandingHeaderProps> = ({ alwaysScrolled = false }
             href={Routes.auth.sign_up}
             className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-electric-lime px-2.5 text-xs font-bold text-ink-charcoal transition duration-200 ease-out hover:scale-[1.03] sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm"
           >
-            {t("createAccount")}
+            <span className="sm:hidden">{t("createAccountShort")}</span>
+            <span className="hidden sm:inline">{t("createAccount")}</span>
           </Link>
           <button
             type="button"
