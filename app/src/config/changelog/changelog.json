@@ -815,7 +815,7 @@
     "date": "2026-11-29",
     "type": "IMPROVEMENT",
     "title": "Switch to the Delitip portfolio Meta pixel and update the landing QR editor and tip page demo",
-    "description": "The site now sends events to the pixel owned by the Delitip business portfolio. The landing page has a mini QR editor and a demo store tip page with new demo images, and the tip flow is tidied up.",
+    "description": "The site now sends events to the pixel owned by the Delitip business portfolio. The landing page has a compact mini QR editor that edits the real stand design (text, size, colour and background) beside a smaller template grid, and a demo store tip page with new demo images, and the tip flow is tidied up.",
     "author": "Petros Rodinos",
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "RUSHED",
