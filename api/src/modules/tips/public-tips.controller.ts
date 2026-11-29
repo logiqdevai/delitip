@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Req } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { Request } from 'express';
 import { TipsService } from './services/tips.service';
 import { CreatePublicTipDto } from './dto/create-public-tip.dto';
 
@@ -10,8 +11,12 @@ export class PublicTipsController {
 
     @Post()
     @ApiOperation({ summary: 'Start a tip checkout after scanning a QR code — no account required. Returns a Viva checkout URL to redirect to.' })
-    create(@Body() dto: CreatePublicTipDto) {
-        return this.tipsService.createPublicTip(dto);
+    create(@Body() dto: CreatePublicTipDto, @Req() req?: Request) {
+        // The payer's real address/user agent: `trust proxy` is set in main.ts.
+        return this.tipsService.createPublicTip(dto, {
+            ip: req?.ip,
+            userAgent: req?.headers['user-agent'],
+        });
     }
 
     @Get(':id/status')

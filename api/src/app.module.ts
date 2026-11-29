@@ -32,6 +32,7 @@ import { SettlementsModule } from './modules/settlements/settlements.module';
 import { ContactModule } from './modules/contact/contact.module';
 import { AppConfigModule } from './modules/app-config/app-config.module';
 import { PayoutRequestsModule } from './modules/payout-requests/payout-requests.module';
+import { TrackingModule } from './modules/tracking/tracking.module';
 
 @Module({
   imports: [
@@ -67,6 +68,7 @@ import { PayoutRequestsModule } from './modules/payout-requests/payout-requests.
     ContactModule,
     AppConfigModule,
     PayoutRequestsModule,
+    TrackingModule,
   ],
   controllers: [AppController],
   providers: [AppService],

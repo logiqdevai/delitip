@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsArray, IsEmail, IsEnum, IsInt, IsOptional, IsPositive, IsString, IsUUID } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsArray, IsEmail, IsEnum, IsInt, IsOptional, IsPositive, IsString, IsUUID, ValidateNested } from 'class-validator';
 import { Currency } from 'generated/prisma';
+import { TrackingContextDto } from '@/integrations/analytics/dto/tracking-context.dto';
 
 export class CreatePublicTipDto {
     @ApiProperty({ description: 'The QR code that was scanned' })
@@ -42,4 +44,10 @@ export class CreatePublicTipDto {
     @IsOptional()
     @IsUUID()
     client_request_id?: string;
+
+    @ApiProperty({ required: false, type: TrackingContextDto, description: 'Browser ids for server-side conversion tracking (Meta CAPI, GA4, PostHog). Optional — checkout works without it.' })
+    @IsOptional()
+    @ValidateNested()
+    @Type(() => TrackingContextDto)
+    tracking?: TrackingContextDto;
 }

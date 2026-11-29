@@ -11,6 +11,12 @@ import {
   TipStatus,
 } from 'generated/prisma';
 import { PrismaService } from '@/core/databases/prisma/prisma.service';
+import { AnalyticsDispatcherService } from '@/integrations/analytics/services/analytics-dispatcher.service';
+import { AnalyticsEventNames } from '@/integrations/analytics/constants/analytics-events.constants';
+import {
+  parseTrackingContext,
+  trackingContextToUserData,
+} from '@/integrations/analytics/utils/tracking-context.utils';
 import { TipsService } from '@/modules/tips/services/tips.service';
 import { VivaTransactionsService } from '@/integrations/viva/services/viva-transactions.service';
 import { VivaTransaction } from '@/integrations/viva/interfaces/viva-transactions.interface';
@@ -48,6 +54,7 @@ export class PaymentWebhooksService {
     private readonly tipsService: TipsService,
     private readonly payoutAccountsService: PayoutAccountsService,
     private readonly configService: ConfigService,
+    private readonly analytics: AnalyticsDispatcherService,
   ) {}
 
   async process(payload: VivaWebhookPayloadDto): Promise<void> {
@@ -337,6 +344,28 @@ export class PaymentWebhooksService {
     });
 
     this.tipsService.triggerPerformanceChangeAlert(tip.store_id).catch(() => {});
+
+    // Authoritative conversion: the payment is verified and applied exactly
+    // once here (the COMPLETED check above makes a webhook/sweep race a no-op).
+    // The event_id is deterministic so the browser pixel's Purchase for the
+    // same tip (see app analytics.ts) deduplicates against this one in Meta.
+    // The browser/request context saved when checkout started gives Meta the
+    // IP, user agent, fbp/fbc it needs to match this to the ad click, and ties
+    // GA4/PostHog back to the visitor's session.
+    const trackingContext = parseTrackingContext(tip.tracking_context);
+    this.analytics.track({
+      name: AnalyticsEventNames.tipCompleted,
+      eventId: `${AnalyticsEventNames.tipCompleted}_${tip.id}`,
+      sourceUrl: trackingContext.source_url,
+      user: {
+        ...trackingContextToUserData(trackingContext),
+        email: tip.customer_email ?? undefined,
+        userId: tip.customer_user_id ?? undefined,
+      },
+      value: tip.amount / 100,
+      currency: tip.currency,
+      properties: { store_id: tip.store_id, tip_id: tip.id, transaction_id: tip.id },
+    });
   }
 
   private async handleTransactionFailed(eventData?: Record<string, unknown>): Promise<void> {

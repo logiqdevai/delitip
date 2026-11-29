@@ -21,6 +21,7 @@ import {
 } from "@/features/tips/interfaces/tips.interfaces";
 import { toast } from "@/components/ui/toast";
 import { getErrorMessage } from "@/lib/api-error";
+import { getTrackingContext } from "@/lib/analytics/analytics";
 
 export const tipsQueryKeys = {
   root: ["tips"] as const,
@@ -131,7 +132,8 @@ export const useCreatePublicTip = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: CreatePublicTipPayload) => createPublicTip(payload),
+    mutationFn: (payload: CreatePublicTipPayload) =>
+      createPublicTip({ tracking: getTrackingContext(), ...payload }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: tipsQueryKeys.root });
     },

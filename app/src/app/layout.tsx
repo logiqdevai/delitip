@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Meta Business domain verification.
+  other: {
+    "facebook-domain-verification": "ges8u5qctmax8en7j0uzr8v1m25ol3",
+  },
 };
 
 export const viewport: Viewport = {

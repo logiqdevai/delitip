@@ -337,6 +337,7 @@ exports.Prisma.TipScalarFieldEnum = {
   customer_user_id: 'customer_user_id',
   customer_email: 'customer_email',
   customer_name: 'customer_name',
+  tracking_context: 'tracking_context',
   amount: 'amount',
   currency: 'currency',
   status: 'status',

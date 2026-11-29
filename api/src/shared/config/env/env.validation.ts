@@ -46,6 +46,14 @@ const EnvSchema = z.object({
     VIVA_SOURCE_CODE: z.string().optional(),
     VIVA_WALLET_ID: z.coerce.number().optional(),
     VIVA_WEBHOOK_IP_ALLOWLIST: z.string().optional(),
+    META_PIXEL_ID: z.string().optional(),
+    META_CAPI_ACCESS_TOKEN: z.string().optional(),
+    META_TEST_EVENT_CODE: z.string().optional(),
+    META_GRAPH_API_VERSION: z.string().optional(),
+    GA4_MEASUREMENT_ID: z.string().optional(),
+    GA4_API_SECRET: z.string().optional(),
+    POSTHOG_API_KEY: z.string().optional(),
+    POSTHOG_HOST: z.string().url().optional(),
 });
 
 export function validateEnv(config: Record<string, unknown>) {

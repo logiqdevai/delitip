@@ -1,3 +1,4 @@
+import type { TrackingContext } from "@/lib/analytics/analytics";
 import type { Currency } from "@/features/stores/interfaces/stores.interfaces";
 import type { DistributionPayoutMode } from "@/features/distribution/interfaces/distribution.interfaces";
 import type { SettlementStatus } from "@/features/settlements/interfaces/settlements.interfaces";
@@ -219,6 +220,9 @@ export interface CreatePublicTipPayload {
   // Generated once per checkout attempt so a network retry of "Pay" never
   // opens a second Viva order for the same intended tip.
   client_request_id?: string;
+  // Browser ids for server-side conversion tracking; filled in by
+  // useCreatePublicTip, callers don't set it.
+  tracking?: TrackingContext;
 }
 
 // POST /public/tips no longer completes the tip synchronously — it opens a

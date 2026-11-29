@@ -43,7 +43,11 @@ export const ContactForm: FC = () => {
   const onSubmit = handleSubmit((values) => {
     submitContact.mutate(values, {
       onSuccess: () => {
-        trackEvent(AnalyticsEvents.contactFormSubmitted, { topic: values.topic });
+        trackEvent(
+          AnalyticsEvents.contactFormSubmitted,
+          { topic: values.topic },
+          { email: values.email },
+        );
         setSubmitted(values);
       },
     });
