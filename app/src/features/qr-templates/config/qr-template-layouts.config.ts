@@ -1,4 +1,7 @@
-import { tr } from "@/lib/i18n-runtime";
+import {
+  templateCopy,
+  type TemplateLocale,
+} from "@/features/qr-templates/config/qr-template-copy";
 import {
   QrTemplateIds,
   type QrTemplateId,
@@ -474,9 +477,13 @@ function estimateTextWidth(
 }
 
 
-function resolveSource(source: TextSource, store: Store): string {
+function resolveSource(
+  source: TextSource,
+  store: Store,
+  locale?: TemplateLocale,
+): string {
   if ("copy" in source) {
-    return tr(`dashboard.access.templateEditor.samples.${source.copy}`);
+    return templateCopy(`samples.${source.copy}`, locale);
   }
   switch (source.role) {
     case "storeName":
@@ -486,9 +493,13 @@ function resolveSource(source: TextSource, store: Store): string {
   }
 }
 
-function buildText(spec: { kind: "text" } & TextSpec, store: Store): TemplateTextElement {
+function buildText(
+  spec: { kind: "text" } & TextSpec,
+  store: Store,
+  locale?: TemplateLocale,
+): TemplateTextElement {
   const { source, fitOneLine, kind, ...rest } = spec;
-  const content = resolveSource(source, store);
+  const content = resolveSource(source, store, locale);
   const element: TemplateTextElement = {
     ...rest,
     kind,
@@ -518,11 +529,11 @@ function buildText(spec: { kind: "text" } & TextSpec, store: Store): TemplateTex
 }
 
 
-function defaultIconRowLabels(): string[] {
+function defaultIconRowLabels(locale?: TemplateLocale): string[] {
   return [
-    tr("dashboard.access.templateEditor.content.scan"),
-    tr("dashboard.access.templateEditor.content.tip"),
-    tr("dashboard.access.templateEditor.content.review"),
+    templateCopy("content.scan", locale),
+    templateCopy("content.tip", locale),
+    templateCopy("content.review", locale),
   ];
 }
 
@@ -536,20 +547,22 @@ export function buildDefaultCanvas(templateId: QrTemplateId): TemplateCanvasConf
   return { backgroundColor: TEMPLATES[templateId].backgroundColor };
 }
 
+/** `locale` picks the language of the printed copy; omitted, it follows the app language. */
 export function buildDefaultElements(
   templateId: QrTemplateId,
   store: Store,
+  locale?: TemplateLocale,
 ): TemplateElement[] {
   return TEMPLATES[templateId].layout.flatMap((spec): TemplateElement[] => {
     switch (spec.kind) {
       case "text":
-        return [buildText(spec, store)];
+        return [buildText(spec, store, locale)];
       case "iconRow":
         return [
           {
             ...spec,
             variant: "scan-tip-review",
-            labels: defaultIconRowLabels(),
+            labels: defaultIconRowLabels(locale),
           },
         ];
       default:

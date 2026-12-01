@@ -9,6 +9,7 @@ import {
   TEMPLATE_CANVAS_WIDTH,
   TemplateCanvas,
 } from "@/app/dashboard/access/components/qr-templates/template-canvas";
+import { TemplateLanguageSelect } from "@/app/dashboard/access/components/qr-templates/template-editor/template-language-select";
 import { useTemplateEditor } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-provider";
 import {
   buildDefaultCanvas,
@@ -24,10 +25,11 @@ const PREVIEW_SCALE = PREVIEW_HEIGHT / TEMPLATE_CANVAS_HEIGHT;
 
 /** The store's own card, exactly as it would print, scaled into the tile. */
 function LivePreview({ template }: { template: QrTemplateMeta }) {
-  const { store, qrLabel, qrObjectUrl, logoObjectUrl } = useTemplateEditor();
+  const { store, qrLabel, qrObjectUrl, logoObjectUrl, contentLocale } =
+    useTemplateEditor();
   const elements = useMemo(
-    () => buildDefaultElements(template.id, store),
-    [template.id, store],
+    () => buildDefaultElements(template.id, store, contentLocale),
+    [template.id, store, contentLocale],
   );
   if (!qrObjectUrl) return null;
 
@@ -141,6 +143,7 @@ export const TemplateGallery: FC<{ onRequestClose: () => void }> = ({
           <p className="mt-0.5 text-sm text-zinc-500">{t("gallery.subtitle")}</p>
         </div>
         <div className="flex items-center gap-3">
+          <TemplateLanguageSelect />
           <span className="hidden rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 sm:inline">
             {t("gallery.printReady")}
           </span>

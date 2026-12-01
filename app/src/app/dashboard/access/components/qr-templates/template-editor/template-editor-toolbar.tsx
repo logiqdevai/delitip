@@ -9,6 +9,7 @@ import {
   useConfirmationDialog,
 } from "@/components/ui/confirmation-dialog";
 import { toast } from "@/components/ui/toast";
+import { TemplateLanguageSelect } from "@/app/dashboard/access/components/qr-templates/template-editor/template-language-select";
 import { useTemplateEditor } from "@/app/dashboard/access/components/qr-templates/template-editor/template-editor-provider";
 import { downloadTemplatePdf } from "@/features/qr-templates/utils/qr-template-export.utils";
 import { getErrorMessage } from "@/lib/api-error";
@@ -83,6 +84,7 @@ export const TemplateEditorToolbar: FC<TemplateEditorToolbarProps> = ({
       </div>
 
       <div className="flex items-center gap-2">
+        <TemplateLanguageSelect />
         <Button
           type="button"
           variant="ghost"
