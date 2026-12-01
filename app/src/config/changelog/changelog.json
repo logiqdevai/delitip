@@ -820,5 +820,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "RUSHED",
     "sessionNote": "Tired, short messages asking to finish the Meta setup and push the branches."
+  },
+  {
+    "commit": "0f9bf41",
+    "date": "2026-12-01",
+    "type": "FEATURE",
+    "title": "Add the /start ad landing page with UTM carry-through and SignupClick",
+    "description": "A new noindex /start page in Greek and English for Meta ad traffic, with a real tip page preview, how it works, benefits, QR stands, FAQ and a single sign-up button. The button keeps every utm_* parameter through to sign-up, fires a SignupClick pixel event, and registration saves the UTMs on the new account.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "FOCUSED",
+    "sessionNote": "One detailed brief up front, a few short mid-session changes (drop the consent gate, skip screenshots, then commit and push)."
   }
 ]
