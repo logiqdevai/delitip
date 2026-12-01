@@ -1,6 +1,6 @@
 // src/modules/auth/dto/register-email.dto.ts
 
-import { IsEmail, IsObject, IsOptional, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsObject, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class RegisterEmailDto {
@@ -20,6 +20,23 @@ export class RegisterEmailDto {
     @IsString()
     @MinLength(6)
     password: string;
+
+    @ApiProperty({ required: false, example: 'Maria' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(100)
+    first_name?: string;
+
+    @ApiProperty({ required: false, example: 'Papadopoulou' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(100)
+    last_name?: string;
+
+    @ApiProperty({ example: '+306912345678' })
+    @IsString()
+    @Matches(/^\+?[0-9\s\-()]{6,20}$/, { message: 'phone must be a valid phone number' })
+    phone: string;
 
     @ApiProperty({
         required: false,

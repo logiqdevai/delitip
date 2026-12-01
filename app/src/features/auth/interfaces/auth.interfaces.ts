@@ -30,6 +30,9 @@ export interface LoginEmailPayload {
 export interface RegisterEmailPayload {
   email: string;
   password: string;
+  first_name?: string;
+  last_name?: string;
+  phone: string;
   // utm_* params of the landing URL, saved on the new account.
   attribution?: Record<string, string>;
 }

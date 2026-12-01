@@ -66,6 +66,19 @@ export class EmailAuthService {
                 throw new ConflictException('User with this email already exists');
             }
 
+            const phone = dto.phone?.trim() || undefined;
+            if (phone) {
+                const phoneOwner = await this.prisma.user.findUnique({ where: { phone } });
+                if (phoneOwner && phoneOwner.id !== existingUser?.id) {
+                    throw new ConflictException('This phone number is already in use');
+                }
+            }
+            const profileData = {
+                ...(dto.first_name?.trim() ? { first_name: dto.first_name.trim() } : {}),
+                ...(dto.last_name?.trim() ? { last_name: dto.last_name.trim() } : {}),
+                ...(phone ? { phone } : {}),
+            };
+
             const hashedPassword = await bcrypt.hash(dto.password, 10);
             const signupAttribution = sanitizeUtmParams(dto.attribution);
             const attributionData = signupAttribution ? { signup_attribution: signupAttribution } : {};
@@ -73,7 +86,7 @@ export class EmailAuthService {
             const user = existingUser
                 ? await this.prisma.user.update({
                     where: { id: existingUser.id },
-                    data: { password: hashedPassword, registered_at: new Date(), ...attributionData },
+                    data: { password: hashedPassword, registered_at: new Date(), ...profileData, ...attributionData },
                 })
                 : await this.prisma.user.create({
                     data: {
@@ -81,6 +94,7 @@ export class EmailAuthService {
                         password: hashedPassword,
                         role: AuthRoles.USER,
                         registered_at: new Date(),
+                        ...profileData,
                         ...attributionData,
                     },
                 });

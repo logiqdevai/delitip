@@ -50,6 +50,8 @@
     "fullNamePlaceholder": "Giorgos Papadakis",
     "emailLabel": "Email",
     "emailPlaceholder": "john@artisancafe.com",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+30 691 234 5678",
     "passwordLabel": "Create Password",
     "passwordPlaceholder": "At least 8 characters",
     "consent": "By registering, you agree to delitip’s <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",

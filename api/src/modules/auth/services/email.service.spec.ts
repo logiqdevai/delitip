@@ -6,6 +6,8 @@ import { EmailAuthService } from './email.service';
 
 jest.mock('bcrypt');
 
+const PHONE = '+306912345678';
+
 describe('EmailAuthService', () => {
     let service: EmailAuthService;
     let prisma: any;
@@ -27,9 +29,9 @@ describe('EmailAuthService', () => {
         it('rewraps the duplicate-email conflict as a BadRequestException, not a ConflictException, when the existing user already has a password', async () => {
             prisma.user.findUnique.mockResolvedValue({ id: 'existing', password: 'already-hashed' });
 
-            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1' }))
+            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE }))
                 .rejects.toThrow(BadRequestException);
-            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1' }))
+            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE }))
                 .rejects.toThrow('User with this email already exists');
             expect(prisma.user.create).not.toHaveBeenCalled();
             expect(prisma.user.update).not.toHaveBeenCalled();
@@ -42,7 +44,7 @@ describe('EmailAuthService', () => {
             jwtService.signToken.mockResolvedValue('signed-token');
             jwtService.getExpirationTime.mockReturnValue(3600);
 
-            const result = await service.registerWithEmail({ email: 'a@b.com', password: 'secret1' });
+            const result = await service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE });
 
             expect(bcrypt.hash).toHaveBeenCalledWith('secret1', 10);
             expect(prisma.user.create).toHaveBeenCalledWith({
@@ -51,6 +53,7 @@ describe('EmailAuthService', () => {
                     password: 'hashed-password',
                     role: AuthRoles.USER,
                     registered_at: expect.any(Date),
+                    phone: PHONE,
                 },
             });
             expect(jwtService.signToken).toHaveBeenCalledWith({ id: 'u1', role: AuthRoles.USER });
@@ -72,6 +75,7 @@ describe('EmailAuthService', () => {
             await service.registerWithEmail({
                 email: 'a@b.com',
                 password: 'secret1',
+                phone: PHONE,
                 attribution: { utm_source: 'facebook', utm_campaign: 'x'.repeat(300), role: 'ADMIN', utm_bad: 5 },
             });
 
@@ -82,6 +86,40 @@ describe('EmailAuthService', () => {
             });
         });
 
+        it('stores the first name, last name and phone with the new account', async () => {
+            prisma.user.findUnique.mockResolvedValue(null);
+            (bcrypt.hash as jest.Mock).mockResolvedValue('hashed-password');
+            prisma.user.create.mockResolvedValue({ id: 'u1', email: 'a@b.com', password: 'hashed-password', role: AuthRoles.USER });
+            jwtService.signToken.mockResolvedValue('signed-token');
+            jwtService.getExpirationTime.mockReturnValue(3600);
+
+            await service.registerWithEmail({
+                email: 'a@b.com',
+                password: 'secret1',
+                first_name: '  Maria ',
+                last_name: 'Papadopoulou',
+                phone: ` ${PHONE} `,
+            });
+
+            expect(prisma.user.create).toHaveBeenCalledWith({
+                data: expect.objectContaining({
+                    first_name: 'Maria',
+                    last_name: 'Papadopoulou',
+                    phone: PHONE,
+                }),
+            });
+        });
+
+        it('rejects a phone number that another account already uses', async () => {
+            prisma.user.findUnique
+                .mockResolvedValueOnce(null) // lookup by email
+                .mockResolvedValueOnce({ id: 'other-user', phone: PHONE }); // lookup by phone
+
+            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE }))
+                .rejects.toThrow('This phone number is already in use');
+            expect(prisma.user.create).not.toHaveBeenCalled();
+        });
+
         it('claims a passwordless shell user (e.g. an Employee added by a Store owner) instead of rejecting it as a duplicate', async () => {
             prisma.user.findUnique.mockResolvedValue({ id: 'shell1', email: 'a@b.com', password: null, role: AuthRoles.USER });
             (bcrypt.hash as jest.Mock).mockResolvedValue('hashed-password');
@@ -89,12 +127,12 @@ describe('EmailAuthService', () => {
             jwtService.signToken.mockResolvedValue('signed-token');
             jwtService.getExpirationTime.mockReturnValue(3600);
 
-            const result = await service.registerWithEmail({ email: 'a@b.com', password: 'secret1' });
+            const result = await service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE });
 
             expect(prisma.user.create).not.toHaveBeenCalled();
             expect(prisma.user.update).toHaveBeenCalledWith({
                 where: { id: 'shell1' },
-                data: { password: 'hashed-password', registered_at: expect.any(Date) },
+                data: { password: 'hashed-password', registered_at: expect.any(Date), phone: PHONE },
             });
             expect(jwtService.signToken).toHaveBeenCalledWith({ id: 'shell1', role: AuthRoles.USER });
             expect(result.access_token).toBe('signed-token');
@@ -108,12 +146,12 @@ describe('EmailAuthService', () => {
             jwtService.signToken.mockResolvedValue('signed-token');
             jwtService.getExpirationTime.mockReturnValue(3600);
 
-            await service.registerWithEmail({ email: 'a@b.com', password: 'secret1' });
+            await service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE });
 
             expect(prisma.user.create).not.toHaveBeenCalled();
             expect(prisma.user.update).toHaveBeenCalledWith({
                 where: { id: 'shell2' },
-                data: { password: 'hashed-password', registered_at: expect.any(Date) },
+                data: { password: 'hashed-password', registered_at: expect.any(Date), phone: PHONE },
             });
         });
 
@@ -122,7 +160,7 @@ describe('EmailAuthService', () => {
             (bcrypt.hash as jest.Mock).mockResolvedValue('hashed-password');
             prisma.user.create.mockRejectedValue(new Error('db exploded'));
 
-            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1' }))
+            await expect(service.registerWithEmail({ email: 'a@b.com', password: 'secret1', phone: PHONE }))
                 .rejects.toThrow(BadRequestException);
         });
     });

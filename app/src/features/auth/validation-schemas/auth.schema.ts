@@ -4,6 +4,11 @@ import { vmsg } from "@/lib/validation-message";
 export const businessSignUpSchema = z.object({
   fullName: z.string().trim().min(1, vmsg("fullNameRequired")),
   email: z.string().trim().email(vmsg("workEmailInvalid")),
+  phone: z
+    .string()
+    .trim()
+    .min(1, vmsg("phoneRequired"))
+    .regex(/^\+?[0-9\s\-()]{6,20}$/, vmsg("phoneInvalid")),
   password: z.string().min(8, vmsg("passwordMinLength", { min: 8 })),
 });
 

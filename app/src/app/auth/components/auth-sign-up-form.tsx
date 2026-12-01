@@ -31,6 +31,7 @@ export const AuthSignUpForm: FC = () => {
     defaultValues: {
       fullName: "",
       email: "",
+      phone: "",
       password: "",
     },
   });
@@ -98,6 +99,27 @@ export const AuthSignUpForm: FC = () => {
               <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
             ) : null}
           </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="sign-up-phone"
+            className="mb-1.5 block text-xs font-semibold text-zinc-700"
+          >
+            {t("phoneLabel")}
+          </label>
+          <Input
+            id="sign-up-phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder={t("phonePlaceholder")}
+            aria-invalid={!!errors.phone}
+            {...register("phone")}
+          />
+          {errors.phone ? (
+            <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+          ) : null}
         </div>
 
         <div>

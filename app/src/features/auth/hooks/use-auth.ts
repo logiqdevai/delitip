@@ -17,7 +17,6 @@ import type {
   ResetPasswordPayload,
 } from "@/features/auth/interfaces/auth.interfaces";
 import type { BusinessSignUpFormData } from "@/features/auth/validation-schemas/auth.schema";
-import { updateMe } from "@/features/users/services/users.services";
 import { useAuthStore } from "@/stores/auth.store";
 import { Routes } from "@/routes/routes";
 import { toast } from "@/components/ui/toast";
@@ -124,7 +123,7 @@ export const useRegisterWithEmail = () => {
   const setSession = useAuthStore((state) => state.setSession);
 
   return useMutation({
-    mutationFn: (payload: { email: string; password: string }) =>
+    mutationFn: (payload: { email: string; password: string; phone: string }) =>
       registerWithEmail(payload),
     onSuccess: (data: AuthResponse) => {
       setSession({ accessToken: data.access_token, user: data.user });
@@ -139,20 +138,19 @@ export const useRegisterBusiness = () => {
 
   return useMutation({
     mutationFn: async (payload: BusinessSignUpFormData) => {
+      // The form has one "full name" field; the API stores the two parts
+      // separately, so split it here and send both with the registration.
+      const { first_name, last_name } = splitFullName(payload.fullName);
       const auth = await registerWithEmail({
         email: payload.email,
         password: payload.password,
+        first_name: first_name || undefined,
+        last_name,
+        phone: payload.phone,
         attribution: readUtmParams(),
       });
 
       setSession({ accessToken: auth.access_token, user: auth.user });
-
-      const { first_name, last_name } = splitFullName(payload.fullName);
-      if (first_name) {
-        try {
-          await updateMe({ first_name, last_name });
-        } catch {}
-      }
 
       return auth;
     },

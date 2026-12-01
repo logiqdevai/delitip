@@ -50,6 +50,8 @@
     "fullNamePlaceholder": "Γιώργος Παπαδάκης",
     "emailLabel": "Email",
     "emailPlaceholder": "john@artisancafe.com",
+    "phoneLabel": "Αριθμός τηλεφώνου",
+    "phonePlaceholder": "+30 691 234 5678",
     "passwordLabel": "Δημιουργία κωδικού",
     "passwordPlaceholder": "Τουλάχιστον 8 χαρακτήρες",
     "consent": "Με την εγγραφή σας, αποδέχεστε τους <terms>Όρους χρήσης</terms> και την <privacy>Πολιτική απορρήτου</privacy> του delitip.",

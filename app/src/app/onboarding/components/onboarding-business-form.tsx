@@ -213,7 +213,9 @@ export const OnboardingBusinessForm: FC<OnboardingBusinessFormProps> = ({
           ) : null}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {/* Hidden on purpose, not removed: still registered in the form and
+            filled by the address autocomplete. Drop `hidden` to show them. */}
+        <div className="hidden grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="onboarding-city">{t("cityLabel")}</Label>
             <Input
