@@ -831,5 +831,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "FOCUSED",
     "sessionNote": "One detailed brief up front, a few short mid-session changes (drop the consent gate, skip screenshots, then commit and push)."
+  },
+  {
+    "commit": "1894ec6",
+    "date": "2026-12-01",
+    "type": "FEATURE",
+    "title": "Require a phone number at sign-up and send the name and phone with the registration",
+    "description": "The sign-up form now asks for a required phone number. The full name is split into first and last name and saved with the account in the registration request, and the API rejects a phone already used by another account. The onboarding page hides the city, country and postal code fields and gets a sign-in link.",
+    "author": "Petros Rodinos",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "RUSHED",
+    "sessionNote": "Short, urgent messages with several small requests added mid-task."
   }
 ]
