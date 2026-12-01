@@ -60,26 +60,27 @@ export const AuthSignUpForm: FC = () => {
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
+        <div>
+          <label
+            htmlFor="sign-up-name"
+            className="mb-1.5 block text-xs font-semibold text-zinc-700"
+          >
+            {t("fullNameLabel")}
+          </label>
+          <Input
+            id="sign-up-name"
+            type="text"
+            autoComplete="name"
+            placeholder={t("fullNamePlaceholder")}
+            aria-invalid={!!errors.fullName}
+            {...register("fullName")}
+          />
+          {errors.fullName ? (
+            <p className="mt-1 text-xs text-red-600">{errors.fullName.message}</p>
+          ) : null}
+        </div>
+
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="sign-up-name"
-              className="mb-1.5 block text-xs font-semibold text-zinc-700"
-            >
-              {t("fullNameLabel")}
-            </label>
-            <Input
-              id="sign-up-name"
-              type="text"
-              autoComplete="name"
-              placeholder={t("fullNamePlaceholder")}
-              aria-invalid={!!errors.fullName}
-              {...register("fullName")}
-            />
-            {errors.fullName ? (
-              <p className="mt-1 text-xs text-red-600">{errors.fullName.message}</p>
-            ) : null}
-          </div>
           <div>
             <label
               htmlFor="sign-up-email"
@@ -99,27 +100,26 @@ export const AuthSignUpForm: FC = () => {
               <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
             ) : null}
           </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="sign-up-phone"
-            className="mb-1.5 block text-xs font-semibold text-zinc-700"
-          >
-            {t("phoneLabel")}
-          </label>
-          <Input
-            id="sign-up-phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder={t("phonePlaceholder")}
-            aria-invalid={!!errors.phone}
-            {...register("phone")}
-          />
-          {errors.phone ? (
-            <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
-          ) : null}
+          <div>
+            <label
+              htmlFor="sign-up-phone"
+              className="mb-1.5 block text-xs font-semibold text-zinc-700"
+            >
+              {t("phoneLabel")}
+            </label>
+            <Input
+              id="sign-up-phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder={t("phonePlaceholder")}
+              aria-invalid={!!errors.phone}
+              {...register("phone")}
+            />
+            {errors.phone ? (
+              <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+            ) : null}
+          </div>
         </div>
 
         <div>

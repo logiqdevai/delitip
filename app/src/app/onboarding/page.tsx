@@ -65,7 +65,7 @@ const OnboardingPage: FC = () => {
   };
 
   const goDashboard = () => {
-    router.push(Routes.dashboard.root);
+    router.push(Routes.dashboard.gettingStarted);
   };
 
   return (
