@@ -5612,6 +5612,7 @@ export namespace Prisma {
     password: number
     role: number
     registered_at: number
+    signup_attribution: number
     is_email_verified: number
     is_phone_verified: number
     is_archived: number
@@ -5662,6 +5663,7 @@ export namespace Prisma {
     password?: true
     role?: true
     registered_at?: true
+    signup_attribution?: true
     is_email_verified?: true
     is_phone_verified?: true
     is_archived?: true
@@ -5751,6 +5753,7 @@ export namespace Prisma {
     password: string | null
     role: $Enums.AuthRole
     registered_at: Date | null
+    signup_attribution: JsonValue | null
     is_email_verified: boolean
     is_phone_verified: boolean
     is_archived: boolean
@@ -5784,6 +5787,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     registered_at?: boolean
+    signup_attribution?: boolean
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -5815,6 +5819,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     registered_at?: boolean
+    signup_attribution?: boolean
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -5831,6 +5836,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     registered_at?: boolean
+    signup_attribution?: boolean
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -5847,6 +5853,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     registered_at?: boolean
+    signup_attribution?: boolean
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -5854,7 +5861,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "phone" | "first_name" | "last_name" | "password" | "role" | "registered_at" | "is_email_verified" | "is_phone_verified" | "is_archived" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "phone" | "first_name" | "last_name" | "password" | "role" | "registered_at" | "signup_attribution" | "is_email_verified" | "is_phone_verified" | "is_archived" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     password_reset_tokens?: boolean | User$password_reset_tokensArgs<ExtArgs>
     documents?: boolean | User$documentsArgs<ExtArgs>
@@ -5902,6 +5909,7 @@ export namespace Prisma {
       password: string | null
       role: $Enums.AuthRole
       registered_at: Date | null
+      signup_attribution: Prisma.JsonValue | null
       is_email_verified: boolean
       is_phone_verified: boolean
       is_archived: boolean
@@ -6352,6 +6360,7 @@ export namespace Prisma {
     readonly password: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'AuthRole'>
     readonly registered_at: FieldRef<"User", 'DateTime'>
+    readonly signup_attribution: FieldRef<"User", 'Json'>
     readonly is_email_verified: FieldRef<"User", 'Boolean'>
     readonly is_phone_verified: FieldRef<"User", 'Boolean'>
     readonly is_archived: FieldRef<"User", 'Boolean'>
@@ -51413,6 +51422,7 @@ export namespace Prisma {
     password: 'password',
     role: 'role',
     registered_at: 'registered_at',
+    signup_attribution: 'signup_attribution',
     is_email_verified: 'is_email_verified',
     is_phone_verified: 'is_phone_verified',
     is_archived: 'is_archived',
@@ -52076,14 +52086,6 @@ export namespace Prisma {
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -52091,6 +52093,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -52141,6 +52151,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -52172,20 +52196,6 @@ export namespace Prisma {
    * Reference to a field of type 'DocumentType[]'
    */
   export type ListEnumDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -52610,6 +52620,7 @@ export namespace Prisma {
     password?: StringNullableFilter<"User"> | string | null
     role?: EnumAuthRoleFilter<"User"> | $Enums.AuthRole
     registered_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    signup_attribution?: JsonNullableFilter<"User">
     is_email_verified?: BoolFilter<"User"> | boolean
     is_phone_verified?: BoolFilter<"User"> | boolean
     is_archived?: BoolFilter<"User"> | boolean
@@ -52640,6 +52651,7 @@ export namespace Prisma {
     password?: SortOrderInput | SortOrder
     role?: SortOrder
     registered_at?: SortOrderInput | SortOrder
+    signup_attribution?: SortOrderInput | SortOrder
     is_email_verified?: SortOrder
     is_phone_verified?: SortOrder
     is_archived?: SortOrder
@@ -52673,6 +52685,7 @@ export namespace Prisma {
     password?: StringNullableFilter<"User"> | string | null
     role?: EnumAuthRoleFilter<"User"> | $Enums.AuthRole
     registered_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    signup_attribution?: JsonNullableFilter<"User">
     is_email_verified?: BoolFilter<"User"> | boolean
     is_phone_verified?: BoolFilter<"User"> | boolean
     is_archived?: BoolFilter<"User"> | boolean
@@ -52703,6 +52716,7 @@ export namespace Prisma {
     password?: SortOrderInput | SortOrder
     role?: SortOrder
     registered_at?: SortOrderInput | SortOrder
+    signup_attribution?: SortOrderInput | SortOrder
     is_email_verified?: SortOrder
     is_phone_verified?: SortOrder
     is_archived?: SortOrder
@@ -52725,6 +52739,7 @@ export namespace Prisma {
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumAuthRoleWithAggregatesFilter<"User"> | $Enums.AuthRole
     registered_at?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    signup_attribution?: JsonNullableWithAggregatesFilter<"User">
     is_email_verified?: BoolWithAggregatesFilter<"User"> | boolean
     is_phone_verified?: BoolWithAggregatesFilter<"User"> | boolean
     is_archived?: BoolWithAggregatesFilter<"User"> | boolean
@@ -56200,6 +56215,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -56230,6 +56246,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -56260,6 +56277,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -56290,6 +56308,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -56320,6 +56339,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -56336,6 +56356,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -56352,6 +56373,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -60173,6 +60195,29 @@ export namespace Prisma {
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
@@ -60309,6 +60354,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     registered_at?: SortOrder
+    signup_attribution?: SortOrder
     is_email_verified?: SortOrder
     is_phone_verified?: SortOrder
     is_archived?: SortOrder
@@ -60406,6 +60452,32 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type BoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -60574,29 +60646,6 @@ export namespace Prisma {
     _min?: NestedEnumDocumentTypeFilter<$PrismaModel>
     _max?: NestedEnumDocumentTypeFilter<$PrismaModel>
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type DocumentNullableScalarRelationFilter = {
     is?: DocumentWhereInput | null
@@ -60661,32 +60710,6 @@ export namespace Prisma {
     postal_code?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type EnumOrganizationRoleFilter<$PrismaModel = never> = {
@@ -67799,6 +67822,29 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
@@ -67864,29 +67910,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDocumentTypeFilter<$PrismaModel>
     _max?: NestedEnumDocumentTypeFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumOrganizationRoleFilter<$PrismaModel = never> = {
@@ -69596,6 +69619,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -69625,6 +69649,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -69670,6 +69695,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -69699,6 +69725,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -69728,6 +69755,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -69757,6 +69785,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -70197,6 +70226,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -70226,6 +70256,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -70812,6 +70843,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -70841,6 +70873,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -71044,6 +71077,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -71073,6 +71107,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -72972,6 +73007,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -73001,6 +73037,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -73554,6 +73591,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -73583,6 +73621,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -75930,6 +75969,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -75959,6 +75999,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -76163,6 +76204,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -76192,6 +76234,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -76453,6 +76496,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -76482,6 +76526,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -76963,6 +77008,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -76992,6 +77038,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -78550,6 +78597,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -78579,6 +78627,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -78613,6 +78662,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -78642,6 +78692,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -78922,6 +78973,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -78951,6 +79003,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -78991,6 +79044,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -79020,6 +79074,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -79311,6 +79366,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -79340,6 +79396,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -79374,6 +79431,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -79403,6 +79461,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -79694,6 +79753,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -79723,6 +79783,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -79763,6 +79824,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -79792,6 +79854,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80085,6 +80148,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80114,6 +80178,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80415,6 +80480,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80444,6 +80510,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80526,6 +80593,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80555,6 +80623,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80589,6 +80658,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80618,6 +80688,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -80758,6 +80829,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80787,6 +80859,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80827,6 +80900,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -80856,6 +80930,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -81108,6 +81183,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -81137,6 +81213,7 @@ export namespace Prisma {
     password?: string | null
     role?: $Enums.AuthRole
     registered_at?: Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: boolean
     is_phone_verified?: boolean
     is_archived?: boolean
@@ -81479,6 +81556,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean
@@ -81508,6 +81586,7 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
     registered_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signup_attribution?: NullableJsonNullValueInput | InputJsonValue
     is_email_verified?: BoolFieldUpdateOperationsInput | boolean
     is_phone_verified?: BoolFieldUpdateOperationsInput | boolean
     is_archived?: BoolFieldUpdateOperationsInput | boolean

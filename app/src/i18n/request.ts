@@ -15,6 +15,7 @@ import {
 //   onboarding        -> messages/onboarding/onboarding.<locale>.json
 //   auth              -> messages/auth/auth.<locale>.json
 //   errors            -> messages/errors/errors.<locale>.json
+//   start             -> messages/start/start.<locale>.json
 const MESSAGE_AREAS: ReadonlyArray<{ namespace: string[]; file: string }> = [
   ...[
     "shell",
@@ -32,6 +33,7 @@ const MESSAGE_AREAS: ReadonlyArray<{ namespace: string[]; file: string }> = [
   { namespace: ["onboarding"], file: "onboarding/onboarding" },
   { namespace: ["auth"], file: "auth/auth" },
   { namespace: ["errors"], file: "errors/errors" },
+  { namespace: ["start"], file: "start/start" },
 ];
 
 type MessageTree = { [key: string]: unknown };

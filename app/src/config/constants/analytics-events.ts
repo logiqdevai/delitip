@@ -12,6 +12,9 @@ export const AnalyticsEvents = {
   onboardingCompleted: "onboarding_completed",
   contactFormSubmitted: "contact_form_submitted",
   ctaClicked: "cta_clicked",
+  // PascalCase on purpose: the Meta custom event name the ad campaigns track
+  // (sign-up button on the /start landing page).
+  signupClick: "SignupClick",
 
   // Public tip flow. Funnel, in order (recipients step is skipped for stores
   // without employees, so leave it optional in funnel definitions):

@@ -129,6 +129,7 @@ exports.Prisma.UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   registered_at: 'registered_at',
+  signup_attribution: 'signup_attribution',
   is_email_verified: 'is_email_verified',
   is_phone_verified: 'is_phone_verified',
   is_archived: 'is_archived',
@@ -669,15 +670,15 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
-};
-
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 exports.AuthRole = exports.$Enums.AuthRole = {
   USER: 'USER',

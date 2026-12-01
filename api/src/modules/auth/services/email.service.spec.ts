@@ -62,6 +62,26 @@ describe('EmailAuthService', () => {
             expect((result.user as any).password).toBeUndefined();
         });
 
+        it('saves only sanitized utm_* attribution on the new account', async () => {
+            prisma.user.findUnique.mockResolvedValue(null);
+            (bcrypt.hash as jest.Mock).mockResolvedValue('hashed-password');
+            prisma.user.create.mockResolvedValue({ id: 'u1', email: 'a@b.com', password: 'hashed-password', role: AuthRoles.USER });
+            jwtService.signToken.mockResolvedValue('signed-token');
+            jwtService.getExpirationTime.mockReturnValue(3600);
+
+            await service.registerWithEmail({
+                email: 'a@b.com',
+                password: 'secret1',
+                attribution: { utm_source: 'facebook', utm_campaign: 'x'.repeat(300), role: 'ADMIN', utm_bad: 5 },
+            });
+
+            expect(prisma.user.create).toHaveBeenCalledWith({
+                data: expect.objectContaining({
+                    signup_attribution: { utm_source: 'facebook', utm_campaign: 'x'.repeat(200) },
+                }),
+            });
+        });
+
         it('claims a passwordless shell user (e.g. an Employee added by a Store owner) instead of rejecting it as a duplicate', async () => {
             prisma.user.findUnique.mockResolvedValue({ id: 'shell1', email: 'a@b.com', password: null, role: AuthRoles.USER });
             (bcrypt.hash as jest.Mock).mockResolvedValue('hashed-password');

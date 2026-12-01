@@ -24,6 +24,7 @@ import { toast } from "@/components/ui/toast";
 import { trackEvent } from "@/lib/analytics/analytics";
 import { AnalyticsEvents } from "@/config/constants/analytics-events";
 import { getErrorMessage } from "@/lib/api-error";
+import { readUtmParams } from "@/lib/utm.utils";
 
 export const authQueryKeys = {
   root: ["auth"] as const,
@@ -141,6 +142,7 @@ export const useRegisterBusiness = () => {
       const auth = await registerWithEmail({
         email: payload.email,
         password: payload.password,
+        attribution: readUtmParams(),
       });
 
       setSession({ accessToken: auth.access_token, user: auth.user });

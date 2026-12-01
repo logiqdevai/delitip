@@ -1,0 +1,96 @@
+{
+  "metaTitle": "delitip – Tipping with one scan",
+  "metaDescription": "Customers scan the QR, leave a tip and a rating. No app, no POS. Create your delitip account.",
+  "header": {
+    "homeLabel": "delitip",
+    "signUp": "Sign up"
+  },
+  "hero": {
+    "title": "Tipping with one scan",
+    "subtitle": "Customers scan the QR, leave a tip and a rating. No app, no POS.",
+    "cta": "Create your account",
+    "note": "No credit card required.",
+    "imageAlt": "The delitip tip page a customer sees on their phone after scanning the QR code"
+  },
+  "how": {
+    "title": "How it works",
+    "steps": {
+      "scan": {
+        "title": "Scan the QR",
+        "body": "Customers scan the QR stand on the table, at the counter or on a staff card."
+      },
+      "tip": {
+        "title": "Leave a tip",
+        "body": "They pick an amount and pay online. No app and no account."
+      },
+      "rate": {
+        "title": "Rate the experience",
+        "body": "They rate the service and can add a short comment."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Built for owners and managers",
+    "items": {
+      "dashboard": {
+        "title": "Tips and ratings per employee",
+        "body": "See who received what and what customers say, all in one dashboard."
+      },
+      "branded": {
+        "title": "Branded QR stands",
+        "body": "Your logo and colors on every stand you print."
+      },
+      "noApp": {
+        "title": "Nothing for customers to install",
+        "body": "No app and no account needed to tip and rate."
+      },
+      "noHardware": {
+        "title": "Works next to your system",
+        "body": "Use it alongside your existing setup. No extra hardware."
+      }
+    }
+  },
+  "visuals": {
+    "title": "See what you get",
+    "standsTitle": "QR stands with your brand",
+    "standsBody": "Pick a ready-made design, then add your logo and colors.",
+    "dashboardTitle": "One dashboard for tips and ratings",
+    "dashboardBody": "Follow tips, ratings and feedback for your team.",
+    "dashboardAlt": "The delitip dashboard showing tips and ratings"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "cost": {
+        "question": "How much does it cost?",
+        "answer": "Creating an account is free and needs no credit card. There is no subscription to start. A small fee applies to each tip to cover payment processing and the platform."
+      },
+      "staff": {
+        "question": "How do my staff receive their tips?",
+        "answer": "Tips are paid to your business account after a short hold. You set how each tip is split between employees, and your dashboard shows every person's share, so you can pass it on to your team."
+      },
+      "app": {
+        "question": "Do customers need an app?",
+        "answer": "No. They scan the QR code with their phone camera and tip and rate in the browser. No app and no account."
+      },
+      "setup": {
+        "question": "How long does setup take?",
+        "answer": "You can be set up in minutes: create your account, fill in a short setup form for your venue, add your team and print your QR stands."
+      },
+      "privacy": {
+        "question": "What about data privacy?",
+        "answer": "Customers don't create an account, and we only collect what is needed for the tip or rating they choose. Card payments are processed by Viva.com, so your business never handles card details. Read our Privacy Policy for details."
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Start with one scan",
+    "cta": "Create your account",
+    "note": "No credit card required."
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "contact": "Contact"
+  }
+}

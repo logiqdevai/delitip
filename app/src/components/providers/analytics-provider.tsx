@@ -51,7 +51,9 @@ export function AnalyticsProvider() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest("a");
-      if (!link || link.getAttribute("href") !== Routes.landing.getStarted) return;
+      // Links may carry utm_* params, so compare the path only.
+      const path = link?.getAttribute("href")?.split("?")[0];
+      if (!link || path !== Routes.landing.getStarted) return;
       trackEvent(AnalyticsEvents.ctaClicked, {
         cta: "get_started",
         label: link.textContent?.trim().slice(0, 60),
@@ -71,7 +73,7 @@ export function AnalyticsProvider() {
           </Script>
           <Script
             src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         </>
       )}
@@ -79,7 +81,7 @@ export function AnalyticsProvider() {
       {metaPixelId && (
         <>
           <Script id="meta-pixel" strategy="afterInteractive">
-            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var l=function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState==='complete'?setTimeout(l,0):f.addEventListener('load',function(){setTimeout(l,0)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
           </Script>
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,7 +104,7 @@ function GaScripts() {
     <>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Script id="ga-init" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaMeasurementId}');`}

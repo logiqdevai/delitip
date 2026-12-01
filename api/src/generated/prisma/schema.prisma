@@ -269,19 +269,20 @@ enum SubscriptionStatus {
 // ==================================================================
 
 model User {
-  id                String    @id @default(uuid())
-  email             String    @unique
-  phone             String?   @unique
-  first_name        String? // unset until the person registers or is otherwise captured (e.g. a Store adding them as staff by name)
-  last_name         String?
-  password          String? // null until the person sets a password; until then this row is a passive shell, not a login
-  role              AuthRole  @default(USER) // platform-level role (support/admin); unrelated to OrganizationRole, which is per Organization
-  registered_at     DateTime? // set the moment the person claims this identity by setting a password for the first time
-  is_email_verified Boolean   @default(false)
-  is_phone_verified Boolean   @default(false)
-  is_archived       Boolean   @default(false)
-  created_at        DateTime  @default(now())
-  updated_at        DateTime  @updatedAt
+  id                 String    @id @default(uuid())
+  email              String    @unique
+  phone              String?   @unique
+  first_name         String? // unset until the person registers or is otherwise captured (e.g. a Store adding them as staff by name)
+  last_name          String?
+  password           String? // null until the person sets a password; until then this row is a passive shell, not a login
+  role               AuthRole  @default(USER) // platform-level role (support/admin); unrelated to OrganizationRole, which is per Organization
+  registered_at      DateTime? // set the moment the person claims this identity by setting a password for the first time
+  signup_attribution Json? // utm_* parameters of the ad/landing URL the person arrived from, captured at registration
+  is_email_verified  Boolean   @default(false)
+  is_phone_verified  Boolean   @default(false)
+  is_archived        Boolean   @default(false)
+  created_at         DateTime  @default(now())
+  updated_at         DateTime  @updatedAt
 
   password_reset_tokens    PasswordResetToken[]
   documents                Document[]

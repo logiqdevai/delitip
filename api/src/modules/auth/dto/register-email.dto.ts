@@ -1,6 +1,6 @@
 // src/modules/auth/dto/register-email.dto.ts
 
-import { IsEmail, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsObject, IsOptional, IsString, MinLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class RegisterEmailDto {
@@ -21,4 +21,12 @@ export class RegisterEmailDto {
     @MinLength(6)
     password: string;
 
+    @ApiProperty({
+        required: false,
+        description: 'utm_* query parameters from the landing URL, saved on the new account',
+        example: { utm_source: 'facebook', utm_campaign: 'spring' },
+    })
+    @IsOptional()
+    @IsObject()
+    attribution?: Record<string, unknown>;
 }

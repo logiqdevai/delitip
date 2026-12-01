@@ -9,6 +9,24 @@ import { WaitlistDto } from '../dto/waitlist.dto';
 import { ResendMailService } from '@/integrations/notifications/resend/services/mail.service';
 import { EmailConfig } from '@/shared/constants/email';
 
+const MAX_UTM_PARAMS = 20;
+const MAX_UTM_VALUE_LENGTH = 200;
+
+// The attribution comes from an untrusted client: keep only utm_* keys with
+// short string values so nothing else can be written onto the account.
+export const sanitizeUtmParams = (
+    params?: Record<string, unknown>,
+): Record<string, string> | undefined => {
+    if (!params) return undefined;
+    const clean: Record<string, string> = {};
+    for (const [key, value] of Object.entries(params)) {
+        if (Object.keys(clean).length >= MAX_UTM_PARAMS) break;
+        if (!/^utm_[a-z0-9_]{1,40}$/.test(key) || typeof value !== 'string' || !value) continue;
+        clean[key] = value.slice(0, MAX_UTM_VALUE_LENGTH);
+    }
+    return Object.keys(clean).length ? clean : undefined;
+};
+
 @Injectable()
 export class EmailAuthService {
     private readonly logger = new Logger(EmailAuthService.name);
@@ -49,11 +67,13 @@ export class EmailAuthService {
             }
 
             const hashedPassword = await bcrypt.hash(dto.password, 10);
+            const signupAttribution = sanitizeUtmParams(dto.attribution);
+            const attributionData = signupAttribution ? { signup_attribution: signupAttribution } : {};
 
             const user = existingUser
                 ? await this.prisma.user.update({
                     where: { id: existingUser.id },
-                    data: { password: hashedPassword, registered_at: new Date() },
+                    data: { password: hashedPassword, registered_at: new Date(), ...attributionData },
                 })
                 : await this.prisma.user.create({
                     data: {
@@ -61,6 +81,7 @@ export class EmailAuthService {
                         password: hashedPassword,
                         role: AuthRoles.USER,
                         registered_at: new Date(),
+                        ...attributionData,
                     },
                 });
 

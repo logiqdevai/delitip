@@ -277,6 +277,7 @@ model User {
   password          String? // null until the person sets a password; until then this row is a passive shell, not a login
   role              AuthRole  @default(USER) // platform-level role (support/admin); unrelated to OrganizationRole, which is per Organization
   registered_at     DateTime? // set the moment the person claims this identity by setting a password for the first time
+  signup_attribution Json? // utm_* parameters of the ad/landing URL the person arrived from, captured at registration
   is_email_verified Boolean   @default(false)
   is_phone_verified Boolean   @default(false)
   is_archived       Boolean   @default(false)

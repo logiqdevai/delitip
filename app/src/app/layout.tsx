@@ -5,8 +5,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { environments } from "@/config/environments";
 import { I18nRuntimeBridge } from "@/components/i18n/i18n-runtime-bridge";
 import { AnalyticsProvider } from "@/components/providers/analytics-provider";
+import { Manrope } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
+
+// Self-hosted by next/font: no render-blocking request to Google Fonts.
+const manrope = Manrope({
+  subsets: ["latin", "greek"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(environments.siteUrl),
@@ -33,15 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className="h-full antialiased">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-paper-offwhite text-ink-charcoal">
         <AnalyticsProvider />
         <NextIntlClientProvider>

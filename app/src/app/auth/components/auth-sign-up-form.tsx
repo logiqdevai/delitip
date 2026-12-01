@@ -1,6 +1,7 @@
 "use client";
 
-import { type FC } from "react";
+import { type FC, useEffect } from "react";
+import { readUtmParams } from "@/lib/utm.utils";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
@@ -33,6 +34,12 @@ export const AuthSignUpForm: FC = () => {
       password: "",
     },
   });
+
+  // Remember the ad's utm_* params for the rest of the session, in case the
+  // visitor leaves this page and comes back without them in the URL.
+  useEffect(() => {
+    readUtmParams();
+  }, []);
 
   const isPending = registerBusiness.isPending;
 

@@ -30,6 +30,7 @@ export type AdminFinanceTab =
 export const Routes = {
   home: "/",
   contact: "/contact",
+  start: "/start",
   landing: {
     about: "/#about",
     features: "/#how-it-works",
