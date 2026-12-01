@@ -156,8 +156,12 @@ export const useRegisterBusiness = () => {
 
       return auth;
     },
-    onSuccess: () => {
-      trackEvent(AnalyticsEvents.signUpCompleted, { method: "email", account_type: "business" });
+    onSuccess: (_auth, payload) => {
+      trackEvent(
+        AnalyticsEvents.signUpCompleted,
+        { method: "email", account_type: "business" },
+        { email: payload.email },
+      );
       toast.add({
         title: t("accountCreated"),
         description: t("accountCreatedDescription"),
