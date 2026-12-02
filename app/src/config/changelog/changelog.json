@@ -834,10 +834,10 @@
   },
   {
     "commit": "1894ec6",
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "type": "FEATURE",
     "title": "Require a phone number at sign-up and send the name and phone with the registration",
-    "description": "The sign-up form has the full name on its own row with a required phone number beside the email. The name is split into first and last name and saved with the account in the registration request, and the API rejects a phone already used by another account. The onboarding page hides the city, country and postal code fields and has a sign-in link, and finishing onboarding opens the getting started page.",
+    "description": "The sign-up form has the full name on its own row with a required phone number beside the email. The name is split into first and last name and saved with the account in the registration request, and the API rejects a phone already used by another account. The onboarding page hides the city, country and postal code fields and has a sign-in link under the submit button that signs out first, and finishing onboarding opens the getting started page.",
     "author": "Petros Rodinos",
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "RUSHED",
