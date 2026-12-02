@@ -56,12 +56,6 @@ export const OnboardingShell: FC<OnboardingShellProps> = ({ children }) => {
           >
             {t("contactSupport")}
           </Link>
-          <Link
-            href={Routes.auth.sign_in}
-            className="text-xs font-semibold text-zinc-700 transition hover:text-ink-charcoal"
-          >
-            {t("signIn")}
-          </Link>
         </div>
       </header>
 

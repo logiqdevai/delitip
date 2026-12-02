@@ -1,6 +1,7 @@
 "use client";
 
 import { type FC } from "react";
+import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { zodResolver } from "@/lib/i18n-zod-resolver";
@@ -35,6 +36,8 @@ import {
   type BusinessSetupFormData,
 } from "@/features/stores/validation-schemas/stores.schema";
 import { Currencies } from "@/features/stores/interfaces/stores.interfaces";
+import { useLogout } from "@/features/auth/hooks/use-auth";
+import { Routes } from "@/routes/routes";
 
 interface OnboardingBusinessFormProps {
   defaultValues: BusinessSetupFormData;
@@ -48,6 +51,8 @@ export const OnboardingBusinessForm: FC<OnboardingBusinessFormProps> = ({
   onCompleted,
 }) => {
   const t = useTranslations("onboarding.form");
+  const tAuth = useTranslations("auth.signUp");
+  const logout = useLogout();
   const industryOptions = useDropdownOptions(StoreIndustryFormOptions);
   const teamSizeOptions = useDropdownOptions(TeamSizeFormOptions);
   const completeSetup = useCompleteBusinessSetup();
@@ -260,6 +265,22 @@ export const OnboardingBusinessForm: FC<OnboardingBusinessFormProps> = ({
             {t("submit")}
             <ArrowRight data-icon="inline-end" className="size-3.5" />
           </ActionButtonWithPending>
+        </div>
+
+        <div className="pt-2 text-center">
+          <p className="text-xs text-zinc-500">
+            {tAuth("alreadyRegistered")}{" "}
+            <Link
+              href={Routes.auth.sign_in}
+              onClick={(event) => {
+                event.preventDefault();
+                logout({ redirectTo: Routes.auth.sign_in });
+              }}
+              className="font-bold text-brand-700 hover:underline"
+            >
+              {tAuth("signInInstead")}
+            </Link>
+          </p>
         </div>
       </form>
     </div>
