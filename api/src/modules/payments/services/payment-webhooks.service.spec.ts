@@ -36,7 +36,7 @@ describe('PaymentWebhooksService', () => {
             distributionRule: { findUnique: jest.fn().mockResolvedValue(null) },
             tipDistribution: { createMany: jest.fn(), updateMany: jest.fn(), findMany: jest.fn().mockResolvedValue([]), update: jest.fn() },
             refund: { findUnique: jest.fn(), update: jest.fn() },
-            payout: { findFirst: jest.fn(), update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
+            payout: { findFirst: jest.fn(), findMany: jest.fn(), update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
             payoutRequest: { updateMany: jest.fn() },
             payoutAccount: { findFirst: jest.fn() },
             providerFee: { upsert: jest.fn() },
@@ -880,6 +880,48 @@ describe('PaymentWebhooksService', () => {
                 data: { processing_error: expect.stringContaining('wtx1') },
             });
             expect(prisma.payout.updateMany).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('2054 bank-transfer debit (no 769 sent)', () => {
+        const debit = { SubTypeId: 30, ParentId: null, Amount: -3.17, StatusId: 'F' };
+        const send = (id: string) =>
+            service.process({
+                EventTypeId: VivaWebhookEventTypeId.ACCOUNT_TRANSACTION_CREATED,
+                MessageId: id,
+                EventData: debit,
+            } as any);
+
+        it('completes the single PROCESSING payout with the same amount', async () => {
+            prisma.payout.findMany.mockResolvedValue([{ id: 'payout1' }]);
+
+            await send('m30');
+
+            expect(prisma.payout.findMany).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    where: { status: PayoutExecutionStatus.PROCESSING, provider_transfer_id: { not: null }, amount: 317 },
+                }),
+            );
+            expect(prisma.payout.update).toHaveBeenCalledWith({
+                where: { id: 'payout1' },
+                data: { status: PayoutExecutionStatus.COMPLETED, executed_at: expect.any(Date) },
+            });
+            expect(prisma.tipDistribution.updateMany).toHaveBeenCalledWith({
+                where: { payout_id: 'payout1' },
+                data: { payout_status: PayoutStatus.PAID, paid_out_at: expect.any(Date) },
+            });
+        });
+
+        it('records a processing_error instead of guessing when the match is ambiguous', async () => {
+            prisma.payout.findMany.mockResolvedValue([{ id: 'a' }, { id: 'b' }]);
+
+            await send('m31');
+
+            expect(prisma.payout.update).not.toHaveBeenCalled();
+            expect(prisma.webhookEvent.update).toHaveBeenCalledWith({
+                where: { id: 'we1' },
+                data: { processing_error: expect.stringContaining('found 2') },
+            });
         });
     });
 

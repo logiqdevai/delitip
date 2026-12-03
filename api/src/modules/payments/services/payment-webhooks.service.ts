@@ -641,17 +641,43 @@ export class PaymentWebhooksService {
     }
     if (payout.status !== PayoutExecutionStatus.PROCESSING) return;
 
+    await this.completePayout(payout.id);
+  }
+
+  private async completePayout(payoutId: string): Promise<void> {
     const now = new Date();
     await this.prisma.$transaction(async (tx) => {
       await tx.payout.update({
-        where: { id: payout.id },
+        where: { id: payoutId },
         data: { status: PayoutExecutionStatus.COMPLETED, executed_at: now },
       });
       await tx.tipDistribution.updateMany({
-        where: { payout_id: payout.id },
+        where: { payout_id: payoutId },
         data: { payout_status: PayoutStatus.PAID, paid_out_at: now },
       });
     });
+  }
+
+  // Viva does not always send a 769 for a non-instant transfer; the only
+  // signal is the wallet debit itself — a 2054 with the same SubTypeId as a
+  // reversal, but a negative amount and no ParentId ("Money out to IBAN …").
+  // It carries none of our ids, so the payout is matched by amount among
+  // PROCESSING ones; an ambiguous or missing match throws so it stays visible
+  // in webhook_events.processing_error rather than completing the wrong payout.
+  private async handleBankTransferDebit(eventData: Record<string, unknown>): Promise<void> {
+    if (eventData.StatusId !== VIVA_TRANSACTION_STATUS_SUCCESS) return;
+    const amount = Math.round(Math.abs(eventData.Amount as number) * 100);
+
+    const candidates = await this.prisma.payout.findMany({
+      where: { status: PayoutExecutionStatus.PROCESSING, provider_transfer_id: { not: null }, amount },
+      take: 2,
+    });
+    if (candidates.length !== 1) {
+      throw new Error(
+        `Bank-transfer debit (2054/30) of ${amount}: expected exactly one PROCESSING payout, found ${candidates.length}`,
+      );
+    }
+    await this.completePayout(candidates[0].id);
   }
 
   // Only the outgoing-bank-transfer reversal (SubTypeId 30) matters here;
@@ -661,7 +687,10 @@ export class PaymentWebhooksService {
   // through it.
   private async handleAccountTransactionCreated(eventData?: Record<string, unknown>): Promise<void> {
     if (eventData?.SubTypeId === VIVA_ACCOUNT_TRANSACTION_SUBTYPE_TRANSFER_REVERSAL) {
-      return this.handleBankTransferReversal(eventData);
+      // A reversal credits the wallet back; a debit is the transfer leaving.
+      return typeof eventData.Amount === 'number' && eventData.Amount < 0
+        ? this.handleBankTransferDebit(eventData)
+        : this.handleBankTransferReversal(eventData);
     }
     if (isVivaFeeDebit(eventData)) {
       return this.recordProviderFee(eventData!);
