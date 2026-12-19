@@ -1,13 +1,7 @@
 import { type FC } from "react";
-import { BarChart3, Palette, Smartphone, Plug } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-const BENEFITS = [
-  { key: "dashboard", Icon: BarChart3 },
-  { key: "branded", Icon: Palette },
-  { key: "noApp", Icon: Smartphone },
-  { key: "noHardware", Icon: Plug },
-] as const;
+const BENEFIT_KEYS = ["dashboard", "branded", "noApp", "noHardware"] as const;
 
 export const StartBenefits: FC = async () => {
   const t = await getTranslations("start.benefits");
@@ -15,17 +9,19 @@ export const StartBenefits: FC = async () => {
   return (
     <section className="px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+        <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">
           {t("title")}
         </h2>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-          {BENEFITS.map(({ key, Icon }) => (
-            <li key={key} className="rounded-3xl border border-ink-charcoal/10 bg-white p-6">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-electric-lime text-ink-charcoal">
-                <Icon className="size-5" strokeWidth={2} aria-hidden />
-              </span>
-              <h3 className="mt-4 text-lg font-bold">{t(`items.${key}.title`)}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:gap-6">
+          {BENEFIT_KEYS.map((key) => (
+            <li
+              key={key}
+              className="rounded-3xl border border-forest-line bg-white p-7 lg:p-10"
+            >
+              <h3 className="text-2xl font-extrabold tracking-tight">
+                {t(`items.${key}.title`)}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-forest-muted">
                 {t(`items.${key}.body`)}
               </p>
             </li>

@@ -7,19 +7,21 @@ export const StartHowItWorks: FC = async () => {
   const t = await getTranslations("start.how");
 
   return (
-    <section className="bg-ink-charcoal px-4 py-16 text-ink-foreground sm:px-6 lg:py-24">
+    <section className="border-y border-forest-line bg-white px-4 py-16 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           {t("title")}
         </h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+        <ol className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
           {STEP_KEYS.map((key, index) => (
-            <li key={key} className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <span className="flex size-10 items-center justify-center rounded-full bg-electric-lime font-extrabold text-ink-charcoal">
+            <li key={key} className="rounded-3xl bg-cream p-7 lg:p-9">
+              <span className="flex size-11 items-center justify-center rounded-full bg-forest text-lg font-extrabold text-cream">
                 {index + 1}
               </span>
-              <h3 className="mt-4 text-xl font-bold">{t(`steps.${key}.title`)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-foreground/70">
+              <h3 className="mt-4 text-2xl font-extrabold tracking-tight">
+                {t(`steps.${key}.title`)}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-forest-muted">
                 {t(`steps.${key}.body`)}
               </p>
             </li>

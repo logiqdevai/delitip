@@ -28,6 +28,16 @@
   --color-neutral-faint: #A1A1AA;
   --color-neutral-surface: #FAFAFA;
 
+  /* Evergreen palette of the /start landing page (brand sheet, palette 1).
+     Scoped to that page: the dashboard and the customer flow keep the
+     charcoal + lime system above. */
+  --color-forest: #1F4D35;
+  --color-forest-ink: #13261B;
+  --color-forest-muted: #4F5F55;
+  --color-forest-line: #E4E2D8;
+  --color-cream: #F5F3EC;
+  --color-sage: #E3E9DA;
+
   --text-xs: 1rem;
   --text-xs--line-height: 1.5;
   --text-sm: 1rem;

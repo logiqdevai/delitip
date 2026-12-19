@@ -8,7 +8,7 @@ export const StartHeader: FC = async () => {
   const t = await getTranslations("start.header");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-charcoal/10 bg-paper-offwhite/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-forest-line bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <span className="flex items-center gap-2 font-bold">
           <BrandMark size="sm" />

@@ -1,33 +1,34 @@
 import { type FC } from "react";
-import { ChevronDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 const FAQ_KEYS = ["cost", "staff", "app", "setup", "privacy"] as const;
 
-// Native <details>: no client JavaScript needed for the accordion.
+// Every answer stays visible: on ad traffic the cost and privacy answers should
+// be read, not hidden behind a tap. No client JavaScript needed.
 export const StartFaq: FC = async () => {
   const t = await getTranslations("start.faq");
 
   return (
     <section className="px-4 py-16 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("title")}</h2>
-        <div className="mt-8 divide-y divide-ink-charcoal/10 rounded-3xl border border-ink-charcoal/10 bg-white">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          {t("title")}
+        </h2>
+        <dl className="mt-10 grid gap-4 lg:grid-cols-2 lg:gap-5">
           {FAQ_KEYS.map((key) => (
-            <details key={key} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+            <div
+              key={key}
+              className="rounded-3xl border border-forest-line bg-white p-6 lg:p-8 lg:[&:last-child:nth-child(odd)]:col-span-2"
+            >
+              <dt className="text-xl font-extrabold tracking-tight">
                 {t(`items.${key}.question`)}
-                <ChevronDown
-                  className="size-5 shrink-0 transition group-open:rotate-180"
-                  aria-hidden
-                />
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              </dt>
+              <dd className="mt-2 text-base leading-relaxed text-forest-muted">
                 {t(`items.${key}.answer`)}
-              </p>
-            </details>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 const StartPage: FC = () => {
   return (
-    <div className="bg-paper-offwhite text-ink-charcoal antialiased">
+    <div className="bg-cream text-forest-ink antialiased">
       <StartHeader />
       <main>
         <StartHero />

@@ -6,7 +6,7 @@
     "signUp": "Sign up"
   },
   "hero": {
-    "title": "Tipping with one scan",
+    "title": "Tipping with <hl>one scan</hl>",
     "subtitle": "Customers scan the QR, leave a tip and a rating. No app, no POS.",
     "cta": "Create your account",
     "note": "No credit card required.",

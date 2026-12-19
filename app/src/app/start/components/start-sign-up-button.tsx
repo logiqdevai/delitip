@@ -15,6 +15,8 @@ type StartSignUpButtonProps = {
   children: ReactNode;
   location: "header" | "hero" | "final";
   size?: "sm" | "lg";
+  // "forest" on the cream ground, "lime" on the forest band.
+  tone?: "forest" | "lime";
   className?: string;
 };
 
@@ -24,6 +26,7 @@ export const StartSignUpButton: FC<StartSignUpButtonProps> = ({
   children,
   location,
   size = "lg",
+  tone = "forest",
   className,
 }) => {
   // Server render and hydration use the plain path; the client then swaps in
@@ -39,10 +42,11 @@ export const StartSignUpButton: FC<StartSignUpButtonProps> = ({
       href={href}
       onClick={() => trackEvent(AnalyticsEvents.signupClick, { location })}
       className={cn(
-        "inline-flex items-center justify-center gap-2 bg-electric-lime font-bold whitespace-nowrap text-ink-charcoal transition hover:scale-[1.03]",
-        size === "lg"
-          ? "min-h-14 rounded-xl px-8 text-base"
-          : "h-10 rounded-lg px-4 text-sm",
+        "inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition hover:scale-[1.03]",
+        tone === "forest"
+          ? "bg-forest text-cream hover:bg-forest-ink"
+          : "bg-electric-lime text-forest-ink",
+        size === "lg" ? "min-h-14 px-8 text-base" : "h-10 px-5 text-sm",
         className,
       )}
     >
