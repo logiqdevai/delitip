@@ -864,5 +864,16 @@
     "agent": "Claude Sonnet 5.5",
     "sessionMood": "FOCUSED",
     "sessionNote": "Reported a concrete stuck production payout and asked for a fix, a data correction and a push."
+  },
+  {
+    "commit": "828431c",
+    "date": "2026-12-19",
+    "type": "IMPROVEMENT",
+    "title": "Redesign the /start landing page with the Evergreen look",
+    "description": "The /start landing page now uses the Evergreen look: forest, cream and sage colors, pill buttons, cards for how it works, benefits and FAQ, a sage band for the QR stands and a forest band for the final call to action. The copy is unchanged apart from a highlighted \"one scan\" in the hero title.",
+    "author": "Claude",
+    "agent": "Claude Sonnet 5.5",
+    "sessionMood": "FOCUSED",
+    "sessionNote": "Precise request with the patch, commit message and push steps all specified up front."
   }
 ]
